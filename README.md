@@ -24,11 +24,13 @@ to plan a Product Hunt launch, draft a week of posts, or check what already work
   paste. First use triggers Mora's own OAuth 2.1 consent screen in your browser. The hosted MCP runtime and
   account-scoped handlers live in Mora's product app; this public repository contains only connector configuration
   and workflow skills.
-- **Ten read-only tools**: `list_posts`, `get_post_performance`, `get_brand_profile`, `get_brief_workspace`,
-  `list_products`, `get_revenue_attribution`, `list_projects`, `list_audiences`, `list_content_angles`, and
-  `list_brief_runs`. No tool can publish, schedule, connect an account, or spend
-  money — Mora treats writes through an unattended agent loop as unsafe to expose until per-scope consent
-  exists in-app.
+- **Read-only tools**: `list_posts`, `get_post_performance`, `get_brand_profile`, `get_brief_workspace`,
+  `list_products`, `get_revenue_attribution`, `list_projects`, `list_audiences`, `list_content_angles`,
+  `list_brief_runs`, and `get_paid_campaign_performance` — Google, Meta, and LinkedIn Ads campaign delivery
+  as each platform reports it. That last tool needs a separate `mora.read.ads` consent: a new connection
+  asks only for `mora.read`, and the first time an agent calls the ads tool, Mora asks the account owner to
+  approve ad reporting on its own consent line. No tool can publish, schedule, connect an account, change an
+  ad account, or spend money — Mora treats writes through an unattended agent loop as unsafe to expose.
 - **A brand-voice resource** (`mora://brand/voice`) you can attach once per session so every message Claude
   writes stays on-brand, without re-fetching it per message.
 - **Three launch-workflow prompts** — `product_hunt_launch_week`, `first_maker_comment`, and
@@ -65,7 +67,7 @@ something Mora can honestly call safe yet.
 A small tool count is a measured ceiling, not an economy move: published research on tool-selection accuracy
 shows smaller models' tool-choice accuracy degrading past roughly 10–15 tools in a single context, and Mora's
 own design principle is that a longer tool list is not automatically better for an agent holding it. These
-ten answer the questions a marketing agent actually asks — including "what real revenue does a channel
+answer the questions a marketing agent actually asks — including "what real revenue does a channel
 actually deserve credit for", "which audience is this for", and "which content angles or brief findings already
 exist" — and nothing here overlaps.
 

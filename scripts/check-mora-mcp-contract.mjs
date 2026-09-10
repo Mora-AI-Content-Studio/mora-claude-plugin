@@ -17,6 +17,7 @@ const expectedTools = [
   "list_audiences",
   "list_content_angles",
   "list_brief_runs",
+  "get_paid_campaign_performance",
 ];
 const expectedResource = "mora://brand/voice";
 const expectedPrompts = [
@@ -128,10 +129,10 @@ try {
   else
     fail("contract endpoint", `expected ${endpoint}, got ${contract.endpoint}`);
   if (JSON.stringify(contractTools) === JSON.stringify(expectedTools))
-    pass("contract ten-tool inventory");
+    pass("contract tool inventory");
   else
     fail(
-      "contract ten-tool inventory",
+      "contract tool inventory",
       "checked-in contract differs from expected tools",
     );
   if (JSON.stringify(contractResources) === JSON.stringify([expectedResource]))

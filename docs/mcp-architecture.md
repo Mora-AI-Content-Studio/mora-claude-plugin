@@ -42,8 +42,11 @@ drafting content: brand profile, products, posts, recorded performance, projects
 brief research, and revenue attribution. It is designed to reduce confident guesses about a business.
 
 It does not publish, schedule, connect accounts, change billing, write the brand kit, or expose the licensed
-third-party Discover corpus. Every currently exposed tool is read-only and the only issuable scope is
-`mora.read`.
+third-party Discover corpus. Every exposed tool is read-only. There are two scopes. `mora.read` is what a
+connection requests by default. `mora.read.ads` gates `get_paid_campaign_performance` and is obtained by
+step-up: calling that tool without it returns `403 insufficient_scope` with
+`scope="mora.read mora.read.ads"`, and the client re-authorizes so the account owner can approve ad
+reporting on its own consent line. A `mora.read` grant never receives ad data.
 
 ## Ownership and request flow
 
@@ -59,7 +62,7 @@ sequenceDiagram
     R-->>C: authorization server location
     C->>A: authorization_code request<br/>client_id = CIMD https:// URL, PKCE S256
     A->>A: fetch + validate client's CIMD document<br/>(no /register endpoint — DCR is not supported)
-    A->>U: consent screen (mora.read scope, read-only)
+    A->>U: consent screen (mora.read, read-only; mora.read.ads only on step-up)
     U-->>A: approve
     A-->>C: opaque OAuth bearer token
     C->>M: POST JSON-RPC /api/mcp (Bearer token on every request)
@@ -83,10 +86,11 @@ code, database access, credentials, or a replacement OAuth server.
 
 ## MCP primitives
 
-Tools are selected by the model. The current ten tools are:
+Tools are selected by the model. The tools are:
 
 `list_posts`, `get_post_performance`, `get_brand_profile`, `get_brief_workspace`, `list_products`,
-`get_revenue_attribution`, `list_projects`, `list_audiences`, `list_content_angles`, and `list_brief_runs`.
+`get_revenue_attribution`, `list_projects`, `list_audiences`, `list_content_angles`, `list_brief_runs`, and
+`get_paid_campaign_performance` (needs `mora.read.ads`).
 
 The resource `mora://brand/voice` is attached by the user when they want brand voice to remain in context for
 the conversation. The prompts `product_hunt_launch_week`, `first_maker_comment`, and

@@ -12,7 +12,7 @@ repository (https://github.com/Mora-AI-Content-Studio/mora-claude-plugin) bundle
 server connector so an authorized agent can read a user's own Mora account, never anyone else's, before writing anything
 for them.
 
-This is a **read-only** connection. Nothing here publishes, schedules, or changes account settings. That
+This is a **read-only** connection. Nothing here publishes, schedules, changes account settings, or changes anything in an ad account. That
 is a deliberate design position on Mora's side (see "What this can't do" below), not a plugin limitation.
 
 ## First-time connection
@@ -36,7 +36,7 @@ Call `get_brand_profile` (or attach the `mora://brand/voice` resource) before wr
 Mora's own house rule, carried into this plugin because a model that skips this step writes fluent,
 confident, off-brand copy about a business it does not actually know.
 
-## Tools (read-only, ten total)
+## Tools (read-only)
 
 | Tool                      | Use it to                                                                                                                                                                                                                                                                               |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -50,6 +50,7 @@ confident, off-brand copy about a business it does not actually know.
 | `list_audiences`          | See the account's defined audiences, desired outcomes, and exact pain language.                                                                                                                                                                                                         |
 | `list_content_angles`     | See the account's angle bank, ranked by reach, urgency, and durability.                                                                                                                                                                                                                 |
 | `list_brief_runs`         | See brief-order runs and the research findings recorded in each step.                                                                                                                                                                                                                   |
+| `get_paid_campaign_performance` | See Google, Meta, and LinkedIn Ads campaigns with spend and results as each platform reports them. Null means not reported, never zero, and totals are never added across currencies. Needs the separate `mora.read.ads` consent: the first call asks the account owner to approve ad reporting. |
 
 There are deliberately no write tools — no publish, schedule, connect, or billing action is exposed.
 Handing an unattended agent loop write access to a real business's social presence is not something Mora

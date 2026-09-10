@@ -2,6 +2,16 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.7.0 — 2026-09-10
+
+- Added `get_paid_campaign_performance`: Google, Meta, and LinkedIn Ads campaign delivery as each platform
+  reports it, read-only, never summed across currencies, with a missing figure reported as null rather than zero.
+- It sits behind a new, separately consented scope, `mora.read.ads`. A new connection requests only `mora.read`;
+  the ads tool is obtained by step-up (`403 insufficient_scope`), and the account owner approves ad reporting
+  on its own consent line. A `mora.read` grant never receives ad data.
+- Synchronized the README, setup skill, architecture guide, checked-in contract, submission metadata, and the
+  contract checker to the new tool and scope. Tool counts are now written count-free.
+
 ## 0.6.0 — 2026-08-21
 
 - Renamed public-facing plugin copy to Mora AI while preserving the stable `mora` identifier and the organization repository URL.
