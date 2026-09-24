@@ -12,6 +12,10 @@ not a data dump of two tool results; it is the synthesized read a marketer would
 
 ## Preconditions
 
+- Call `list_workspaces` first on any account that might hold more than one workspace (brand kit) —
+  every tool below answers for ONE workspace at a time (its active/default one unless
+  `workspace_id`/`workspace_name` is passed), so a question about one client's marketing must never
+  accidentally answer with another's.
 - `get_paid_campaign_performance` needs the separately consented `mora.read.ads` scope. A fresh
   connection only holds `mora.read`. If the first call returns a step-up failure
   (`insufficient_scope`, asking for `mora.read.ads`), that is expected on a new connection, not a
@@ -44,27 +48,45 @@ not a data dump of two tool results; it is the synthesized read a marketer would
      summed into one spend or one CTR, and `totals_by_currency` is never summed across currencies
      either.
    - Pass `provider: "linkedin-ads"` when the user named LinkedIn specifically.
-4. State the window plainly (the tool snaps `days` to 7, 30, or 90, and returns the resolved
+   - Cite each connected provider's own `ad_account_id` (from the `campaigns` array) rather than
+     saying "your ad account" — an account can hold more than one, per provider, over time.
+   - Read `delivery` on each campaign (`last_delivery_date`, `last_synced_at`) before deciding
+     whether a spend figure is current. A `null` metric means not reported; a stale
+     `last_synced_at` means the number itself may be behind, which is a different problem from no
+     data existing at all — say which one it is.
+   - Read `connection_health` on each provider summary. An unhealthy connection
+     (`connection_health.is_healthy: false`) carries a `reconnect_url` — offer that link rather than
+     reporting the gap as zero spend or a working-but-quiet account.
+4. If LinkedIn Ads is connected and the user's question touches spend, ROI, or whether a campaign is
+   "working," call `get_linkedin_conversion_tracking` before treating any recommendation as
+   trackable. A live Insight Tag with zero attached conversion rules can show zero conversions for a
+   structural reason that has nothing to do with the campaign — say that explicitly rather than
+   reading zero conversions as a performance verdict.
+5. State the window plainly (the tool snaps `days` to 7, 30, or 90, and returns the resolved
    `since`/`until` dates — read those back, don't assume the number you asked for is the number you
    got). **This MCP surface has no prior-period comparison parameter.** Do not compute or imply a
    week-over-week or month-over-month trend from a single snapshot call — that would be inventing a
    comparison the tool never returned. If the user wants a trend, say plainly that this connection
    returns a snapshot, not a comparison, rather than approximating one.
-5. Report per channel:
+6. Report per channel:
    - **Organic** — from `get_post_performance`: what published, what engaged, and its own `note`
      if the result is empty or thin.
    - **Paid, per provider** — from `get_paid_campaign_performance`'s `providers` array: connected
      or not, campaigns synced, campaigns with delivery. For each connected provider with delivery,
      name the campaign(s) driving spend from the `campaigns` array (ranked by spend already).
-6. Coverage caveats — state these every time, briefly, not as a footnote buried at the end:
+7. Coverage caveats — state these every time, briefly, not as a footnote buried at the end:
    - A `null` metric means **not reported**, never zero.
    - No ROAS or CPA is computed by this tool; that needs an attribution decision it doesn't make.
-   - No per-campaign audience/targeting delivery breakdown (seniority, industry, job function,
-     geo) is available from this tool for any provider. `list_audiences` is a different object —
-     hand-authored personas, not ad-platform delivery data — and is not a substitute.
+   - No per-campaign audience/targeting _delivery_ breakdown (seniority, industry, job function,
+     geo actually reached) is available from `get_paid_campaign_performance` for any provider.
+     `list_audiences` is a different object — hand-authored personas, not ad-platform delivery
+     data — and is not a substitute. For LinkedIn specifically, `get_linkedin_campaign_setup`
+     returns a named campaign's stored targeting facets (what it was built to reach, not what it
+     actually reached) — a related but distinct question; do not conflate the two even though both
+     are now available through this connection.
    - Organic and paid are reported as two separate figures on purpose. Never combine an engagement
      count with a spend or click number into one blended "performance" figure.
-7. Close with **one concrete next step**, tied to what the numbers actually showed — not a list of
+8. Close with **one concrete next step**, tied to what the numbers actually showed — not a list of
    generic options. If nothing connected reported delivery, the next step is to say what's missing
    (no ad account connected, or connected with no delivery in the window) and what to check, not to
    invent a recommendation the data can't support.

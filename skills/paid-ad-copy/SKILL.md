@@ -25,11 +25,13 @@ voice, and performance claims with the account's own evidence.
 
 ## Preconditions
 
-If the copy is for a named paid platform (Google, Meta, or LinkedIn Ads) and the user wants it
-grounded in what has already spent there, `get_paid_campaign_performance` needs the separately
-consented `mora.read.ads` scope. A fresh connection holds only `mora.read`. A step-up failure on
-first call is expected, not a hard error — say Mora needs the account owner to approve ad
-reporting, let them re-authorize, then retry once.
+- Call `list_workspaces` first on any account that might hold more than one workspace (brand kit) —
+  every tool below answers for one workspace at a time.
+- If the copy is for a named paid platform (Google, Meta, or LinkedIn Ads) and the user wants it
+  grounded in what has already spent there, `get_paid_campaign_performance` needs the separately
+  consented `mora.read.ads` scope. A fresh connection holds only `mora.read`. A step-up failure on
+  first call is expected, not a hard error — say Mora needs the account owner to approve ad
+  reporting, let them re-authorize, then retry once.
 
 ## Procedure
 
@@ -46,8 +48,12 @@ reporting, let them re-authorize, then retry once.
 5. If the copy targets a paid platform that already has delivery history, call
    `get_paid_campaign_performance` with the matching `provider` to ground creative direction in
    what has actually run — cost/click precedent, whether past delivery on that platform reached
-   anyone at all — never a generic industry benchmark. Its own `note` on empty or thin delivery
-   is the honest answer, not a gap to fill with a plausible-sounding number.
+   anyone at all — never a generic industry benchmark. Cite the specific campaign's `ad_account_id`
+   and `delivery.last_delivery_date`/`last_synced_at` rather than a bare number with no source or
+   freshness attached. If `connection_health.is_healthy` is `false` for that provider, surface its
+   `reconnect_url` and say the figures may be stale rather than treating them as current. Its own
+   `note` on empty or thin delivery is the honest answer, not a gap to fill with a
+   plausible-sounding number.
 6. Ask for any missing brief inputs that materially change the copy: platform, objective,
    format, offer, destination, CTA, character limits, and required claims. Do not silently
    choose a conversion goal or invent a landing page.
@@ -58,9 +64,10 @@ reporting, let them re-authorize, then retry once.
 ## Output shape
 
 - **Brief** — platform, objective, audience, offer, CTA, and constraints.
-- **Evidence used** — the Mora AI facts and performance signals that shaped the copy. A `null`
-  metric from `get_paid_campaign_performance` means not reported, never zero — carry that
-  distinction into the brief rather than smoothing it into a number.
+- **Evidence used** — the Mora AI facts and performance signals that shaped the copy, citing the
+  specific `ad_account_id` and delivery evidence behind any spend/click precedent. A `null` metric
+  from `get_paid_campaign_performance` means not reported, never zero — carry that distinction into
+  the brief rather than smoothing it into a number.
 - **Copy variants** — platform-appropriate options with character counts when relevant.
 - **Test matrix** — the single variable changed between variants and the expected learning.
 - **Open inputs** — facts the user must confirm before publishing.

@@ -18,6 +18,11 @@ const expectedTools = [
   "list_content_angles",
   "list_brief_runs",
   "get_paid_campaign_performance",
+  "estimate_linkedin_audience",
+  "get_linkedin_campaign_setup",
+  "list_linkedin_matched_audiences",
+  "get_linkedin_conversion_tracking",
+  "list_workspaces",
 ];
 const expectedResource = "mora://brand/voice";
 const expectedPrompts = [

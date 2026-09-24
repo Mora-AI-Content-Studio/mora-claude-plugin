@@ -139,6 +139,66 @@
         "open_world_justification": "Does not launch, pause, or change any external ad account.",
         "destructive_justification": "Does not delete, overwrite, revoke access, or perform irreversible actions."
       }
+    },
+    "estimate_linkedin_audience": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only estimates a LinkedIn Ads audience size from free-text targeting terms and does not create, launch, or change any campaign.",
+        "open_world_justification": "Does not launch, pause, or change any external ad account.",
+        "destructive_justification": "Does not delete, overwrite, revoke access, or perform irreversible actions."
+      }
+    },
+    "get_linkedin_campaign_setup": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads back one named LinkedIn Ads campaign's stored targeting, schedule, format, budgets, and creative copy without changing the campaign.",
+        "open_world_justification": "Does not launch, pause, or change any external ad account.",
+        "destructive_justification": "Does not delete, overwrite, revoke access, or perform irreversible actions."
+      }
+    },
+    "list_linkedin_matched_audiences": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only lists the authenticated LinkedIn Ads account's synced matched-audience segments and does not create, edit, or upload one.",
+        "open_world_justification": "Does not launch, pause, or change any external ad account.",
+        "destructive_justification": "Does not delete, overwrite, revoke access, or perform irreversible actions."
+      }
+    },
+    "get_linkedin_conversion_tracking": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads the authenticated LinkedIn Ads account's Insight Tag status and synced conversion rules without changing tracking configuration.",
+        "open_world_justification": "Does not launch, pause, or change any external ad account.",
+        "destructive_justification": "Does not delete, overwrite, revoke access, or perform irreversible actions."
+      }
+    },
+    "list_workspaces": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only lists the authenticated account's own workspaces (brand kits) and does not create, edit, or delete one.",
+        "open_world_justification": "It does not change public internet state or transmit an action to an external system.",
+        "destructive_justification": "It does not delete, overwrite, revoke access, or perform any irreversible action."
+      }
     }
   },
   "test_cases": [

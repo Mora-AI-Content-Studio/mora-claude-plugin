@@ -2,6 +2,34 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.9.0 — 2026-09-24
+
+- Synchronized the checked-in contract, README, setup skill, architecture guide, and contract checker
+  to five new tools live on the server card: `estimate_linkedin_audience` (real LinkedIn Ads audience
+  sizing from free-text targeting terms, before a campaign exists), `get_linkedin_campaign_setup` (a
+  named campaign's real stored targeting/schedule/format/budgets/creative copy — setup, never
+  delivery), `list_linkedin_matched_audiences` (synced retargeting segments and uploaded lists, with
+  real member counts), `get_linkedin_conversion_tracking` (Insight Tag status and synced conversion
+  rules, so measurement readiness can be checked structurally instead of only asked about), and
+  `list_workspaces` (every workspace/brand-kit on an account — call it first whenever one might hold
+  more than one, since every other tool answers for a single workspace at a time). The connector is
+  now a sixteen-tool contract; the four LinkedIn-specific additions sit behind the same `mora.read.ads`
+  step-up scope as `get_paid_campaign_performance`.
+- Rewrote `skills/linkedin-b2b-campaign-plan` around the new tools: real audience sizing instead of a
+  guessed number, an existing campaign's actual stored setup instead of reasoning from its name alone,
+  matched-audience retargeting as a real option, and a measurement-readiness check that verifies
+  Insight Tag status and conversion-rule attachment structurally rather than only asking the user to
+  confirm each one.
+- Updated `skills/marketing-performance-overview`, `skills/paid-ad-copy`, and `skills/campaign-plan` to
+  call `list_workspaces` first on any account that might hold more than one workspace, cite each
+  campaign's own `ad_account_id` and delivery evidence (`delivery.last_delivery_date`/`last_synced_at`)
+  instead of a bare spend number, surface `connection_health.reconnect_url` rather than reporting an
+  unhealthy connection's figures as current, and — before recommending real budget behind a paid
+  component — check conversion-tracking readiness where this connection can verify it.
+- Reworded the README's tool-count rationale: sixteen tools is a real increase from the nine this
+  connector shipped with, traced to a point-by-point comparison against a working competitor's agent
+  surface, not "more tools by default."
+
 ## 0.8.0 — 2026-09-24
 
 - Synchronized the checked-in contract, README, setup skill, architecture guide, and contract checker to a

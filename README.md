@@ -26,11 +26,19 @@ to plan a Product Hunt launch, draft a week of posts, or check what already work
   and workflow skills.
 - **Read-only tools**: `list_posts`, `get_post_performance`, `get_brand_profile`, `get_brief_workspace`,
   `list_products`, `get_revenue_attribution`, `list_projects`, `list_audiences`, `list_content_angles`,
-  `list_brief_runs`, and `get_paid_campaign_performance` — Google, Meta, and LinkedIn Ads campaign delivery
-  as each platform reports it. That last tool needs a separate `mora.read.ads` consent: a new connection
-  asks only for `mora.read`, and the first time an agent calls the ads tool, Mora asks the account owner to
-  approve ad reporting on its own consent line. No tool can publish, schedule, connect an account, change an
-  ad account, or spend money — Mora treats writes through an unattended agent loop as unsafe to expose.
+  `list_brief_runs`, `get_paid_campaign_performance` (Google, Meta, and LinkedIn Ads campaign delivery as
+  each platform reports it), `estimate_linkedin_audience` (real LinkedIn reach sizing from free-text
+  targeting terms, before a campaign exists), `get_linkedin_campaign_setup` (how one named LinkedIn
+  campaign was built — targeting, schedule, format, budgets, creative copy), `list_linkedin_matched_audiences`
+  (this account's synced LinkedIn retargeting segments and uploaded lists), `get_linkedin_conversion_tracking`
+  (this LinkedIn account's Insight Tag status and synced conversion rules), and `list_workspaces` (every
+  workspace/brand-kit on this account — call it first on any account that might hold more than one, since
+  every other tool answers for one workspace at a time). The five ad-platform tools — `get_paid_campaign_performance`
+  and the four `linkedin_*`/`estimate_linkedin_audience` tools above it — need a separate `mora.read.ads`
+  consent: a new connection asks only for `mora.read`, and the first time an agent calls any of them, Mora
+  asks the account owner to approve ad reporting on its own consent line. No tool can publish, schedule,
+  connect an account, change an ad account, or spend money — Mora treats writes through an unattended agent
+  loop as unsafe to expose.
 - **A brand-voice resource** (`mora://brand/voice`) you can attach once per session so every message Claude
   writes stays on-brand, without re-fetching it per message.
 - **Four launch and performance prompts** — `product_hunt_launch_week`, `first_maker_comment`,
@@ -49,8 +57,12 @@ to plan a Product Hunt launch, draft a week of posts, or check what already work
     social".
   - `skills/marketing-performance-overview` — the canonical answer to "how is my marketing doing
     right now": organic and paid, per channel including LinkedIn, reported separately, never
-    blended into one number. Triggers on open-ended performance questions that don't name a single
-    channel.
+    blended into one number, citing each provider's own ad-account id and delivery evidence
+    (`last_delivery_date`/`last_synced_at`) instead of treating a `null` as "nothing to report."
+    Surfaces a `reconnect_url` rather than reporting an unhealthy connection as zero spend, and
+    checks LinkedIn conversion-tracking readiness before treating a spend recommendation as
+    trackable. Calls `list_workspaces` first on any account that might hold more than one. Triggers
+    on open-ended performance questions that don't name a single channel.
   - `skills/brand-brief` — combines `get_brand_profile` and `list_products` into a portable,
     factual brand + catalogue summary for work happening _outside_ Mora — briefing a designer,
     writing ad copy, prepping a pitch. Triggers on "give me my Mora brand brief", "what does my
@@ -59,13 +71,17 @@ to plan a Product Hunt launch, draft a week of posts, or check what already work
     planned against what's actually gone out and surface overdue or orphaned content. Triggers
     on "check my Mora content calendar for gaps", "am I behind on my content schedule".
   - `skills/paid-ad-copy` — turns real brand, catalogue, audience, angle, and performance data
-    into paid-ad copy and a human-reviewable test matrix. It never creates campaigns or spends money.
+    into paid-ad copy and a human-reviewable test matrix, citing each ad account's own id and
+    delivery evidence rather than a bare number. It never creates campaigns or spends money.
   - `skills/campaign-plan` — turns existing plans, posts, audiences, angles, catalogue facts, and
-    performance into a grounded campaign plan without scheduling or publishing anything.
-  - `skills/linkedin-b2b-campaign-plan` — audience, sizing, format (Sponsored Content vs. Thought
-    Leader Ads), and measurement-readiness reasoning for a LinkedIn B2B campaign, grounded in this
-    account's own LinkedIn delivery history. Read-only: it never creates, edits, or launches a
-    campaign.
+    performance into a grounded campaign plan without scheduling or publishing anything, and checks
+    conversion-tracking readiness before recommending real budget behind a paid section.
+  - `skills/linkedin-b2b-campaign-plan` — audience, real sizing (`estimate_linkedin_audience`),
+    format (Sponsored Content vs. Thought Leader Ads), matched-audience retargeting options, and a
+    verified measurement-readiness check (`get_linkedin_conversion_tracking`'s actual Insight Tag
+    and conversion-rule state, not just a question to ask the user), grounded in this account's own
+    LinkedIn delivery history and, for an existing campaign, its real stored setup
+    (`get_linkedin_campaign_setup`). Read-only: it never creates, edits, or launches a campaign.
 
 ## Why read-only, and why so few tools
 
@@ -75,11 +91,15 @@ an account — happened _with a human reviewing the loop_. Handing write access 
 something Mora can honestly call safe yet.
 
 A small tool count is a measured ceiling, not an economy move: published research on tool-selection accuracy
-shows smaller models' tool-choice accuracy degrading past roughly 10–15 tools in a single context, and Mora's
-own design principle is that a longer tool list is not automatically better for an agent holding it. These
-answer the questions a marketing agent actually asks — including "what real revenue does a channel
-actually deserve credit for", "which audience is this for", and "which content angles or brief findings already
-exist" — and nothing here overlaps.
+shows smaller models' tool-choice accuracy degrading as a tool list grows, and Mora's own design principle
+is that a longer tool list is not automatically better for an agent holding it. Sixteen tools is a real
+increase from the nine this connector shipped with — the five LinkedIn Ads read tools added in 0.9.0 exist
+because a point-by-point comparison against a working competitor's agent surface
+(`docs/research/competitors/supermetrics/` in the Mora app repo) found real, named gaps a LinkedIn B2B
+campaign plan needs answered: real audience sizing, a stored campaign's actual setup, synced retargeting
+segments, and conversion-tracking readiness. Each addition traces to a gap like that, not to "more tools
+by default" — and `list_workspaces` exists specifically so an account with more than one brand kit never
+answers one client's question with another's data.
 
 ## Requirements
 

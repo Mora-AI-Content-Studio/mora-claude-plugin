@@ -39,14 +39,20 @@ private runtime) is why this repo can be public at all.
 
 The connection lets an authorized AI client read the signed-in account's own marketing context before
 drafting content: brand profile, products, posts, recorded performance, projects, audiences, content angles,
-brief research, and revenue attribution. It is designed to reduce confident guesses about a business.
+brief research, revenue attribution, paid-ad delivery across Google/Meta/LinkedIn, and — for LinkedIn Ads —
+real audience sizing, a campaign's stored setup, synced matched audiences, and conversion-tracking
+readiness. An account can hold more than one workspace (brand kit); `list_workspaces` lists them so a
+question about one client's marketing is never answered with another's data. It is designed to reduce
+confident guesses about a business.
 
 It does not publish, schedule, connect accounts, change billing, write the brand kit, or expose the licensed
 third-party Discover corpus. Every exposed tool is read-only. There are two scopes. `mora.read` is what a
-connection requests by default. `mora.read.ads` gates `get_paid_campaign_performance` and is obtained by
-step-up: calling that tool without it returns `403 insufficient_scope` with
-`scope="mora.read mora.read.ads"`, and the client re-authorizes so the account owner can approve ad
-reporting on its own consent line. A `mora.read` grant never receives ad data.
+connection requests by default. `mora.read.ads` gates the five ad-platform tools —
+`get_paid_campaign_performance`, `estimate_linkedin_audience`, `get_linkedin_campaign_setup`,
+`list_linkedin_matched_audiences`, and `get_linkedin_conversion_tracking` — and is obtained by step-up:
+calling any of them without it returns `403 insufficient_scope` with `scope="mora.read mora.read.ads"`,
+and the client re-authorizes so the account owner can approve ad reporting on its own consent line. A
+`mora.read` grant never receives ad data.
 
 ## Ownership and request flow
 
@@ -89,8 +95,12 @@ code, database access, credentials, or a replacement OAuth server.
 Tools are selected by the model. The tools are:
 
 `list_posts`, `get_post_performance`, `get_brand_profile`, `get_brief_workspace`, `list_products`,
-`get_revenue_attribution`, `list_projects`, `list_audiences`, `list_content_angles`, `list_brief_runs`, and
-`get_paid_campaign_performance` (needs `mora.read.ads`).
+`get_revenue_attribution`, `list_projects`, `list_audiences`, `list_content_angles`, `list_brief_runs`,
+`get_paid_campaign_performance` (needs `mora.read.ads`), `estimate_linkedin_audience` (needs
+`mora.read.ads`), `get_linkedin_campaign_setup` (needs `mora.read.ads`), `list_linkedin_matched_audiences`
+(needs `mora.read.ads`), `get_linkedin_conversion_tracking` (needs `mora.read.ads`), and `list_workspaces`
+(this account's workspaces/brand kits — every other tool above answers for one workspace at a time, its
+active/default one unless `workspace_id`/`workspace_name` is passed).
 
 The resource `mora://brand/voice` is attached by the user when they want brand voice to remain in context for
 the conversation. The prompts `product_hunt_launch_week`, `first_maker_comment`,
