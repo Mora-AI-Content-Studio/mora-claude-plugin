@@ -1,5 +1,5 @@
 {
-  "contractVersion": "2026-09-10",
+  "contractVersion": "2026-09-24",
   "endpoint": "https://app.mora-marketer.com/api/mcp",
   "serverCard": "https://app.mora-marketer.com/.well-known/mcp/server-card.json",
   "authorization": {
@@ -30,7 +30,8 @@
   "prompts": [
     "product_hunt_launch_week",
     "first_maker_comment",
-    "write_like_what_worked"
+    "write_like_what_worked",
+    "marketing_performance_overview"
   ],
   "scope": {
     "readOnly": true,

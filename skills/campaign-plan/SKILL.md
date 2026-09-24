@@ -15,6 +15,23 @@ Use for a launch plan, content calendar, campaign direction, or a request to dec
 Do not use it for a single piece of copy, a performance audit, or checking whether an existing plan was
 executed. Route those requests to `paid-ad-copy`, `content-performance-audit`, or `content-gap-check`.
 
+**Do not use this skill for:**
+
+- A single piece of copy — route to `paid-ad-copy`.
+- "How is my marketing/ads performing right now" — route to `marketing-performance-overview`.
+- Whether an existing plan actually got executed — route to `content-gap-check`.
+- LinkedIn-specific audience, sizing, or format decisions for a B2B offer — route to
+  `linkedin-b2b-campaign-plan`, then fold its output into this plan's paid section.
+- Creating projects, scheduling posts, publishing content, or setting ad budgets — this
+  connection has no such tool. Say so plainly if asked; this skill only proposes a plan.
+
+## Preconditions
+
+If the plan includes a paid component and the user wants it grounded in what has already spent,
+`get_paid_campaign_performance` needs the separately consented `mora.read.ads` scope. A step-up
+failure on first call is expected on a connection that only holds `mora.read` — say Mora needs the
+account owner to approve ad reporting, let them re-authorize, then retry once.
+
 ## Procedure
 
 1. Call `get_brand_profile` first. Use it as the factual baseline for the business, voice, audience, and
@@ -26,13 +43,21 @@ executed. Route those requests to `paid-ad-copy`, `content-performance-audit`, o
    language.
 4. Call `get_post_performance` when there is published-history data. Use it to prioritize proven themes or
    formats, but do not claim it establishes causation.
-5. Call `list_products` only when the campaign needs catalogue facts. Use returned product names, prices,
+5. When the plan has a paid component naming a platform (Google, Meta, or LinkedIn Ads), call
+   `get_paid_campaign_performance` with the matching `provider` to ground the paid section in what has
+   actually run — real spend and delivery precedent, never an industry-average guess. A `null` metric
+   means not reported, never zero; report its `note` verbatim when a provider is connected but nothing
+   delivered.
+6. Call `list_products` only when the campaign needs catalogue facts. Use returned product names, prices,
    and descriptions exactly; an empty result means no connected catalogue context is available.
-6. Ask for the campaign objective, time horizon, primary platform, offer, and CTA when they are not
+7. Ask for the campaign objective, time horizon, primary platform, offer, and CTA when they are not
    supplied. State any assumptions that remain after the question.
-7. Produce a plan with a specific objective, audience, angle sequence, content inventory, cadence, CTA
+8. Produce a plan with a specific objective, audience, angle sequence, content inventory, cadence, CTA
    logic, evidence used, and open decisions. Separate recommended organic posts from paid-ad variants; the
    public connection can draft copy but cannot create or manage campaigns.
+9. Close with **one concrete next step** the user can act on immediately, tied to what the tools actually
+   returned (e.g. the single gap to fill before the plan is buildable, or the first slot to fill given
+   what's already scheduled) — not a generic "start posting" line.
 
 ## Quality bar
 

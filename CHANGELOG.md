@@ -2,6 +2,24 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.8.0 — 2026-09-24
+
+- Synchronized the checked-in contract, README, setup skill, architecture guide, and contract checker to a
+  new prompt already live on the server card: `marketing_performance_overview`, the canonical "how is my
+  marketing doing right now" workflow — organic and paid reported as separate figures per provider
+  (including LinkedIn Ads), never blended, with an optional `provider` argument to narrow to one platform.
+- Added `skills/marketing-performance-overview`, packaging that prompt (and its tools-only equivalent for
+  hosts without prompt support) into the same canonical answer shape: per-channel breakdown, honest
+  coverage caveats, and one next step tied to the actual evidence returned rather than a generic list.
+- Added `skills/linkedin-b2b-campaign-plan`: audience/facet reasoning, sizing judgment, format choice
+  (Sponsored Content vs. Thought Leader Ads), and a measurement-readiness check for LinkedIn B2B campaigns,
+  grounded in the account's own LinkedIn delivery history. Read-only — it never creates, edits, or launches
+  a campaign; this connection has no such tool.
+- Upgraded `paid-ad-copy` and `campaign-plan` with explicit preconditions (the `mora.read.ads` step-up),
+  negative routing to the two new skills and to each other, an explicit null-means-not-reported-never-zero
+  rule wherever `get_paid_campaign_performance` is cited, and a result-driven "what to do next" step instead
+  of a generic close.
+
 ## 0.7.0 — 2026-09-10
 
 - Added `get_paid_campaign_performance`: Google, Meta, and LinkedIn Ads campaign delivery as each platform

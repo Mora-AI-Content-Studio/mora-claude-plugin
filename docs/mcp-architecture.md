@@ -93,8 +93,9 @@ Tools are selected by the model. The tools are:
 `get_paid_campaign_performance` (needs `mora.read.ads`).
 
 The resource `mora://brand/voice` is attached by the user when they want brand voice to remain in context for
-the conversation. The prompts `product_hunt_launch_week`, `first_maker_comment`, and
-`write_like_what_worked` are named user-invoked workflows, not hidden autonomous actions.
+the conversation. The prompts `product_hunt_launch_week`, `first_maker_comment`,
+`write_like_what_worked`, and `marketing_performance_overview` are named user-invoked workflows,
+not hidden autonomous actions.
 
 Clients should inspect negotiated capabilities. A client may support tools without supporting resources or
 prompts; the connector does not assume every host renders every primitive identically.

@@ -33,11 +33,13 @@ to plan a Product Hunt launch, draft a week of posts, or check what already work
   ad account, or spend money — Mora treats writes through an unattended agent loop as unsafe to expose.
 - **A brand-voice resource** (`mora://brand/voice`) you can attach once per session so every message Claude
   writes stays on-brand, without re-fetching it per message.
-- **Three launch-workflow prompts** — `product_hunt_launch_week`, `first_maker_comment`, and
-  `write_like_what_worked` — most notably a full Product Hunt launch week that already knows
-  Product Hunt's current rules (no vote solicitation, no "Coming Soon" pages — retired August 2025) so you
-  don't have to.
-- **Six skills** that package the tools above into actual workflows instead of leaving you to
+- **Four launch and performance prompts** — `product_hunt_launch_week`, `first_maker_comment`,
+  `write_like_what_worked`, and `marketing_performance_overview` — most notably a full Product Hunt
+  launch week that already knows Product Hunt's current rules (no vote solicitation, no "Coming
+  Soon" pages — retired August 2025) so you don't have to, and a canonical "how is my marketing
+  doing right now" workflow that reports organic and paid separately, per provider, and never
+  blends the two into one figure.
+- **Eight skills** that package the tools above into actual workflows instead of leaving you to
   chain tool calls yourself:
   - `skills/mora-mcp-setup` — first connection, what each tool and prompt is for. Triggers when
     you ask about connecting to or using Mora.
@@ -45,6 +47,10 @@ to plan a Product Hunt launch, draft a week of posts, or check what already work
     synthesized brief on what's actually working (platform, theme, timing) and what to do next.
     Triggers on "how is my content performing", "audit my Mora posts", "what's working on my
     social".
+  - `skills/marketing-performance-overview` — the canonical answer to "how is my marketing doing
+    right now": organic and paid, per channel including LinkedIn, reported separately, never
+    blended into one number. Triggers on open-ended performance questions that don't name a single
+    channel.
   - `skills/brand-brief` — combines `get_brand_profile` and `list_products` into a portable,
     factual brand + catalogue summary for work happening _outside_ Mora — briefing a designer,
     writing ad copy, prepping a pitch. Triggers on "give me my Mora brand brief", "what does my
@@ -56,6 +62,10 @@ to plan a Product Hunt launch, draft a week of posts, or check what already work
     into paid-ad copy and a human-reviewable test matrix. It never creates campaigns or spends money.
   - `skills/campaign-plan` — turns existing plans, posts, audiences, angles, catalogue facts, and
     performance into a grounded campaign plan without scheduling or publishing anything.
+  - `skills/linkedin-b2b-campaign-plan` — audience, sizing, format (Sponsored Content vs. Thought
+    Leader Ads), and measurement-readiness reasoning for a LinkedIn B2B campaign, grounded in this
+    account's own LinkedIn delivery history. Read-only: it never creates, edits, or launches a
+    campaign.
 
 ## Why read-only, and why so few tools
 

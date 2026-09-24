@@ -24,6 +24,7 @@ const expectedPrompts = [
   "product_hunt_launch_week",
   "first_maker_comment",
   "write_like_what_worked",
+  "marketing_performance_overview",
 ];
 const repositoryUrl =
   "https://github.com/Mora-AI-Content-Studio/mora-claude-plugin";
@@ -92,10 +93,10 @@ if (card) {
     );
 
   if (JSON.stringify(actualPrompts) === JSON.stringify(expectedPrompts))
-    pass("three prompt inventory");
+    pass("prompt inventory");
   else
     fail(
-      "three prompt inventory",
+      "prompt inventory",
       `expected ${expectedPrompts.join(", ")}, got ${actualPrompts?.join(", ")}`,
     );
 
