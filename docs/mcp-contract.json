@@ -1,5 +1,5 @@
 {
-  "contractVersion": "2026-09-24",
+  "contractVersion": "2026-11-18",
   "endpoint": "https://app.mora-marketer.com/api/mcp",
   "serverCard": "https://app.mora-marketer.com/.well-known/mcp/server-card.json",
   "authorization": {
@@ -9,7 +9,11 @@
     "clientIdentification": "client_id_metadata_document",
     "pkce": "S256",
     "scope": "mora.read",
-    "scopesSupported": ["mora.read", "mora.read.ads"],
+    "scopesSupported": [
+      "mora.read",
+      "mora.read.ads",
+      "mora.write.knowledge"
+    ],
     "stepUpScope": "mora.read.ads",
     "accessToken": "opaque_bearer"
   },
@@ -23,27 +27,68 @@
     "list_projects",
     "list_audiences",
     "list_content_angles",
+    "find_ads",
+    "summarize_ad_patterns",
     "list_brief_runs",
     "get_paid_campaign_performance",
     "estimate_linkedin_audience",
     "get_linkedin_campaign_setup",
     "list_linkedin_matched_audiences",
     "get_linkedin_conversion_tracking",
-    "list_workspaces"
+    "get_workspace_insights",
+    "get_paid_delivery_status",
+    "get_paid_trend",
+    "get_paid_audience_delivery",
+    "get_conversion_setup",
+    "get_creative_performance",
+    "get_google_search_terms",
+    "audit_paid_account",
+    "list_workspaces",
+    "search_sources",
+    "read_source",
+    "list_sources",
+    "save_source",
+    "upload_attached_file",
+    "request_upload_link",
+    "update_source",
+    "verify_draft",
+    "review_draft",
+    "check_copy",
+    "get_skill",
+    "search_tools",
+    "describe"
   ],
-  "resources": ["mora://brand/voice"],
+  "resources": [
+    "mora://brand/voice"
+  ],
   "prompts": [
     "product_hunt_launch_week",
     "first_maker_comment",
     "write_like_what_worked",
-    "marketing_performance_overview"
+    "marketing_performance_overview",
+    "research_from_sources",
+    "presentation_from_sources",
+    "write_in_brand_voice",
+    "competitor_profile",
+    "industry_trends",
+    "meeting_one_pager",
+    "respond_to_article",
+    "valuation_to_property_tax",
+    "marketing_diagnosis"
   ],
   "scope": {
-    "readOnly": true,
-    "accountScoped": true
+    "readOnly": false,
+    "accountScoped": true,
+    "writeTools": [
+      "save_source",
+      "upload_attached_file",
+      "request_upload_link",
+      "update_source"
+    ],
+    "writesNote": "The four write tools only add to or relabel the account's own knowledge library and sit behind the separately consented mora.write.knowledge scope (step-up). None deletes anything. No tool publishes, schedules, connects an account, changes billing or writes a brand kit."
   },
   "limitations": {
-    "writes": false,
+    "writes": "knowledge library only, step-up scope",
     "apiKeys": false,
     "dynamicClientRegistration": false,
     "discoverCorpus": false,
@@ -58,7 +103,11 @@
         "codex-cli-0.147.0": "fails — `codex mcp login` errors immediately with \"Dynamic client registration not supported\"; live-tested against this endpoint"
       }
     },
-    "unverified": ["claude-desktop", "vscode", "cursor"],
+    "unverified": [
+      "claude-desktop",
+      "vscode",
+      "cursor"
+    ],
     "blockedByDesign": {
       "windsurf": "Windsurf's remote MCP support is API-key only as of this writing; this server has no API-key program, OAuth only"
     }

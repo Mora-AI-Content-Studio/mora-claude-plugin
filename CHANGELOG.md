@@ -2,6 +2,23 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.10.0 — 2026-11-18
+
+- Brought the checked-in contract, README, setup skill, architecture guide and contract checker up to what the
+  server card already lists: 39 tools and 13 prompts, not sixteen and four. Added the two ad-library tools
+  `find_ads` and `summarize_ad_patterns` (stored competitor ads as text and links, with the library's reasons
+  and, for ads Mora has read, hook, angle and offer; counts across up to 40 ads), and documented the paid-depth
+  tools, the knowledge-library tools, the draft checks and the helpers (`get_skill`, `search_tools`, `describe`).
+- Corrected the read-only claim. Four tools write, all to the account's own knowledge library behind the
+  separately consented `mora.write.knowledge` scope (`save_source`, `upload_attached_file`,
+  `request_upload_link`, `update_source`); nothing publishes, schedules, connects an account or spends money. The
+  contract checker now asserts exactly those four write tools instead of `readOnly: true`.
+- Replaced the "so few tools" rationale with how to keep a long list usable: start from the core tools, use
+  `search_tools` and `describe`, or connect with `?profile=compact` for lighter descriptions. The bundled
+  connection still uses the plain endpoint.
+- Not changed: `chatgpt-app-submission.json` and the OpenAI submission documents still describe the sixteen-tool
+  read-only set that was submitted, and the Codex manifest and `server.json` versions.
+
 ## 0.9.0 — 2026-09-24
 
 - Synchronized the checked-in contract, README, setup skill, architecture guide, and contract checker

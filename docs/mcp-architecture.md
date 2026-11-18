@@ -46,8 +46,19 @@ question about one client's marketing is never answered with another's data. It 
 confident guesses about a business.
 
 It does not publish, schedule, connect accounts, change billing, write the brand kit, or expose the licensed
-third-party Discover corpus. Every exposed tool is read-only. There are two scopes. `mora.read` is what a
-connection requests by default. `mora.read.ads` gates the five ad-platform tools —
+third-party Discover corpus. Every exposed tool reads except four that write only to the account's own knowledge
+library: `save_source`, `upload_attached_file`, `request_upload_link` and `update_source`. These add or relabel
+and never delete, and sit behind the separately consented `mora.write.knowledge` scope. The server lists 39
+tools in all. The rest, by group: the ad library as text and links (`find_ads`, `summarize_ad_patterns`), paid
+depth (`get_workspace_insights`, `get_paid_delivery_status`, `get_paid_trend`, `get_paid_audience_delivery`,
+`get_conversion_setup`, `get_creative_performance`, `get_google_search_terms`, `audit_paid_account`), the
+knowledge library and draft checks (`search_sources`, `read_source`, `list_sources`, `verify_draft`,
+`review_draft`, `check_copy`), and helpers (`get_skill`, `search_tools`, `describe`). The server also lists
+thirteen prompts: `research_from_sources`, `presentation_from_sources`, `write_in_brand_voice`,
+`competitor_profile`, `industry_trends`, `meeting_one_pager`, `respond_to_article`,
+`valuation_to_property_tax` and `marketing_diagnosis` besides the four named in the README.
+`/api/mcp?profile=compact` lists the same tools with lighter descriptions. There are three scopes. `mora.read` is
+what a connection requests by default. `mora.read.ads` gates the ad-platform tools, including the five —
 `get_paid_campaign_performance`, `estimate_linkedin_audience`, `get_linkedin_campaign_setup`,
 `list_linkedin_matched_audiences`, and `get_linkedin_conversion_tracking` — and is obtained by step-up:
 calling any of them without it returns `403 insufficient_scope` with `scope="mora.read mora.read.ads"`,
@@ -68,11 +79,11 @@ sequenceDiagram
     R-->>C: authorization server location
     C->>A: authorization_code request<br/>client_id = CIMD https:// URL, PKCE S256
     A->>A: fetch + validate client's CIMD document<br/>(no /register endpoint — DCR is not supported)
-    A->>U: consent screen (mora.read, read-only; mora.read.ads only on step-up)
+    A->>U: consent screen (mora.read; mora.read.ads and mora.write.knowledge only on step-up)
     U-->>A: approve
     A-->>C: opaque OAuth bearer token
     C->>M: POST JSON-RPC /api/mcp (Bearer token on every request)
-    M->>M: resolve account owner -> read-only tool/resource/prompt handlers
+    M->>M: resolve account owner -> tool/resource/prompt handlers
     M-->>C: result, scoped to the consenting account
 ```
 

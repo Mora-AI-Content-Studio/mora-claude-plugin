@@ -16,13 +16,42 @@ const expectedTools = [
   "list_projects",
   "list_audiences",
   "list_content_angles",
+  "find_ads",
+  "summarize_ad_patterns",
   "list_brief_runs",
   "get_paid_campaign_performance",
   "estimate_linkedin_audience",
   "get_linkedin_campaign_setup",
   "list_linkedin_matched_audiences",
   "get_linkedin_conversion_tracking",
+  "get_workspace_insights",
+  "get_paid_delivery_status",
+  "get_paid_trend",
+  "get_paid_audience_delivery",
+  "get_conversion_setup",
+  "get_creative_performance",
+  "get_google_search_terms",
+  "audit_paid_account",
   "list_workspaces",
+  "search_sources",
+  "read_source",
+  "list_sources",
+  "save_source",
+  "upload_attached_file",
+  "request_upload_link",
+  "update_source",
+  "verify_draft",
+  "review_draft",
+  "check_copy",
+  "get_skill",
+  "search_tools",
+  "describe",
+];
+const expectedWriteTools = [
+  "save_source",
+  "upload_attached_file",
+  "request_upload_link",
+  "update_source",
 ];
 const expectedResource = "mora://brand/voice";
 const expectedPrompts = [
@@ -30,6 +59,15 @@ const expectedPrompts = [
   "first_maker_comment",
   "write_like_what_worked",
   "marketing_performance_overview",
+  "research_from_sources",
+  "presentation_from_sources",
+  "write_in_brand_voice",
+  "competitor_profile",
+  "industry_trends",
+  "meeting_one_pager",
+  "respond_to_article",
+  "valuation_to_property_tax",
+  "marketing_diagnosis",
 ];
 const repositoryUrl =
   "https://github.com/Mora-AI-Content-Studio/mora-claude-plugin";
@@ -82,10 +120,10 @@ if (card) {
     );
 
   if (JSON.stringify(actualTools) === JSON.stringify(expectedTools))
-    pass("ten-tool inventory");
+    pass("tool inventory");
   else
     fail(
-      "ten-tool inventory",
+      "tool inventory",
       `expected ${expectedTools.join(", ")}, got ${actualTools?.join(", ")}`,
     );
 
@@ -105,11 +143,15 @@ if (card) {
       `expected ${expectedPrompts.join(", ")}, got ${actualPrompts?.join(", ")}`,
     );
 
-  if (card._scope?.readOnly === true) pass("read-only scope declaration");
+  const actualWrites = card.capabilities?.tools
+    ?.filter(({ tier }) => tier === "mutate")
+    .map(({ name }) => name);
+  if (JSON.stringify(actualWrites) === JSON.stringify(expectedWriteTools))
+    pass("only the four knowledge-library write tools");
   else
     fail(
-      "read-only scope declaration",
-      "server card does not declare _scope.readOnly=true",
+      "write tools",
+      `expected only ${expectedWriteTools.join(", ")}, got ${actualWrites?.join(", ")}`,
     );
 
   if (
@@ -175,14 +217,15 @@ try {
       `missing ${authorizationServerUrl}`,
     );
   if (
-    contract.scope?.readOnly === true &&
-    contract.scope?.accountScoped === true
+    contract.scope?.accountScoped === true &&
+    JSON.stringify(contract.scope?.writeTools) ===
+      JSON.stringify(expectedWriteTools)
   )
     pass("contract safety scope");
   else
     fail(
       "contract safety scope",
-      "contract must declare read-only account-scoped access",
+      "contract must declare account-scoped access and exactly the knowledge-library write tools",
     );
 } catch (error) {
   fail(
