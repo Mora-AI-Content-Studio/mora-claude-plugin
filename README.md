@@ -16,7 +16,7 @@
 [![Tools](https://img.shields.io/badge/tools-42-0c3a46.svg)](#what-claude-can-do)
 [![Setup guide](https://img.shields.io/badge/setup%20guide-help%20center-0c3a46.svg)](https://www.mora-marketer.com/help/connections/connect-claude)
 
-Claude reads your real brand, posts and ad results from [Mora](https://www.mora-marketer.com), so it writes and plans from facts. It cannot publish, change an ad account or spend. Connecting is free.
+Claude or Codex reads your real brand, posts and ad results from [Mora](https://www.mora-marketer.com), so it writes and plans from facts. It cannot publish, change an ad account or spend. Connecting is free.
 
 ## Install
 
@@ -37,7 +37,17 @@ claude plugin marketplace add https://github.com/Mora-AI-Content-Studio/mora-cla
 claude plugin install mora
 ```
 
-### Or paste this to your agent
+### Codex
+
+```bash
+codex plugin marketplace add Mora-AI-Content-Studio/mora-claude-plugin
+codex plugin add mora@mora
+codex mcp login mora
+```
+
+Codex asks for every permission at once, including the three that save. Check the boxes on Mora's approval screen before you choose **Allow**.
+
+### Or paste this to Claude Code
 
 ```text
 Set up Mora for me. Run `claude plugin marketplace add https://github.com/Mora-AI-Content-Studio/mora-claude-plugin`,
@@ -105,7 +115,7 @@ None of these publishes, spends or makes media. `plan_campaign` prices a make; y
 | Claude web | Verified 29 November 2026 |
 | Claude Code | Supported, this repository is its plugin |
 | Claude Desktop | Expected, not yet verified |
-| Codex CLI | 0.147.0 needed dynamic client registration, which Mora does not offer |
+| Codex CLI | 0.171.0 installs and signs in, 29 November 2026. Tool calls not yet verified |
 | Cursor, VS Code | Not verified |
 | Windsurf | Not yet, it needs an API key |
 
