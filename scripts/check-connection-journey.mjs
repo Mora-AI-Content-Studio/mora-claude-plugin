@@ -113,9 +113,21 @@ const checks = [
       ),
   ],
   [
-    "Developer page offers a Claude web connector URL",
-    async () =>
-      assert.ok((await body(developer)).includes("Copy connector URL")),
+    "Developer page offers a copyable connector address and a working Claude setup target",
+    async () => {
+      const html = await body(developer);
+      assert.match(
+        html,
+        /<button\b[^>]*aria-label="copy (?:the )?connector (?:url|address)"/i,
+      );
+      const hrefs = [
+        ...html.matchAll(/<a\b[^>]*href="(https:\/\/claude\.ai\/[^"]+)"/g),
+      ].map((match) => new URL(match[1].replaceAll("&amp;", "&")));
+      assert.ok(
+        hrefs.some((url) => url.searchParams.get("connectorUrl") === endpoint),
+        "Claude setup must point to the production MCP endpoint",
+      );
+    },
   ],
   [
     "Marketing agent index links to the setup guide",

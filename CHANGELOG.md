@@ -2,6 +2,10 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.11.1 — 2026-11-29
+
+- Campaign planning can fetch the production handoff for product stills, cards, hook comparisons, motion and landing pages. It distinguishes missing or unrequested previews from returned links.
+
 ## 0.11.0 — 2026-11-29
 
 - Added verified Claude web first-connection instructions and the customer setup guide.
