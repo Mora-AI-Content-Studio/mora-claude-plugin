@@ -110,6 +110,8 @@ accuracy shows smaller models' tool-choice accuracy degrading as a list grows. T
 
 **Claude web.** Open [Claude’s connector settings](https://claude.ai/settings/connectors), choose **Add → Add custom connector**, name it Mora, and paste `https://app.mora-marketer.com/api/mcp`. Choose Connect and sign in to Mora. If an organization manages connectors, its administrator may need to add it.
 
+If you switch Claude accounts, check the connectors in the account you are using. In the November 2026 check, Claude reported the connector unavailable until it was added to the second account. For paid-ad reporting, Claude displayed **Reconnect** to request the extra permission. You can keep using standard reads without granting it.
+
 **Claude Code.** Run these commands and complete the browser consent prompt on first use.
 
 ```sh
