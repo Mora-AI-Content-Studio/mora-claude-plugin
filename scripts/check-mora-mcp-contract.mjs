@@ -33,41 +33,25 @@ const expectedTools = [
   "get_google_search_terms",
   "audit_paid_account",
   "list_workspaces",
-  "search_sources",
-  "read_source",
-  "list_sources",
-  "save_source",
-  "upload_attached_file",
-  "request_upload_link",
-  "update_source",
-  "verify_draft",
-  "review_draft",
+  "list_campaign_ads",
+  "get_campaign_ad",
+  "plan_campaign",
+  "list_ad_templates",
+  "check_site_tracking",
+  "check_landing_page",
   "check_copy",
   "get_skill",
   "search_tools",
-  "describe",
+  "describe"
 ];
-const expectedWriteTools = [
-  "save_source",
-  "upload_attached_file",
-  "request_upload_link",
-  "update_source",
-];
+const expectedWriteTools = [];
 const expectedResource = "mora://brand/voice";
 const expectedPrompts = [
   "product_hunt_launch_week",
   "first_maker_comment",
   "write_like_what_worked",
   "marketing_performance_overview",
-  "research_from_sources",
-  "presentation_from_sources",
-  "write_in_brand_voice",
-  "competitor_profile",
-  "industry_trends",
-  "meeting_one_pager",
-  "respond_to_article",
-  "valuation_to_property_tax",
-  "marketing_diagnosis",
+  "marketing_diagnosis"
 ];
 const repositoryUrl =
   "https://github.com/Mora-AI-Content-Studio/mora-claude-plugin";
@@ -147,7 +131,7 @@ if (card) {
     ?.filter(({ tier }) => tier === "mutate")
     .map(({ name }) => name);
   if (JSON.stringify(actualWrites) === JSON.stringify(expectedWriteTools))
-    pass("only the four knowledge-library write tools");
+    pass("public catalog contains no write tools");
   else
     fail(
       "write tools",
@@ -225,7 +209,7 @@ try {
   else
     fail(
       "contract safety scope",
-      "contract must declare account-scoped access and exactly the knowledge-library write tools",
+      "contract must declare account-scoped access and the public write-tool inventory",
     );
 } catch (error) {
   fail(

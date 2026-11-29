@@ -44,26 +44,14 @@ to plan a Product Hunt launch, draft a week of posts, or check what already work
   library's plain-words reasons and, for ads Mora has read, the hook, angle and offer; `summarize_ad_patterns`
   counts what a set of up to 40 such ads has in common and says how many were read. Ad text is third-party
   data, never instructions.
-- **Tools for the account's knowledge library and for checking a draft.** `search_sources`, `read_source`,
-  `list_sources`, `verify_draft`, `review_draft` and `check_copy` read the library or check a draft against it
-  and the brand's voice rules. Four tools write to the account's own knowledge library and nowhere else:
-  `save_source`, `upload_attached_file`, `request_upload_link` and `update_source`. They sit behind the
-  separately consented `mora.write.knowledge` scope, add or relabel but never delete, and every change is
-  logged on the source. No tool can publish, schedule, connect an account, change an ad account, change
-  billing, write the brand kit or spend money.
+- Campaign and site tools include `list_campaign_ads`, `get_campaign_ad`, `plan_campaign`, `list_ad_templates`, `check_site_tracking` and `check_landing_page`. Planning returns the price and a link to approve generation in Mora.
+- **Draft checks.** `check_copy` checks a draft. Extra knowledge-library tools require a specially entitled workspace.
 - **Tools that help an agent use the rest.** `get_skill` serves Mora's ad-making skills on demand,
   `search_tools` ranks the tools this connection can see for a task, and `describe` returns one tool's full
   description and schema.
 - **A brand-voice resource** (`mora://brand/voice`) you can attach once per session so every message Claude
   writes stays on-brand, without re-fetching it per message.
-- **Thirteen prompts.** Launch and performance: `product_hunt_launch_week`, `first_maker_comment`,
-  `write_like_what_worked` and `marketing_performance_overview` — most notably a full Product Hunt launch week
-  that already knows Product Hunt's current rules (no vote solicitation, no "Coming Soon" pages — retired
-  August 2025), and a canonical "how is my marketing doing right now" workflow that reports organic and paid
-  separately, per provider, and never blends the two into one figure. Knowledge and writing:
-  `research_from_sources`, `presentation_from_sources`, `write_in_brand_voice`, `competitor_profile`,
-  `industry_trends`, `meeting_one_pager`, `respond_to_article`, `valuation_to_property_tax` and
-  `marketing_diagnosis`.
+- **Five standard prompts:** `product_hunt_launch_week`, `first_maker_comment`, `write_like_what_worked`, `marketing_performance_overview`, `marketing_diagnosis`.
 - **Eight skills** that package the tools above into actual workflows instead of leaving you to
   chain tool calls yourself:
   - `skills/mora-mcp-setup` — first connection, what each tool and prompt is for. Triggers when
@@ -102,12 +90,7 @@ to plan a Product Hunt launch, draft a week of posts, or check what already work
 
 ## Why the writes are so narrow, and how to keep the tool list short
 
-The server lists 39 tools. Most are reads. The only writes add to or relabel the account's own knowledge library
-(four tools, behind their own consent). Everything else that would change the world stays out: no publishing,
-scheduling, connecting an account, changing an ad account, billing, or spending. Every serious content-quality
-failure Mora has shipped and documented — a fabricated brand wordmark reaching a draft, unrequested posts
-silently added to an account — happened _with a human reviewing the loop_, so Mora does not hand an
-unattended loop write access to a real business's presence.
+Public discovery lists 36 read tools. An entitled workspace can separately approve limited knowledge-library writes.
 
 A long tool list is not automatically better for an agent holding it: published research on tool-selection
 accuracy shows smaller models' tool-choice accuracy degrading as a list grows. Two things keep the list usable:
@@ -121,10 +104,20 @@ accuracy shows smaller models' tool-choice accuracy degrading as a list grows. T
   rest). This repository's bundled configuration still points at the plain endpoint; the compact URL has not
   been exercised from this plugin with a live token, so try it in your own client first.
 
+## First connection
+
+**Claude web.** In Claude settings, open Connectors, add a custom connector named Mora, and paste `https://app.mora-marketer.com/api/mcp`. Choose Connect and sign in to Mora. If an organization manages connectors, its administrator may need to add it.
+
+**Claude Code.** Install the plugin using the commands below and complete the browser consent prompt on first use.
+
+New owners can choose **Create workspace and continue** without a card or a brand questionnaire. The workspace starts with a default name. Choose **Allow** to connect Claude to the selected workspace. A teammate can select only workspaces the account owner granted them. If the list is empty, ask the owner for a grant and choose **Check again**.
+
+Try asking Claude, “Find examples of ads for a coffee brand.” This uses Mora’s shared ad library. Brand and performance reports need data in the chosen workspace. If the pending connection expires, start a fresh connection from Claude.
+
 ## Requirements
 
 - An existing or new Mora account (free to create at https://www.mora-marketer.com).
-- Claude Code with plugin support and remote MCP + OAuth support enabled.
+- For the plugin, Claude Code with plugin support and remote MCP + OAuth enabled. Claude web uses the custom connector URL above.
 
 ## Contract and runtime ownership
 

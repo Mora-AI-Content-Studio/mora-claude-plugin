@@ -46,17 +46,9 @@ question about one client's marketing is never answered with another's data. It 
 confident guesses about a business.
 
 It does not publish, schedule, connect accounts, change billing, write the brand kit, or expose the licensed
-third-party Discover corpus. Every exposed tool reads except four that write only to the account's own knowledge
-library: `save_source`, `upload_attached_file`, `request_upload_link` and `update_source`. These add or relabel
-and never delete, and sit behind the separately consented `mora.write.knowledge` scope. The server lists 39
-tools in all. The rest, by group: the ad library as text and links (`find_ads`, `summarize_ad_patterns`), paid
-depth (`get_workspace_insights`, `get_paid_delivery_status`, `get_paid_trend`, `get_paid_audience_delivery`,
-`get_conversion_setup`, `get_creative_performance`, `get_google_search_terms`, `audit_paid_account`), the
-knowledge library and draft checks (`search_sources`, `read_source`, `list_sources`, `verify_draft`,
-`review_draft`, `check_copy`), and helpers (`get_skill`, `search_tools`, `describe`). The server also lists
-thirteen prompts: `research_from_sources`, `presentation_from_sources`, `write_in_brand_voice`,
-`competitor_profile`, `industry_trends`, `meeting_one_pager`, `respond_to_article`,
-`valuation_to_property_tax` and `marketing_diagnosis` besides the four named in the README.
+third-party Discover corpus. Public discovery lists 36 read tools. Campaign and site tools include `list_campaign_ads`, `get_campaign_ad`, `plan_campaign`, `list_ad_templates`, `check_site_tracking` and `check_landing_page`. Planning returns the price and a link to approve generation in Mora. The standard prompts are `product_hunt_launch_week`, `first_maker_comment`, `write_like_what_worked`, `marketing_performance_overview`, `marketing_diagnosis`. Specially entitled workspaces expose additional knowledge tools and prompts after consent.
+Additional tools for reporting, copy checks and tool discovery include `find_ads`, `summarize_ad_patterns`, `get_workspace_insights`, `get_paid_delivery_status`, `get_paid_trend`, `get_paid_audience_delivery`, `get_conversion_setup`, `get_creative_performance`, `get_google_search_terms`, `audit_paid_account`, `check_copy`, `get_skill`, `search_tools`, `describe`.
+
 `/api/mcp?profile=compact` lists the same tools with lighter descriptions. There are three scopes. `mora.read` is
 what a connection requests by default. `mora.read.ads` gates the ad-platform tools, including the five —
 `get_paid_campaign_performance`, `estimate_linkedin_audience`, `get_linkedin_campaign_setup`,
