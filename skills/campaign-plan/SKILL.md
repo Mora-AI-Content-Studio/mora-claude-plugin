@@ -70,6 +70,14 @@ executed. Route those requests to `paid-ad-copy`, `content-performance-audit`, o
     returned (e.g. the single gap to fill before the plan is buildable, or the first slot to fill given
     what's already scheduled) — not a generic "start posting" line.
 
+## Image and motion deliverables
+
+Load `get_skill` with `static-ad-critic` for pictures or `video-ad-critic` for clips and shot plans. Reuse the board’s product, placement, approved words and references. For an existing ad, use `list_campaign_ads`, then `get_campaign_ad`. Follow `newer_version_id` to review the current edit.
+
+For a still, distinguish the owned product reference from layout inspiration. Name the part that must survive each crop. Check `width_px`, `height_px` and `aspect_matches` for each picture. Missing dimensions are unknown. Inspect the delivered picture before judging label legibility or framing. Request picture links only for a requested visual review.
+
+For motion, describe the starting frame, one observable action, the ending frame and what must stay consistent across cuts. Identify when the CTA appears. A still supports a brief; verifying motion, pacing or audio requires the rendered clip. Hand off production through the board’s existing in-app approval step.
+
 ## Quality bar
 
 - Every recommendation must trace to account data, a user-provided goal, or a clearly labeled assumption.

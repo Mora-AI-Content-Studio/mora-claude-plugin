@@ -42,6 +42,10 @@ Call `get_brand_profile` (or attach the `mora://brand/voice` resource) before wr
 Mora's own house rule, carried into this plugin because a model that skips this step writes fluent,
 confident, off-brand copy about a business it does not actually know.
 
+## Review campaign media
+
+Load `get_skill` with `static-ad-critic` for a finished picture or `video-ad-critic` for a clip or motion brief. Start with the current board ad and inspect each requested placement. The campaign-plan skill covers the handoff to the board’s approval step.
+
 ## Tools
 
 Campaign and site tools include `list_campaign_ads`, `get_campaign_ad`, `plan_campaign`, `list_ad_templates`, `check_site_tracking` and `check_landing_page`. Planning returns the price and a link to approve generation in Mora.

@@ -2,6 +2,12 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.11.0 — 2026-11-29
+
+- Added verified Claude web first-connection instructions and the customer setup guide.
+- Campaign planning and connector setup now load Mora’s static or video review skill on demand. Picture review checks the delivered crop. Motion briefs identify the starting frame, action, ending frame and continuity to preserve.
+- The hosted server ships separately from the plugin. Installing these skills initiates no generation jobs.
+
 ## 0.10.0 — 2026-11-18
 
 - Brought the checked-in contract, README, setup skill, architecture guide and contract checker up to what the
