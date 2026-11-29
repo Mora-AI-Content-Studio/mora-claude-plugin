@@ -131,7 +131,7 @@ Mora Home already saves chat documents on a board and can make one the campaign 
 
 ## A marketer’s board workflow
 
-1. Read the current document and its revision with `get_board_brief`. Save a separate idea with `save_board_draft`. Use `update_board_brief` for an explicit edit or to make a reviewed document the working brief. A stale revision requires another read.
+1. Read the current document and its revision with `get_board_brief`. Save a separate idea with `save_board_draft`. Use `update_board_brief` for an explicit edit or to make a reviewed document the working brief. Changes to the approved product, offer, end date or never-say list go in the structured brief details. A stale revision requires another read.
 2. Ask `get_board_performance` for this board’s linked paid campaigns. Figures are scoped by provider and ad account. An unlinked board has no attributable results.
 3. For a LinkedIn text post, `prepare_linkedin_post` saves the exact words as an unscheduled draft and returns its Mora editor link. Review the text, destination, media and time in Mora before choosing Schedule or Post now. `get_linkedin_post_receipt` reports the recorded target state and provider reference when available. A saved draft or scheduled time is not a published post.
 
