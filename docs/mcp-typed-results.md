@@ -20,7 +20,6 @@ This means an integration can rely on the published contract rather than parsing
 - `empty_input`: no provider-confirmed metrics exist; this is not a zero-performance claim.
 - `error`: Mora could not retrieve the evidence; do not treat it as an empty result.
 
-The same owner-scoped provider-performance reader powers Mora's internal AI SDK tool and the public MCP tool. Internal workflows call that service directly; they never make an HTTP call back into Mora's public MCP endpoint.
 
 ## AI SDK typed consumption
 
