@@ -11,7 +11,7 @@ Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 1. Check the live server card and OAuth metadata.
 2. Update `README.md`, the relevant skill, `docs/mcp-architecture.md`, and `docs/mcp-contract.json` together
    when the public contract changes.
-   Keep the current safety boundary (`mora.read` by default, writes only to the knowledge library by step-up, account-scoped) explicit when changing auth or
+   Keep the current safety boundary (`mora.read` by default, each write behind its own consent, account-scoped) explicit when changing auth or
    capability documentation.
 3. Run the no-dependency contract check:
 

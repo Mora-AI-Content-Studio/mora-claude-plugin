@@ -1,220 +1,135 @@
-# Mora AI
+<p>
+  <a href="https://www.mora-marketer.com/developers/mcp">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg">
+      <img alt="Mora for Claude. Your real brand, results and ads, inside your agent." src="./assets/header-light.svg" width="600">
+    </picture>
+  </a>
+</p>
 
-Codex guesses your brand voice. [Mora AI](https://www.mora-marketer.com) gives it the real one, plus your real
-catalogue and performance.
+# Mora for Claude
 
-## What is Mora AI
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+[![Version](https://img.shields.io/badge/version-0.13.1-green.svg)](./CHANGELOG.md)
+[![Skills](https://img.shields.io/badge/skills-8-blueviolet.svg)](#skills)
+[![Tools](https://img.shields.io/badge/tools-42-0c3a46.svg)](#what-claude-can-do)
+[![Setup guide](https://img.shields.io/badge/setup%20guide-help%20center-0c3a46.svg)](https://www.mora-marketer.com/help/connections/connect-claude)
 
-Mora serves solo creators and small teams building an audience or a brand, not only stores. That covers a
-Shopify or DTC operator who wants a product named correctly instead of invented, a coach or speaker building
-a personal brand on LinkedIn with no catalogue at all, and a full-time creator posting daily across three
-platforms. Mora also has a franchise tier for multi-location owners and an enterprise tier for organizations
-running governed brand templates. It plans, drafts, gets human approval, schedules and publishes content,
-and closes the loop with real engagement and, for connected Shopify stores, revenue attribution. What Mora
-does that a generic content tool doesn't: it grounds every draft in the account's own real data, not a
-brand-voice guess.
+Claude or Codex reads your real brand, posts and ad results from [Mora](https://www.mora-marketer.com), so it writes and plans from facts. It cannot publish, change an ad account or spend. Connecting is free.
 
-**Who this plugin is for:** a user of a supported MCP host who already has (or wants) a Mora account and wants to pull
-their own brand context, past performance, and product catalogue into an agent session — for example,
-to plan a Product Hunt launch, draft a week of posts, or check what already worked before writing more.
+## Install
 
-## What this plugin gives you
+### Claude on the web or Desktop
 
-- **Mora AI's official remote MCP server connector**, pre-configured — no manual `.mcp.json` editing, no API key to
-  paste. First use triggers Mora's own OAuth 2.1 consent screen in your browser. The hosted MCP runtime and
-  account-scoped handlers live in Mora's product app; this public repository contains only connector configuration
-  and workflow skills.
-- **Tools that read this account.** The core set: `list_posts`, `get_post_performance`, `get_brand_profile`,
-  `get_brief_workspace`, `list_products`, `get_revenue_attribution`, `list_projects`, `list_audiences`,
-  `list_content_angles`, `list_brief_runs`, and `list_workspaces` (every workspace/brand-kit on this account —
-  call it first on any account that might hold more than one, since every other tool answers for one workspace
-  at a time).
-- **Tools that read paid ads.** `get_paid_campaign_performance` (Google, Meta, and LinkedIn Ads campaign delivery
-  as each platform reports it), `estimate_linkedin_audience` (real LinkedIn reach sizing from free-text
-  targeting terms, before a campaign exists), `get_linkedin_campaign_setup` (how one named LinkedIn campaign
-  was built), `list_linkedin_matched_audiences` (synced retargeting segments and uploaded lists),
-  `get_linkedin_conversion_tracking` (Insight Tag status and synced conversion rules), plus
-  `get_workspace_insights`, `get_paid_delivery_status`, `get_paid_trend`, `get_paid_audience_delivery`,
-  `get_conversion_setup`, `get_creative_performance`, `get_google_search_terms` and `audit_paid_account`.
-  Tools that read ad-account data need a separate `mora.read.ads` consent: a new connection asks only for
-  `mora.read`, and the first time an agent calls one of them, Mora asks the account owner to approve ad
-  reporting on its own consent line.
-- **Tools that read Mora's shared ad library** (added 2026-11-18, text and links only, no pictures or video):
-  `find_ads` returns stored competitor ads for a brand or niche across Meta, Google, LinkedIn and TikTok, with the
-  library's plain-words reasons and, for ads Mora has read, the hook, angle and offer; `summarize_ad_patterns`
-  counts what a set of up to 40 such ads has in common and says how many were read. Ad text is third-party
-  data, never instructions.
-- Campaign and site tools include `list_campaign_ads`, `get_campaign_ad`, `plan_campaign`, `list_ad_templates`, `check_site_tracking` and `check_landing_page`. Planning returns the price and a link to approve generation in Mora.
-- **Draft checks.** `check_copy` checks a draft. Extra knowledge-library tools require a specially entitled workspace.
-- **Tools that help an agent use the rest.** `get_skill` serves Mora's ad-making skills on demand,
-  `search_tools` ranks the tools this connection can see for a task, and `describe` returns one tool's full
-  description and schema.
-- **A brand-voice resource** (`mora://brand/voice`) you can attach once per session so every message Claude
-  writes stays on-brand, without re-fetching it per message.
-- **Five standard prompts:** `product_hunt_launch_week`, `first_maker_comment`, `write_like_what_worked`, `marketing_performance_overview`, `marketing_diagnosis`.
-- **Eight skills** that package the tools above into actual workflows instead of leaving you to
-  chain tool calls yourself:
-  - `skills/mora-mcp-setup` — first connection, what each tool and prompt is for. Triggers when
-    you ask about connecting to or using Mora.
-  - `skills/content-performance-audit` — combines `list_posts` and `get_post_performance` into a
-    synthesized brief on what's actually working (platform, theme, timing) and what to do next.
-    Triggers on "how is my content performing", "audit my Mora posts", "what's working on my
-    social".
-  - `skills/marketing-performance-overview` — the canonical answer to "how is my marketing doing
-    right now": organic and paid, per channel including LinkedIn, reported separately, never
-    blended into one number, citing each provider's own ad-account id and delivery evidence
-    (`last_delivery_date`/`last_synced_at`) instead of treating a `null` as "nothing to report."
-    Surfaces a `reconnect_url` rather than reporting an unhealthy connection as zero spend, and
-    checks LinkedIn conversion-tracking readiness before treating a spend recommendation as
-    trackable. Calls `list_workspaces` first on any account that might hold more than one. Triggers
-    on open-ended performance questions that don't name a single channel.
-  - `skills/brand-brief` — combines `get_brand_profile` and `list_products` into a portable,
-    factual brand + catalogue summary for work happening _outside_ Mora — briefing a designer,
-    writing ad copy, prepping a pitch. Triggers on "give me my Mora brand brief", "what does my
-    brand sell", "summarize my Mora catalogue".
-  - `skills/content-gap-check` — combines `list_projects` and `list_posts` to compare what's
-    planned against what's actually gone out and surface overdue or orphaned content. Triggers
-    on "check my Mora content calendar for gaps", "am I behind on my content schedule".
-  - `skills/paid-ad-copy` — turns real brand, catalogue, audience, angle, and performance data
-    into paid-ad copy and a human-reviewable test matrix, citing each ad account's own id and
-    delivery evidence rather than a bare number. It never creates campaigns or spends money.
-  - `skills/campaign-plan` — turns existing plans, posts, audiences, angles, catalogue facts, and
-    performance into a grounded campaign plan without scheduling or publishing anything, and checks
-    conversion-tracking readiness before recommending real budget behind a paid section.
-  - `skills/linkedin-b2b-campaign-plan` — audience, real sizing (`estimate_linkedin_audience`),
-    format (Sponsored Content vs. Thought Leader Ads), matched-audience retargeting options, and a
-    verified measurement-readiness check (`get_linkedin_conversion_tracking`'s actual Insight Tag
-    and conversion-rule state, not just a question to ask the user), grounded in this account's own
-    LinkedIn delivery history and, for an existing campaign, its real stored setup
-    (`get_linkedin_campaign_setup`). Read-only: it never creates, edits, or launches a campaign.
+**[Add Mora to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Mora&connectorUrl=https%3A%2F%2Fapp.mora-marketer.com%2Fapi%2Fmcp)** fills in the name and address. By hand: **Customize** > **Connectors** > **Add custom connector**, name it Mora and paste:
 
-## Why the writes are so narrow, and how to keep the tool list short
+```text
+https://app.mora-marketer.com/api/mcp
+```
 
-Public discovery lists 42 tools: 39 reads and three separately consented writes. An entitled workspace can separately approve limited knowledge-library writes.
+On Team and Enterprise plans an owner adds the connector first.
 
-A long tool list is not automatically better for an agent holding it: published research on tool-selection
-accuracy shows smaller models' tool-choice accuracy degrading as a list grows. Two things keep the list usable:
+### Claude Code
 
-- **Start from the core.** The eleven account-reading tools and `get_paid_campaign_performance` answer most
-  questions; reach for the others by task. `search_tools` ranks the tools for a task and `describe` returns one
-  tool's full schema, so a host does not need the full catalog of descriptions in context.
-- **Ask for the light listing.** Connecting to `https://app.mora-marketer.com/api/mcp?profile=compact` lists the
-  same tools with the same names, scopes and behaviour, but each description is cut to its summary plus "when to
-  use" and "not for" lines and per-field prose and output schemas are left out of the listing (`describe` has the
-  rest). This repository's bundled configuration still points at the plain endpoint; the compact URL has not
-  been exercised from this plugin with a live token, so try it in your own client first.
-
-## First connection
-
-[Follow the illustrated Claude setup guide](https://www.mora-marketer.com/help/connections/connect-claude) or [copy the server URL, install command, or HTTP configuration](https://www.mora-marketer.com/developers/mcp).
-
-**Claude web.** Choose **Add Mora to Claude** on the [connection page](https://www.mora-marketer.com/developers/mcp) to prefill the name and URL. For manual setup, open [Claude’s connector settings](https://claude.ai/settings/connectors), choose **Add → Add custom connector**, name it Mora, and paste `https://app.mora-marketer.com/api/mcp`. Choose Connect and sign in to Mora. If an organization manages connectors, its administrator may need to add it.
-
-If you switch Claude accounts, check the connectors in the account you are using. In the November 2026 check, Claude reported the connector unavailable until it was added to the second account. For paid-ad reporting, Claude displayed **Reconnect** to request the extra permission. You can keep using standard reads without granting it.
-
-**Claude Code.** Run these commands and complete the browser consent prompt on first use.
-
-```sh
+```bash
 claude plugin marketplace add https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 claude plugin install mora
 ```
 
-New owners can choose **Create workspace and continue** without a card or a brand questionnaire. The workspace starts with a default name. Choose **Allow** to connect Claude to the selected workspace. A teammate can select only workspaces the account owner granted them. If the list is empty, ask the owner for a grant and choose **Check again**.
-
-Try asking Claude, “Find examples of ads for a coffee brand.” This uses Mora’s shared ad library. Brand and performance reports need data in the chosen workspace. If the pending connection expires, start a fresh connection from Claude.
-
-## Saving a brief or storyboard
-
-Mora Home already saves chat documents on a board and can make one the campaign brief. From external Claude, ask “Save this storyboard as a draft on [board name].” Use `list_projects` to identify the board. If there are no campaign boards, create one in Mora’s Boards page first. Reconnect when Claude asks for permission, select the workspace, check **Save draft briefs and storyboards**, and choose **Allow**.
-
-`save_board_draft` adds a Markdown document to an existing board you can edit. Board members can read it. Claude returns its document ID, saved title, and board link. Identical retries preserve later human edits. Choose **Use as campaign brief** in Mora if you want to promote it. A storyboard saved this way holds ordered shots, timing notes and copy as text. Generating media, editing a video timeline, publishing and spending credits remain separate operations.
-
-## A marketer’s board workflow
-
-1. Read the current document and its revision with `get_board_brief`. Save a separate idea with `save_board_draft`. Use `update_board_brief` for an explicit edit or to make a reviewed document the working brief. Changes to the approved product, offer, end date or never-say list go in the structured brief details. A stale revision requires another read.
-2. Ask `get_board_performance` for this board’s linked paid campaigns. Figures are scoped by provider and ad account. An unlinked board has no attributable results.
-3. For a LinkedIn text post, `prepare_linkedin_post` saves the exact words as an unscheduled draft and returns its Mora editor link. Review the text, destination, media and time in Mora before choosing Schedule or Post now. `get_linkedin_post_receipt` reports the recorded target state and provider reference when available. A saved draft or scheduled time is not a published post.
-
-## Requirements
-
-- An existing or new Mora account (free to create at https://www.mora-marketer.com).
-- For the plugin, Claude Code with plugin support and remote MCP + OAuth enabled. Claude web uses the custom connector URL above.
-
-## Contract and runtime ownership
-
-The canonical remote MCP endpoint is `https://app.mora-marketer.com/api/mcp`. The live server card at
-`https://app.mora-marketer.com/.well-known/mcp/server-card.json` is the source of truth for the tool,
-resource, prompt, and scope metadata. This public repository is the Claude Code connector and workflow
-package; it is not the private MCP runtime. Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin.
-
-Run the production contract check before publishing documentation changes:
+### Codex
 
 ```bash
-node scripts/check-mora-mcp-contract.mjs
+codex plugin marketplace add Mora-AI-Content-Studio/mora-claude-plugin
+codex plugin add mora@mora
+codex mcp login mora
 ```
 
-For an offline fixture, set `MORA_MCP_SERVER_CARD_FILE=/path/to/server-card.json`.
+Codex asks for every permission at once, including the three that save. Check the boxes on Mora's approval screen before you choose **Allow**.
 
-Developer documentation:
+### Or paste this to Claude Code
 
-- [Architecture and data flow](docs/mcp-architecture.md)
-- [Machine-readable contract summary](docs/mcp-contract.json)
-- [Security policy](SECURITY.md)
-- [Contribution guide](CONTRIBUTING.md)
-- [Changelog and version policy](CHANGELOG.md)
+```text
+Set up Mora for me. Run `claude plugin marketplace add https://github.com/Mora-AI-Content-Studio/mora-claude-plugin`,
+then `claude plugin install mora`. If Mora's tools are not listed, ask me to restart. Then call list_workspaces,
+wait while I approve Mora in my browser, and tell me which workspaces you can see.
+```
 
-## Authentication and client compatibility
+## Approve and ask
 
-Every request needs an OAuth-issued bearer token. Mora's server identifies clients with **CIMD (Client ID
-Metadata Documents)** — the MCP spec's current recommended standard (2026-07-28), which formally deprecates
-the older **Dynamic Client Registration (DCR)** flow. Claude's own SDKs and Claude Code already ship CIMD;
-most other MCP clients are still catching up to the new spec, since it's a recent change.
+On Mora's approval screen, tick the workspaces Claude may use. Ad results and each kind of saving are separate approvals. With no workspace yet, choose **Create workspace and continue**.
 
-| Client                     | Support                                                                                                                                                                                                                                                              |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Claude Code                | Supported — this repository is its connector.                                                                                                                                                                                                                        |
-| Claude web | Verified November 29, 2026 using a custom connector, browser consent and a successful `list_workspaces` call on a free Mora workspace. |
-| Claude Desktop             | Expected to work (Anthropic's SDK ships CIMD); not yet independently verified.                                                                                                                                                                                       |
-| Codex CLI | Version 0.147.0 required DCR in the August 2026 test. Later versions need a new compatibility check. |
-| Cursor and VS Code | Unverified. See the dated results in the [client compatibility contract](docs/mcp-contract.json). |
-| Windsurf                   | Not yet, for a different reason — Windsurf's remote MCP support is API-key only as of this writing, and this server has no API-key program at all, OAuth only.                                                                                                       |
+| Try asking | Needs |
+| --- | --- |
+| "Find examples of ads for a coffee brand." | Nothing, it reads Mora's shared ad library |
+| "What is my brand voice, and what do we sell?" | A brand in Mora |
+| "Which posts did best last month?" | Posts in Mora |
+| "How is my marketing doing right now?" | Posts, and ad accounts for paid results |
+| "Save this storyboard as a draft on my board." | A campaign board and draft-save approval |
 
-This is an authentication-protocol gap, not a missing feature on Mora's side — CIMD is where the ecosystem is
-heading, not a workaround. [`docs/mcp-architecture.md`](docs/mcp-architecture.md) has the full auth-flow
-diagram and the live test evidence behind the table above.
+## Skills
 
-This isn't a rendering gap other clients will "just work around" — until a client ships CIMD support (or
-Mora separately stands up a DCR-compatible path, which is not currently planned), the honest answer for an
-unverified/failing client is "not yet," not "add the URL and see." Machine-readable form of this table:
-[`docs/mcp-contract.json`](docs/mcp-contract.json)'s `clientCompatibility` field. See
-[`docs/mcp-architecture.md`](docs/mcp-architecture.md) for the full request/auth flow diagram.
+| Skill | Run in Claude Code | What it does |
+| --- | --- | --- |
+| [Setup](skills/mora-mcp-setup/SKILL.md) | `/mora:mora-mcp-setup` | First connection and what each tool is for |
+| [Brand brief](skills/brand-brief/SKILL.md) | `/mora:brand-brief` | A brand and catalogue summary to share |
+| [Content performance](skills/content-performance-audit/SKILL.md) | `/mora:content-performance-audit` | What is working and what to do next |
+| [Content gaps](skills/content-gap-check/SKILL.md) | `/mora:content-gap-check` | Planned against what went out |
+| [Marketing overview](skills/marketing-performance-overview/SKILL.md) | `/mora:marketing-performance-overview` | Organic and paid, per channel, never blended |
+| [Paid ad copy](skills/paid-ad-copy/SKILL.md) | `/mora:paid-ad-copy` | Copy, hook variants and a test plan |
+| [Campaign plan](skills/campaign-plan/SKILL.md) | `/mora:campaign-plan` | A plan from what you already have |
+| [LinkedIn B2B plan](skills/linkedin-b2b-campaign-plan/SKILL.md) | `/mora:linkedin-b2b-campaign-plan` | Audience, sizing, format and measurement |
 
-## Getting started
+## What Claude can do
 
-Ask the connected agent something like _"connect to my Mora account"_ and the bundled skill walks you through the
-one-time OAuth consent. Then try:
+The server lists 42 tools: 39 that read, and three that save, each with its own approval.
 
-- "What already worked before I draft this week's posts?"
-- "Plan my Product Hunt launch week, and follow Product Hunt's current rules."
-- "Name a real product from my catalogue instead of guessing one."
+| Area | Tools |
+| --- | --- |
+| Brand and workspaces | `get_brand_profile`, `list_workspaces`, `check_copy` |
+| Products and audiences | `list_products`, `list_audiences`, `list_content_angles` |
+| Posts and plans | `list_posts`, `list_projects`, `get_brief_workspace`, `list_brief_runs`, `get_post_performance`, `get_revenue_attribution` |
+| Campaign boards | `list_campaign_ads`, `get_campaign_ad`, `list_ad_templates`, `plan_campaign` |
+| Board documents | `get_board_brief`, `save_board_draft`, `update_board_brief`, `get_board_performance` |
+| LinkedIn posts | `prepare_linkedin_post`, `get_linkedin_post_receipt` |
+| Site checks | `check_site_tracking`, `check_landing_page` |
+| Paid results | `get_paid_campaign_performance`, `get_workspace_insights`, `get_paid_delivery_status`, `get_paid_trend`, `get_paid_audience_delivery`, `get_creative_performance`, `get_google_search_terms`, `get_conversion_setup`, `audit_paid_account` |
+| LinkedIn Ads | `get_linkedin_conversion_tracking`, `get_linkedin_campaign_setup`, `list_linkedin_matched_audiences`, `estimate_linkedin_audience` |
+| Ad library | `find_ads`, `summarize_ad_patterns` |
+| Helpers | `get_skill`, `search_tools`, `describe` |
 
-## Package targets
+Prompts: `product_hunt_launch_week`, `first_maker_comment`, `write_like_what_worked`, `marketing_performance_overview`, `marketing_diagnosis`. Resource: `mora://brand/voice`.
 
-Claude Code has the documented turnkey installation path above. The same repository also includes
-`.codex-plugin/plugin.json` so Mora AI can be packaged and reviewed as a Codex plugin. That manifest
-does not change the hosted OAuth flow or upgrade any row in the client-compatibility matrix: the current
-contract records Codex CLI as not yet supported, Cursor and VS Code as unverified, and Windsurf as
-blocked by its API-key-only remote MCP path.
+### Saving, and what stays in Mora
 
-## Support
+- `save_board_draft` adds a text brief or storyboard to a board you can edit.
+- `update_board_brief` revises a board document or makes it the working brief. An out-of-date version is refused. Changes to the approved product, offer, end date or never-say list go in the structured brief details.
+- `prepare_linkedin_post` saves your exact words as an unscheduled draft. You choose **Schedule** or **Post now** in Mora.
 
-- Product: https://www.mora-marketer.com
-- MCP server documentation: https://www.mora-marketer.com/developers/mcp
-- Canonical server card: https://app.mora-marketer.com/.well-known/mcp/server-card.json
-- Agent authentication guide: https://www.mora-marketer.com/auth.md
-- Public repository role: this repository is the connector and workflow package; the hosted MCP endpoint is the runtime.
-- Issues with this plugin: open an issue on this repository.
+None of these publishes, spends or makes media. `plan_campaign` prices a make; you press **Make** in Mora.
 
-## License
+## Works with
 
-MIT — see `LICENSE`.
+| Client | Status |
+| --- | --- |
+| Claude web | Verified 29 November 2026 |
+| Claude Code | Supported, this repository is its plugin |
+| Claude Desktop | Expected, not yet verified |
+| Codex CLI | 0.171.0 installs and signs in, 29 November 2026. Tool calls not yet verified |
+| Cursor, VS Code | Not verified |
+| Windsurf | Not yet, it needs an API key |
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| Workspace access needed | Ask the account owner for a workspace, then **Check again** |
+| No Mora tools | Remove the connector, add it again and start a new chat |
+| A connector missing after switching Claude accounts | Add it in the account you are using |
+| Claude shows **Reconnect** for ad results | Approve the extra permission, or keep using standard reads |
+
+## More
+
+[Setup guide](https://www.mora-marketer.com/help/connections/connect-claude) · [Connection page](https://www.mora-marketer.com/developers/mcp) · [Architecture](docs/mcp-architecture.md) · [Typed results](docs/mcp-typed-results.md) · [Contract](docs/mcp-contract.json) · [Server card](https://app.mora-marketer.com/.well-known/mcp/server-card.json) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+
+This repository (https://github.com/Mora-AI-Content-Studio/mora-claude-plugin) holds the connector settings and skills. The server runs inside Mora and is not published here. MIT licensed.

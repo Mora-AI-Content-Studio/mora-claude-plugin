@@ -1,7 +1,7 @@
 {
   "name": "mora",
-  "version": "0.8.0",
-  "description": "Codex guesses your brand voice. Mora AI gives it the real one, plus your real catalogue and performance.",
+  "version": "0.13.1",
+  "description": "Your real brand, posts and ad results from Mora, inside your agent.",
   "author": {
     "name": "Mora AI",
     "email": "hello@mora-marketer.com",
@@ -30,18 +30,23 @@
   },
   "interface": {
     "displayName": "Mora AI",
-    "shortDescription": "Ground content in your real brand, catalogue, and performance.",
-    "longDescription": "Mora AI connects an agent to your account-scoped, read-only Mora MCP server so it can use your real brand voice, catalogue, audience, posts, and performance rather than guessing. The package includes grounded workflows for brand briefs, performance audits, content gaps, and paid-ad copy.",
+    "shortDescription": "Your real brand, posts and ad results, inside your agent.",
+    "longDescription": "Mora connects an agent to your own Mora account so it can use your brand, catalogue, audiences, posts and results. It reads by default. Saving a board draft, editing a brief and preparing an unscheduled LinkedIn draft each need their own approval. It does not publish or spend.",
     "developerName": "Mora AI",
     "category": "Marketing",
-    "capabilities": ["Read", "Analyze"],
-    "websiteURL": "https://www.mora-marketer.com",
+    "capabilities": [
+      "Read",
+      "Analyze",
+      "Write"
+    ],
+    "websiteURL": "https://www.mora-marketer.com/developers/mcp",
     "composerIcon": "./assets/mora-ai-icon.png",
     "logo": "./assets/mora-ai-icon.png",
     "defaultPrompt": [
       "Ground this draft in my Mora AI brand voice and catalogue.",
       "Audit what my Mora AI content has actually learned.",
       "Write paid-ad copy from my real brand and performance data."
-    ]
+    ],
+    "brandColor": "#0C3A46"
   }
 }

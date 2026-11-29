@@ -10,6 +10,9 @@ Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
 - Added board brief read, version-checked revision and promotion, and board-scoped paid performance.
 - Added an unscheduled LinkedIn draft handoff to Mora’s editor and a separate delivery receipt. Native Post now or Schedule is the outward approval step.
+- Codex: manifest version brought to 0.13.0 (it still said 0.8.0), install steps added, sign-in verified on 0.171.0.
+- Shorter README with a header image, install commands, skills and tools in tables. New app icon. Fixed both
+  architecture diagrams. Removed internal store-submission files and a working plan from the public repository.
 
 ## 0.12.0 — 2026-11-29
 

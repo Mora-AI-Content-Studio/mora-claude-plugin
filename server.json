@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Mora-AI-Content-Studio/mora",
   "title": "Mora AI",
-  "description": "Codex guesses your brand voice. Mora AI gives it the real one: your catalogue and performance.",
+  "description": "Your real brand, posts and ad results from Mora, inside your agent.",
   "version": "1.0.3",
   "websiteUrl": "https://www.mora-marketer.com",
   "repository": {

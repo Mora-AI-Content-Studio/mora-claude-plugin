@@ -1,6 +1,6 @@
 {
   "name": "mora",
-  "description": "Codex guesses your brand voice. Mora AI gives it the real one, plus your real catalogue and performance.",
+  "description": "Your real brand, posts and ad results from Mora, inside your agent.",
   "owner": {
     "name": "Mora AI",
     "url": "https://www.mora-marketer.com"
@@ -9,7 +9,7 @@
     {
       "name": "mora",
       "source": "./",
-      "description": "Codex guesses your brand voice. Mora AI gives it the real one, plus your real catalogue and performance."
+      "description": "Your real brand, posts and ad results from Mora, inside your agent."
     }
   ]
 }

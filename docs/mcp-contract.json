@@ -100,7 +100,8 @@
         "codex-cli-0.147.0": "fails — `codex mcp login` errors immediately with \"Dynamic client registration not supported\"; live-tested against this endpoint"
       },
       "2026-11-29": {
-        "claude-web": "Custom connector connected with Claude’s published identity. Claude called list_workspaces and returned one workspace. Mora recorded HTTP 200."
+        "claude-web": "Custom connector connected with Claude’s published identity. Claude called list_workspaces and returned one workspace. Mora recorded HTTP 200.",
+        "codex-cli-0.171.0": "Plugin installs from this repository marketplace and `codex mcp login mora` completes with a CIMD client ID. Tool calls not yet verified."
       }
     },
     "unverified": [
