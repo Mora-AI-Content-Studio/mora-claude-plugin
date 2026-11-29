@@ -11,7 +11,7 @@
 # Mora for Claude
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-0.13.0-green.svg)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.13.1-green.svg)](./CHANGELOG.md)
 [![Skills](https://img.shields.io/badge/skills-8-blueviolet.svg)](#skills)
 [![Tools](https://img.shields.io/badge/tools-42-0c3a46.svg)](#what-claude-can-do)
 [![Setup guide](https://img.shields.io/badge/setup%20guide-help%20center-0c3a46.svg)](https://www.mora-marketer.com/help/connections/connect-claude)
@@ -103,7 +103,7 @@ Prompts: `product_hunt_launch_week`, `first_maker_comment`, `write_like_what_wor
 ### Saving, and what stays in Mora
 
 - `save_board_draft` adds a text brief or storyboard to a board you can edit.
-- `update_board_brief` revises a board document or makes it the working brief. An out-of-date version is refused.
+- `update_board_brief` revises a board document or makes it the working brief. An out-of-date version is refused. Changes to the approved product, offer, end date or never-say list go in the structured brief details.
 - `prepare_linkedin_post` saves your exact words as an unscheduled draft. You choose **Schedule** or **Post now** in Mora.
 
 None of these publishes, spends or makes media. `plan_campaign` prices a make; you press **Make** in Mora.

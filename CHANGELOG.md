@@ -2,6 +2,10 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.13.1 — 2026-11-29
+
+- Campaign guidance distinguishes changes to official product and offer details from Markdown revisions. LinkedIn target receipts also identify the selected destination and timezone where recorded.
+
 ## 0.13.0 — 2026-11-29
 
 - Added board brief read, version-checked revision and promotion, and board-scoped paid performance.

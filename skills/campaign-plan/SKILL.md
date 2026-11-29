@@ -72,7 +72,7 @@ executed. Route those requests to `paid-ad-copy`, `content-performance-audit`, o
 
 ## Work the board
 
-Read with `get_board_brief`. For a new draft use `save_board_draft`; for explicit revisions or promotion use `update_board_brief` with the version just reviewed. On conflict, reread and show what changed. On Monday use `get_board_performance` for the board’s linked campaigns; keep channels, currency, windows and missing coverage visible.
+Read with `get_board_brief`. For a new draft use `save_board_draft`; for explicit revisions or promotion use `update_board_brief` with the version just reviewed. For a product, offer, end date or prohibited wording change, read the official brief’s fields and use the field patch so the makers receive the new detail. On conflict, reread and show what changed. On Monday use `get_board_performance` for the board’s linked campaigns; keep channels, currency, windows and missing coverage visible.
 
 ## Image and motion deliverables
 
