@@ -12,7 +12,7 @@ repository (https://github.com/Mora-AI-Content-Studio/mora-claude-plugin) bundle
 server connector so an authorized agent can read a user's own Mora account, never anyone else's, before writing anything
 for them.
 
-The standard connector reads the selected workspace. Only specially entitled knowledge workspaces can consent to library writes. Nothing here publishes, schedules, changes account settings, or changes anything in an ad account. That
+Default access reads the selected workspace. Only specially entitled knowledge workspaces can consent to library writes. Nothing here publishes, schedules, changes account settings, or changes anything in an ad account. That
 is a deliberate design position on Mora's side (see "Writes" below), not a plugin limitation.
 
 ## First workspace
@@ -96,6 +96,10 @@ person before calling one. There is no publish, schedule, connect, ad-account or
 unattended agent loop that kind of access to a real business's social presence is not something Mora can honestly
 grade as safe yet; every failure mode Mora has shipped (fabricated brand names, unrequested drafts) happened even
 with a human reviewing every step.
+
+### Board documents
+
+`save_board_draft` saves a new text brief or storyboard to an existing board after separate `mora.write.drafts` consent and a current author check. Identical requests are idempotent. The receipt identifies the board and saved document. The official campaign brief is promoted separately in Mora.
 
 ## Resource: `mora://brand/voice`
 

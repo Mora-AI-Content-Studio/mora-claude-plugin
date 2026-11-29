@@ -36,6 +36,7 @@ const expectedTools = [
   "list_campaign_ads",
   "get_campaign_ad",
   "plan_campaign",
+  "save_board_draft",
   "list_ad_templates",
   "check_site_tracking",
   "check_landing_page",
@@ -44,7 +45,8 @@ const expectedTools = [
   "search_tools",
   "describe"
 ];
-const expectedWriteTools = [];
+const expectedWriteTools = ["save_board_draft"];
+const draftWriteScope = "mora.write.drafts";
 const expectedResource = "mora://brand/voice";
 const expectedPrompts = [
   "product_hunt_launch_week",
@@ -131,11 +133,22 @@ if (card) {
     ?.filter(({ tier }) => tier === "mutate")
     .map(({ name }) => name);
   if (JSON.stringify(actualWrites) === JSON.stringify(expectedWriteTools))
-    pass("public catalog contains no write tools");
+    pass("public catalog exposes only the board draft write");
   else
     fail(
       "write tools",
       `expected only ${expectedWriteTools.join(", ")}, got ${actualWrites?.join(", ")}`,
+    );
+
+  const draftTool = card.capabilities?.tools?.find(
+    ({ name }) => name === "save_board_draft",
+  );
+  if (draftTool?.requiredScope === draftWriteScope)
+    pass("server card declares separate board draft consent");
+  else
+    fail(
+      "board draft consent scope",
+      `expected ${draftWriteScope}, got ${draftTool?.requiredScope}`,
     );
 
   if (
@@ -202,6 +215,8 @@ try {
     );
   if (
     contract.scope?.accountScoped === true &&
+    contract.scope?.readOnly === false &&
+    contract.authorization?.scopesSupported?.includes(draftWriteScope) &&
     JSON.stringify(contract.scope?.writeTools) ===
       JSON.stringify(expectedWriteTools)
   )
@@ -209,7 +224,7 @@ try {
   else
     fail(
       "contract safety scope",
-      "contract must declare account-scoped access and the public write-tool inventory",
+      "contract must declare account-scoped access, the public write-tool inventory, and separate draft-write consent",
     );
 } catch (error) {
   fail(

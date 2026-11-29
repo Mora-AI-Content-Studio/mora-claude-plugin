@@ -2,6 +2,10 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.12.0 — 2026-11-29
+
+- The hosted connector can save an editable draft brief or storyboard on an existing campaign board using separate draft-write consent. A repeated save preserves subsequent edits and promotion. Default connection access remains read-only.
+
 ## 0.11.2 — 2026-11-29
 
 - Paid-ad copy now covers controlled opening-hook variants and localization of approved ads, including offer preservation, text fit and caption timing.

@@ -12,7 +12,8 @@
     "scopesSupported": [
       "mora.read",
       "mora.read.ads",
-      "mora.write.knowledge"
+      "mora.write.knowledge",
+      "mora.write.drafts"
     ],
     "stepUpScope": "mora.read.ads",
     "accessToken": "opaque_bearer"
@@ -47,6 +48,7 @@
     "list_campaign_ads",
     "get_campaign_ad",
     "plan_campaign",
+    "save_board_draft",
     "list_ad_templates",
     "check_site_tracking",
     "check_landing_page",
@@ -66,13 +68,15 @@
     "marketing_diagnosis"
   ],
   "scope": {
-    "readOnly": true,
+    "readOnly": false,
     "accountScoped": true,
-    "writeTools": [],
-    "writesNote": "Public discovery lists read tools. Specially entitled workspaces may separately consent to knowledge writes."
+    "writeTools": [
+      "save_board_draft"
+    ],
+    "writesNote": "The default grant reads. An explicit draft-write scope allows adding board documents."
   },
   "limitations": {
-    "writes": "No writes in the standard catalog",
+    "writes": "board draft documents by separate consent",
     "apiKeys": false,
     "dynamicClientRegistration": false,
     "discoverCorpus": false,

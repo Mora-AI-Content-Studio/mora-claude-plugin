@@ -45,16 +45,17 @@ readiness. An account can hold more than one workspace (brand kit); `list_worksp
 question about one client's marketing is never answered with another's data. It is designed to reduce
 confident guesses about a business.
 
-It does not publish, schedule, connect accounts, change billing, or write the brand kit. Shared ad-library tools return stored descriptions and links. They do not return the underlying media. Public discovery lists 36 read tools. Campaign and site tools include `list_campaign_ads`, `get_campaign_ad`, `plan_campaign`, `list_ad_templates`, `check_site_tracking` and `check_landing_page`. Planning returns the price and a link to approve generation in Mora. The standard prompts are `product_hunt_launch_week`, `first_maker_comment`, `write_like_what_worked`, `marketing_performance_overview`, `marketing_diagnosis`. Specially entitled workspaces expose additional knowledge tools and prompts after consent.
+It does not publish, schedule, connect accounts, change billing, or write the brand kit. Shared ad-library tools return stored descriptions and links. They do not return the underlying media. Public discovery includes 36 read tools and one separately consented draft write. Campaign and site tools include `list_campaign_ads`, `get_campaign_ad`, `plan_campaign`, `list_ad_templates`, `check_site_tracking` and `check_landing_page`. Planning returns the price and a link to approve generation in Mora. The standard prompts are `product_hunt_launch_week`, `first_maker_comment`, `write_like_what_worked`, `marketing_performance_overview`, `marketing_diagnosis`. Specially entitled workspaces expose additional knowledge tools and prompts after consent.
 Additional tools for reporting, copy checks and tool discovery include `find_ads`, `summarize_ad_patterns`, `get_workspace_insights`, `get_paid_delivery_status`, `get_paid_trend`, `get_paid_audience_delivery`, `get_conversion_setup`, `get_creative_performance`, `get_google_search_terms`, `audit_paid_account`, `check_copy`, `get_skill`, `search_tools`, `describe`.
 
-`/api/mcp?profile=compact` lists the same tools with lighter descriptions. There are three scopes. `mora.read` is
+`/api/mcp?profile=compact` lists the same tools with lighter descriptions. There are four scopes. `mora.read` is
 what a connection requests by default. `mora.read.ads` gates the ad-platform tools, including the five —
 `get_paid_campaign_performance`, `estimate_linkedin_audience`, `get_linkedin_campaign_setup`,
 `list_linkedin_matched_audiences`, and `get_linkedin_conversion_tracking` — and is obtained by step-up:
 calling any of them without it returns `403 insufficient_scope` with `scope="mora.read mora.read.ads"`,
 and the client re-authorizes so the account owner can approve ad reporting on its own consent line. A
-`mora.read` grant never receives ad data.
+`mora.read` grant never receives ad data. Draft saves and knowledge-library writes use separate
+`mora.write.drafts` and `mora.write.knowledge` consent.
 
 ## Ownership and request flow
 
@@ -70,7 +71,7 @@ sequenceDiagram
     R-->>C: authorization server location
     C->>A: authorization_code request<br/>client_id = CIMD https:// URL, PKCE S256
     A->>A: fetch + validate client's CIMD document<br/>(no /register endpoint — DCR is not supported)
-    A->>U: consent screen (mora.read; mora.read.ads and mora.write.knowledge only on step-up)
+    A->>U: consent screen (mora.read by default; additional scopes by separate consent)
     U-->>A: approve
     A-->>C: opaque OAuth bearer token
     C->>M: POST JSON-RPC /api/mcp (Bearer token on every request)
@@ -150,3 +151,7 @@ node scripts/check-mora-mcp-contract.mjs
 
 The check compares the summary and public documentation with the live card and verifies the transport
 method behavior. It does not claim input/output JSON Schemas that the public server card does not expose.
+
+### Board documents
+
+`save_board_draft` saves a new text brief or storyboard to an existing board after separate `mora.write.drafts` consent and a current author check. Identical requests are idempotent. The receipt identifies the board and saved document. The official campaign brief is promoted separately in Mora.

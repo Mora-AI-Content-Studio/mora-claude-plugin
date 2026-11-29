@@ -174,7 +174,7 @@ const checks = [
     "README catalog size agrees with the contract",
     () => {
       const counts = [
-        ...readme.matchAll(/(?:lists |all )(\d+) (?:read tools|descriptions)/g),
+        ...readme.matchAll(/(?:lists |all )(\d+) (?:tools|read tools|descriptions)/g),
       ];
       assert.ok(counts.length);
       for (const match of counts)

@@ -90,7 +90,7 @@ to plan a Product Hunt launch, draft a week of posts, or check what already work
 
 ## Why the writes are so narrow, and how to keep the tool list short
 
-Public discovery lists 36 read tools. An entitled workspace can separately approve limited knowledge-library writes.
+Public discovery lists 37 tools: 36 reads and one separately consented board-document save. An entitled workspace can separately approve limited knowledge-library writes.
 
 A long tool list is not automatically better for an agent holding it: published research on tool-selection
 accuracy shows smaller models' tool-choice accuracy degrading as a list grows. Two things keep the list usable:
@@ -122,6 +122,12 @@ claude plugin install mora
 New owners can choose **Create workspace and continue** without a card or a brand questionnaire. The workspace starts with a default name. Choose **Allow** to connect Claude to the selected workspace. A teammate can select only workspaces the account owner granted them. If the list is empty, ask the owner for a grant and choose **Check again**.
 
 Try asking Claude, “Find examples of ads for a coffee brand.” This uses Mora’s shared ad library. Brand and performance reports need data in the chosen workspace. If the pending connection expires, start a fresh connection from Claude.
+
+## Saving a brief or storyboard
+
+Mora Home already saves chat documents on a board and can make one the campaign brief. From external Claude, ask “Save this storyboard as a draft on [board name].” Use `list_projects` to identify the board. If there are no campaign boards, create one in Mora’s Boards page first. Reconnect when Claude asks for permission, select the workspace, check **Save draft briefs and storyboards**, and choose **Allow**.
+
+`save_board_draft` adds a Markdown document to an existing board you can edit. Board members can read it. Claude returns its document ID, saved title, and board link. Identical retries preserve later human edits. Choose **Use as campaign brief** in Mora if you want to promote it. A storyboard saved this way holds ordered shots, timing notes and copy as text. Generating media, editing a video timeline, publishing and spending credits remain separate operations.
 
 ## Requirements
 

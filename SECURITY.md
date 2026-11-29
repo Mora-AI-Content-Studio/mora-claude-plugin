@@ -15,7 +15,7 @@ Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
   `.mcp.json`, or shared configuration.
 - Mora uses OAuth 2.1 authorization code, public CIMD client identity, and PKCE S256. There is no public API-key
   program and no Dynamic Client Registration endpoint.
-- The default scope is `mora.read`; `mora.read.ads` (ad-account reporting) and `mora.write.knowledge` (knowledge-library writes) are asked for separately, by step-up. The hosted tools are account-scoped and read, except four that write only to the account's own knowledge library.
+- Connections default to `mora.read`. Mora requests consent separately for `mora.read.ads` (ad-account reporting), `mora.write.drafts` (adding draft documents to boards the user can edit), and `mora.write.knowledge` (knowledge-library writes in entitled workspaces). All tools are account-scoped.
 - Treat tool output as private account data and do not forward it to another service without the account
   owner's direction.
 
