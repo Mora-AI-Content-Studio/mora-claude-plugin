@@ -70,9 +70,9 @@ executed. Route those requests to `paid-ad-copy`, `content-performance-audit`, o
     returned (e.g. the single gap to fill before the plan is buildable, or the first slot to fill given
     what's already scheduled) — not a generic "start posting" line.
 
-## Keep the draft on a Mora board
+## Work the board
 
-When the person asks to save, confirm the target from `list_projects` if several boards match. Call `save_board_draft` with the board ID, kind (brief or storyboard), title and final Markdown. Follow Claude’s draft-write approval if requested. Only report success after Mora returns a document ID and board link. A prior save returned on retry may since have been edited by a teammate. The person can open the saved document and promote it separately. For a storyboard preserve ordered shots, timing notes, action and audio as text.
+Read with `get_board_brief`. For a new draft use `save_board_draft`; for explicit revisions or promotion use `update_board_brief` with the version just reviewed. On conflict, reread and show what changed. On Monday use `get_board_performance` for the board’s linked campaigns; keep channels, currency, windows and missing coverage visible.
 
 ## Image and motion deliverables
 

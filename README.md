@@ -90,7 +90,7 @@ to plan a Product Hunt launch, draft a week of posts, or check what already work
 
 ## Why the writes are so narrow, and how to keep the tool list short
 
-Public discovery lists 37 tools: 36 reads and one separately consented board-document save. An entitled workspace can separately approve limited knowledge-library writes.
+Public discovery lists 42 tools: 39 reads and three separately consented writes. An entitled workspace can separately approve limited knowledge-library writes.
 
 A long tool list is not automatically better for an agent holding it: published research on tool-selection
 accuracy shows smaller models' tool-choice accuracy degrading as a list grows. Two things keep the list usable:
@@ -128,6 +128,12 @@ Try asking Claude, “Find examples of ads for a coffee brand.” This uses Mora
 Mora Home already saves chat documents on a board and can make one the campaign brief. From external Claude, ask “Save this storyboard as a draft on [board name].” Use `list_projects` to identify the board. If there are no campaign boards, create one in Mora’s Boards page first. Reconnect when Claude asks for permission, select the workspace, check **Save draft briefs and storyboards**, and choose **Allow**.
 
 `save_board_draft` adds a Markdown document to an existing board you can edit. Board members can read it. Claude returns its document ID, saved title, and board link. Identical retries preserve later human edits. Choose **Use as campaign brief** in Mora if you want to promote it. A storyboard saved this way holds ordered shots, timing notes and copy as text. Generating media, editing a video timeline, publishing and spending credits remain separate operations.
+
+## A marketer’s board workflow
+
+1. Read the current document and its revision with `get_board_brief`. Save a separate idea with `save_board_draft`. Use `update_board_brief` for an explicit edit or to make a reviewed document the working brief. A stale revision requires another read.
+2. Ask `get_board_performance` for this board’s linked paid campaigns. Figures are scoped by provider and ad account. An unlinked board has no attributable results.
+3. For a LinkedIn text post, `prepare_linkedin_post` saves the exact words as an unscheduled draft and returns its Mora editor link. Review the text, destination, media and time in Mora before choosing Schedule or Post now. `get_linkedin_post_receipt` reports the recorded target state and provider reference when available. A saved draft or scheduled time is not a published post.
 
 ## Requirements
 

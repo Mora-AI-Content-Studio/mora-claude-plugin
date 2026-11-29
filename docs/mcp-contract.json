@@ -13,7 +13,9 @@
       "mora.read",
       "mora.read.ads",
       "mora.write.knowledge",
-      "mora.write.drafts"
+      "mora.write.drafts",
+      "mora.write.briefs",
+      "mora.write.post_drafts"
     ],
     "stepUpScope": "mora.read.ads",
     "accessToken": "opaque_bearer"
@@ -49,6 +51,11 @@
     "get_campaign_ad",
     "plan_campaign",
     "save_board_draft",
+    "get_board_brief",
+    "update_board_brief",
+    "get_board_performance",
+    "prepare_linkedin_post",
+    "get_linkedin_post_receipt",
     "list_ad_templates",
     "check_site_tracking",
     "check_landing_page",
@@ -71,12 +78,14 @@
     "readOnly": false,
     "accountScoped": true,
     "writeTools": [
-      "save_board_draft"
+      "save_board_draft",
+      "update_board_brief",
+      "prepare_linkedin_post"
     ],
-    "writesNote": "The default grant reads. An explicit draft-write scope allows adding board documents."
+    "writesNote": "Separate approvals for saving board drafts, revising or promoting a board brief, and preparing an unscheduled LinkedIn text draft. External posting and spending are handled in Mora."
   },
   "limitations": {
-    "writes": "board draft documents by separate consent",
+    "writes": "board documents, campaign brief edits and unscheduled LinkedIn post drafts by separate consent",
     "apiKeys": false,
     "dynamicClientRegistration": false,
     "discoverCorpus": false,

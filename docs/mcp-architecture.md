@@ -45,7 +45,7 @@ readiness. An account can hold more than one workspace (brand kit); `list_worksp
 question about one client's marketing is never answered with another's data. It is designed to reduce
 confident guesses about a business.
 
-It does not publish, schedule, connect accounts, change billing, or write the brand kit. Shared ad-library tools return stored descriptions and links. They do not return the underlying media. Public discovery includes 36 read tools and one separately consented draft write. Campaign and site tools include `list_campaign_ads`, `get_campaign_ad`, `plan_campaign`, `list_ad_templates`, `check_site_tracking` and `check_landing_page`. Planning returns the price and a link to approve generation in Mora. The standard prompts are `product_hunt_launch_week`, `first_maker_comment`, `write_like_what_worked`, `marketing_performance_overview`, `marketing_diagnosis`. Specially entitled workspaces expose additional knowledge tools and prompts after consent.
+It does not publish, schedule, connect accounts, change billing, or write the brand kit. Shared ad-library tools return stored descriptions and links. They do not return the underlying media. Public discovery includes 39 reads and three separately consented writes. Campaign and site tools include `list_campaign_ads`, `get_campaign_ad`, `plan_campaign`, `list_ad_templates`, `check_site_tracking` and `check_landing_page`. Planning returns the price and a link to approve generation in Mora. The standard prompts are `product_hunt_launch_week`, `first_maker_comment`, `write_like_what_worked`, `marketing_performance_overview`, `marketing_diagnosis`. Specially entitled workspaces expose additional knowledge tools and prompts after consent.
 Additional tools for reporting, copy checks and tool discovery include `find_ads`, `summarize_ad_patterns`, `get_workspace_insights`, `get_paid_delivery_status`, `get_paid_trend`, `get_paid_audience_delivery`, `get_conversion_setup`, `get_creative_performance`, `get_google_search_terms`, `audit_paid_account`, `check_copy`, `get_skill`, `search_tools`, `describe`.
 
 `/api/mcp?profile=compact` lists the same tools with lighter descriptions. There are four scopes. `mora.read` is
@@ -155,3 +155,7 @@ method behavior. It does not claim input/output JSON Schemas that the public ser
 ### Board documents
 
 `save_board_draft` saves a new text brief or storyboard to an existing board after separate `mora.write.drafts` consent and a current author check. Identical requests are idempotent. The receipt identifies the board and saved document. The official campaign brief is promoted separately in Mora.
+
+### Board operations and LinkedIn handoff
+
+`get_board_brief` exposes versioned board text; `update_board_brief` revises or promotes it with separate brief-edit consent. `get_board_performance` reads board-bound paid reporting. `prepare_linkedin_post` creates an unscheduled post with separate post-draft consent; `get_linkedin_post_receipt` reports recorded delivery evidence. The provider send remains in the native editor.

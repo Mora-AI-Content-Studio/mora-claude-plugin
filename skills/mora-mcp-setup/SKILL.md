@@ -42,6 +42,10 @@ Call `get_brand_profile` (or attach the `mora://brand/voice` resource) before wr
 Mora's own house rule, carried into this plugin because a model that skips this step writes fluent,
 confident, off-brand copy about a business it does not actually know.
 
+## After first use
+
+To work a brief, use `get_board_brief` → `save_board_draft` or `update_board_brief` → `get_board_performance`. For LinkedIn, `prepare_linkedin_post` creates an unscheduled text draft. Open its editor link for the final publishing decision, then check `get_linkedin_post_receipt`. Never report publication from a draft receipt.
+
 ## Review campaign media
 
 Load `get_skill` with `static-ad-critic` for a finished picture or `video-ad-critic` for a clip or motion brief. Start with the current board ad and inspect each requested placement. The campaign-plan skill covers the handoff to the board’s approval step.

@@ -211,6 +211,66 @@
         "open_world_justification": "Writes only to the selected Mora board.",
         "destructive_justification": "Additive and deduplicated. No replacement of existing documents, promotion, generation, billing, or publishing."
       }
+    },
+    "get_board_brief": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Read the chosen board’s saved documents, official brief, and confirmed chat brief. Returns document IDs and version information for subsequent edits.",
+        "open_world_justification": "Accesses only authorized Mora workspace records. No provider publication.",
+        "destructive_justification": "No delete or overwrite of existing records."
+      }
+    },
+    "update_board_brief": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Revise a reviewed board document or promote a selected document to official brief with version checks and separate brief-edit approval.",
+        "open_world_justification": "Accesses only authorized Mora workspace records. No provider publication.",
+        "destructive_justification": "Changes existing board text or the official brief on an explicit, version-checked request."
+      }
+    },
+    "get_board_performance": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Read results attributed to this board’s linked Meta, Google and LinkedIn campaigns, with provider, account, window, currency and coverage.",
+        "open_world_justification": "Accesses only authorized Mora workspace records. No provider publication.",
+        "destructive_justification": "No delete or overwrite of existing records."
+      }
+    },
+    "prepare_linkedin_post": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Save an unscheduled LinkedIn text draft and open Mora’s native editor to review the final destination and publishing action.",
+        "open_world_justification": "Accesses only authorized Mora workspace records. No provider publication.",
+        "destructive_justification": "No delete or overwrite of existing records."
+      }
+    },
+    "get_linkedin_post_receipt": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Read one saved LinkedIn post’s target-specific delivery states, provider identifiers and permalink when available.",
+        "open_world_justification": "Accesses only authorized Mora workspace records. No provider publication.",
+        "destructive_justification": "No delete or overwrite of existing records."
+      }
     }
   },
   "test_cases": [

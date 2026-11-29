@@ -37,23 +37,36 @@ const expectedTools = [
   "get_campaign_ad",
   "plan_campaign",
   "save_board_draft",
+  "get_board_brief",
+  "update_board_brief",
+  "get_board_performance",
+  "prepare_linkedin_post",
+  "get_linkedin_post_receipt",
   "list_ad_templates",
   "check_site_tracking",
   "check_landing_page",
   "check_copy",
   "get_skill",
   "search_tools",
-  "describe"
+  "describe",
 ];
-const expectedWriteTools = ["save_board_draft"];
-const draftWriteScope = "mora.write.drafts";
+const expectedWriteTools = [
+  "save_board_draft",
+  "update_board_brief",
+  "prepare_linkedin_post",
+];
+const editingScopes = {
+  save_board_draft: "mora.write.drafts",
+  update_board_brief: "mora.write.briefs",
+  prepare_linkedin_post: "mora.write.post_drafts",
+};
 const expectedResource = "mora://brand/voice";
 const expectedPrompts = [
   "product_hunt_launch_week",
   "first_maker_comment",
   "write_like_what_worked",
   "marketing_performance_overview",
-  "marketing_diagnosis"
+  "marketing_diagnosis",
 ];
 const repositoryUrl =
   "https://github.com/Mora-AI-Content-Studio/mora-claude-plugin";
@@ -140,16 +153,18 @@ if (card) {
       `expected only ${expectedWriteTools.join(", ")}, got ${actualWrites?.join(", ")}`,
     );
 
-  const draftTool = card.capabilities?.tools?.find(
-    ({ name }) => name === "save_board_draft",
-  );
-  if (draftTool?.requiredScope === draftWriteScope)
-    pass("server card declares separate board draft consent");
-  else
-    fail(
-      "board draft consent scope",
-      `expected ${draftWriteScope}, got ${draftTool?.requiredScope}`,
-    );
+  for (const [name, scope] of Object.entries({
+    ...editingScopes,
+    get_board_performance: "mora.read.ads",
+  })) {
+    const tool = card.capabilities?.tools?.find((t) => t.name === name);
+    if (tool?.requiredScope === scope) pass(name + " consent scope");
+    else
+      fail(
+        name + " consent scope",
+        "expected " + scope + ", got " + tool?.requiredScope,
+      );
+  }
 
   if (
     card.links?.some(
@@ -216,7 +231,9 @@ try {
   if (
     contract.scope?.accountScoped === true &&
     contract.scope?.readOnly === false &&
-    contract.authorization?.scopesSupported?.includes(draftWriteScope) &&
+    Object.values(editingScopes).every((scope) =>
+      contract.authorization?.scopesSupported?.includes(scope),
+    ) &&
     JSON.stringify(contract.scope?.writeTools) ===
       JSON.stringify(expectedWriteTools)
   )

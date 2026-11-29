@@ -2,6 +2,11 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.13.0 — 2026-11-29
+
+- Added board brief read, version-checked revision and promotion, and board-scoped paid performance.
+- Added an unscheduled LinkedIn draft handoff to Mora’s editor and a separate delivery receipt. Native Post now or Schedule is the outward approval step.
+
 ## 0.12.0 — 2026-11-29
 
 - The hosted connector can save an editable draft brief or storyboard on an existing campaign board using separate draft-write consent. A repeated save preserves subsequent edits and promotion. Default connection access remains read-only.
