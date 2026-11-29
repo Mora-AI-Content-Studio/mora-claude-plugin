@@ -17,6 +17,8 @@ is a deliberate design position on Mora's side (see "Writes" below), not a plugi
 
 ## First workspace
 
+For customer instructions, use [Connect Claude to Mora](https://www.mora-marketer.com/help/connections/connect-claude). The [connection page](https://www.mora-marketer.com/developers/mcp) has the copyable URL and commands.
+
 For Claude web, use Settings → Connectors → Add custom connector, paste `https://app.mora-marketer.com/api/mcp`, and choose Connect. For Claude Code, use the plugin. A new owner chooses **Create workspace and continue**, then **Allow**. Brand setup and a payment card are optional for this first connection. An invited teammate needs an existing workspace grant and can choose **Check again** after the owner grants access. Start with a shared-library search such as “Find ads for a coffee brand” if the workspace has no connected data.
 
 ## First-time connection

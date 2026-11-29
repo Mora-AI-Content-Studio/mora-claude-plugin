@@ -85,6 +85,9 @@
       "2026-08-19": {
         "claude-code": "works (this repository is its connector)",
         "codex-cli-0.147.0": "fails — `codex mcp login` errors immediately with \"Dynamic client registration not supported\"; live-tested against this endpoint"
+      },
+      "2026-11-29": {
+        "claude-web": "Custom connector connected with Claude’s published identity. Claude called list_workspaces and returned one workspace. Mora recorded HTTP 200."
       }
     },
     "unverified": [

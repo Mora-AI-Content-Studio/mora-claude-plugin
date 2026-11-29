@@ -97,7 +97,7 @@ accuracy shows smaller models' tool-choice accuracy degrading as a list grows. T
 
 - **Start from the core.** The eleven account-reading tools and `get_paid_campaign_performance` answer most
   questions; reach for the others by task. `search_tools` ranks the tools for a task and `describe` returns one
-  tool's full schema, so a host does not need all 39 descriptions in context.
+  tool's full schema, so a host does not need the full catalog of descriptions in context.
 - **Ask for the light listing.** Connecting to `https://app.mora-marketer.com/api/mcp?profile=compact` lists the
   same tools with the same names, scopes and behaviour, but each description is cut to its summary plus "when to
   use" and "not for" lines and per-field prose and output schemas are left out of the listing (`describe` has the
@@ -106,9 +106,16 @@ accuracy shows smaller models' tool-choice accuracy degrading as a list grows. T
 
 ## First connection
 
-**Claude web.** In Claude settings, open Connectors, add a custom connector named Mora, and paste `https://app.mora-marketer.com/api/mcp`. Choose Connect and sign in to Mora. If an organization manages connectors, its administrator may need to add it.
+[Follow the illustrated Claude setup guide](https://www.mora-marketer.com/help/connections/connect-claude) or [copy the server URL, install command, or HTTP configuration](https://www.mora-marketer.com/developers/mcp).
 
-**Claude Code.** Install the plugin using the commands below and complete the browser consent prompt on first use.
+**Claude web.** Open [Claude’s connector settings](https://claude.ai/settings/connectors), choose **Add → Add custom connector**, name it Mora, and paste `https://app.mora-marketer.com/api/mcp`. Choose Connect and sign in to Mora. If an organization manages connectors, its administrator may need to add it.
+
+**Claude Code.** Run these commands and complete the browser consent prompt on first use.
+
+```sh
+claude plugin marketplace add https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
+claude plugin install mora
+```
 
 New owners can choose **Create workspace and continue** without a card or a brand questionnaire. The workspace starts with a default name. Choose **Allow** to connect Claude to the selected workspace. A teammate can select only workspaces the account owner granted them. If the list is empty, ask the owner for a grant and choose **Check again**.
 
@@ -152,8 +159,10 @@ most other MCP clients are still catching up to the new spec, since it's a recen
 | Client                     | Support                                                                                                                                                                                                                                                              |
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Claude Code                | Supported — this repository is its connector.                                                                                                                                                                                                                        |
+| Claude web | Verified November 29, 2026 using a custom connector, browser consent and a successful `list_workspaces` call on a free Mora workspace. |
 | Claude Desktop             | Expected to work (Anthropic's SDK ships CIMD); not yet independently verified.                                                                                                                                                                                       |
-| Codex CLI, Cursor, VS Code | Not yet — these clients' OAuth flow currently expects DCR, which this spec-forward server doesn't implement. Tracking upstream support; see [`docs/mcp-contract.json`](docs/mcp-contract.json)'s `clientCompatibility` field for verification dates and test detail. |
+| Codex CLI | Version 0.147.0 required DCR in the August 2026 test. Later versions need a new compatibility check. |
+| Cursor and VS Code | Unverified. See the dated results in the [client compatibility contract](docs/mcp-contract.json). |
 | Windsurf                   | Not yet, for a different reason — Windsurf's remote MCP support is API-key only as of this writing, and this server has no API-key program at all, OAuth only.                                                                                                       |
 
 This is an authentication-protocol gap, not a missing feature on Mora's side — CIMD is where the ecosystem is
@@ -186,7 +195,7 @@ blocked by its API-key-only remote MCP path.
 ## Support
 
 - Product: https://www.mora-marketer.com
-- MCP server documentation: https://app.mora-marketer.com/developers/mcp
+- MCP server documentation: https://www.mora-marketer.com/developers/mcp
 - Canonical server card: https://app.mora-marketer.com/.well-known/mcp/server-card.json
 - Agent authentication guide: https://www.mora-marketer.com/auth.md
 - Public repository role: this repository is the connector and workflow package; the hosted MCP endpoint is the runtime.
