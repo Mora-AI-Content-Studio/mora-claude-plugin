@@ -17,8 +17,7 @@ voice, and performance claims with the account's own evidence.
 
 **Do not use this skill for:**
 
-- Publishing or campaign-management requests. The public Mora MCP connection is read-only and
-  exposes no ad-account mutation tools — say so plainly rather than attempting any of it.
+- Paid campaign execution. Use the Mora campaign editor to launch ads, change budgets, or pause delivery. For an organic LinkedIn text draft, use the workflow below.
 - "How is my marketing/ads performing right now" — route to `marketing-performance-overview`.
 - LinkedIn audience, sizing, or format planning for a B2B/considered-purchase offer — route to
   `linkedin-b2b-campaign-plan` first, then bring the resulting brief back here for copy.

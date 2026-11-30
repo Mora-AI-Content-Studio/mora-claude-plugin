@@ -43,8 +43,7 @@ campaign doing right now", use `marketing-performance-overview`.
   seniority, company size, industry) does not transfer to Meta's interest/behavior model or
   Google's keyword/audience-signal model. Don't reuse this doctrine there.
 - Anything that creates, edits, launches, or pauses a campaign, sets a budget, or spends money —
-  this connection is read-only and has no such tool. Say so plainly if asked; point to LinkedIn
-  Campaign Manager or Mora's own in-app LinkedIn campaign flow as where that actually happens.
+  use LinkedIn Campaign Manager or Mora’s in-app LinkedIn campaign flow for these paid actions.
 
 ## Procedure
 

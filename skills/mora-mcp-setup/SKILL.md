@@ -32,8 +32,7 @@ For Claude web, use Settings → Connectors → Add custom connector, paste `htt
    automatically. The app can revoke a token family when refresh-token replay is detected. Mora does not
    currently publish a client-callable OAuth `revocation_endpoint`; do not promise one. For a complete
    account-level access reset, direct the user to Mora support at support@mora-marketer.com.
-4. If a user has no Mora account yet, say so plainly and point them to https://www.mora-marketer.com — do
-   not attempt to sign them up through this flow.
+4. A first-time owner can sign up in the consent flow, create a free default workspace, and continue. An invited member can choose an accessible workspace. In Codex, start with `codex mcp login mora --scopes mora.read`. After approval, call `list_workspaces` to verify access.
 
 ## What this connection is for
 
