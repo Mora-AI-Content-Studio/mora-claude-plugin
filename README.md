@@ -11,7 +11,7 @@
 # Mora for Claude
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-0.15.0-green.svg)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.15.1-green.svg)](./CHANGELOG.md)
 [![Skills](https://img.shields.io/badge/skills-8-blueviolet.svg)](#skills)
 [![Tools](https://img.shields.io/badge/tools-46-0c3a46.svg)](#what-claude-can-do)
 [![Setup guide](https://img.shields.io/badge/setup%20guide-help%20center-0c3a46.svg)](https://www.mora-marketer.com/help/connections/connect-claude)

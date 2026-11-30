@@ -1,6 +1,6 @@
 {
   "name": "mora",
-  "description": "Your real brand, posts and ad results from Mora, inside your agent.",
+  "description": "Plan from Mora campaign results and save editable briefs, storyboards and Meta ad drafts.",
   "owner": {
     "name": "Mora AI",
     "url": "https://www.mora-marketer.com"
@@ -9,7 +9,7 @@
     {
       "name": "mora",
       "source": "./",
-      "description": "Your real brand, posts and ad results from Mora, inside your agent."
+      "description": "Plan from Mora campaign results and save editable briefs, storyboards and Meta ad drafts."
     }
   ]
 }

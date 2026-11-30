@@ -2,6 +2,10 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.15.1 — 2026-11-29
+
+- Updated the Claude and Codex marketplace descriptions and the paid-copy skill trigger for editable campaign ads.
+
 ## 0.15.0 — 2026-11-29
 
 - Added separately consented preparation of an editable Meta single-image ad on an existing planned board and kept angle, with a link to the native editor.

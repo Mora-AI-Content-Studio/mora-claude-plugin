@@ -1,6 +1,6 @@
 ---
 name: paid-ad-copy
-description: This skill should be used when the user asks for ad copy, paid social copy, search-ad copy, campaign creative copy, or a paid-ad brief grounded in their Mora AI brand, catalogue, audience, and real content performance.
+description: This skill should be used when the user asks for ad copy, paid social copy, search-ad copy, campaign creative copy, or a paid-ad brief grounded in their Mora AI brand, catalogue, audience, and real content performance or wants to prepare an editable Meta single-image ad on a campaign board.
 ---
 
 # Paid Ad Copy
