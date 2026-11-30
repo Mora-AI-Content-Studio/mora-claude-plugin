@@ -36,6 +36,8 @@ const expectedTools = [
   "list_campaign_ads",
   "get_campaign_ad",
   "plan_campaign",
+  "list_campaign_draft_images",
+  "prepare_campaign_ad",
   "save_board_draft",
   "get_board_brief",
   "update_board_brief",
@@ -53,6 +55,7 @@ const expectedTools = [
   "describe",
 ];
 const expectedWriteTools = [
+  "prepare_campaign_ad",
   "save_board_draft",
   "update_board_brief",
   "prepare_linkedin_post",
@@ -60,6 +63,7 @@ const expectedWriteTools = [
   "submit_approved_linkedin_publication",
 ];
 const editingScopes = {
+  prepare_campaign_ad: "mora.write.ad_drafts",
   save_board_draft: "mora.write.drafts",
   update_board_brief: "mora.write.briefs",
   prepare_linkedin_publication: "mora.publish.linkedin",

@@ -11,9 +11,9 @@
 # Mora for Claude
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-0.14.1-green.svg)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.15.0-green.svg)](./CHANGELOG.md)
 [![Skills](https://img.shields.io/badge/skills-8-blueviolet.svg)](#skills)
-[![Tools](https://img.shields.io/badge/tools-44-0c3a46.svg)](#what-claude-can-do)
+[![Tools](https://img.shields.io/badge/tools-46-0c3a46.svg)](#what-claude-can-do)
 [![Setup guide](https://img.shields.io/badge/setup%20guide-help%20center-0c3a46.svg)](https://www.mora-marketer.com/help/connections/connect-claude)
 
 Claude or Codex reads your real brand, posts and ad results from [Mora](https://www.mora-marketer.com), so it writes and plans from facts. You can also approve one exact LinkedIn text post for delivery. Connecting is free.
@@ -82,14 +82,14 @@ On Mora's approval screen, tick the workspaces Claude may use. Ad results and ea
 
 ## What Claude can do
 
-The server lists 44 tools, including 39 reads, three draft and brief tools, and two for approved LinkedIn publishing.
+The server lists 46 tools, including 40 reads, four draft and brief tools, and two for approved LinkedIn publishing.
 
 | Area | Tools |
 | --- | --- |
 | Brand and workspaces | `get_brand_profile`, `list_workspaces`, `check_copy` |
 | Products and audiences | `list_products`, `list_audiences`, `list_content_angles` |
 | Posts and plans | `list_posts`, `list_projects`, `get_brief_workspace`, `list_brief_runs`, `get_post_performance`, `get_revenue_attribution` |
-| Campaign boards | `list_campaign_ads`, `get_campaign_ad`, `list_ad_templates`, `plan_campaign` |
+| Campaign boards | `list_campaign_ads`, `get_campaign_ad`, `list_campaign_draft_images`, `prepare_campaign_ad`, `list_ad_templates`, `plan_campaign` |
 | Board documents | `get_board_brief`, `save_board_draft`, `update_board_brief`, `get_board_performance` |
 | LinkedIn posts | `prepare_linkedin_post`, `prepare_linkedin_publication`, `submit_approved_linkedin_publication`, `get_linkedin_post_receipt` |
 | Site checks | `check_site_tracking`, `check_landing_page` |
@@ -104,6 +104,7 @@ Try asking: “Use my board brief and linked campaign results to suggest three a
 
 ### Saving, and what stays in Mora
 
+- `prepare_campaign_ad` saves an editable Meta single-image ad under a kept angle on a planned campaign board. Choose the board, angle and eligible image, then open the returned editor link to edit the headline and primary text. The CTA is stored with the draft. It requires `mora.write.ad_drafts`. The receipt identifies a local draft. Provider delivery and campaign budget use their own workflows.
 - `save_board_draft` adds a text brief or storyboard to a board you can edit.
 - `update_board_brief` revises a board document or makes it the working brief. An out-of-date version is refused. Changes to the approved product, offer, end date or never-say list go in the structured brief details.
 - `prepare_linkedin_post` saves your exact words as an unscheduled draft. You choose **Schedule** or **Post now** in Mora.

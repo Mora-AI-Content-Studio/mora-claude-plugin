@@ -7,6 +7,8 @@ description: This skill should be used when the user asks for ad copy, paid soci
 
 Draft paid copy from the selected workspace’s brand and offer. When the user asks to save ad variants, put them in one editable test brief on their chosen existing board using `save_board_draft`. Include what changes between variants and the metric the marketer will compare. Return the saved document ID and board link. Paid delivery and budgets are managed in Mora.
 
+For one ready-to-edit Meta single-image ad, call `prepare_campaign_ad` with the selected board, kept angle, eligible image and copy. Use the returned editor link for revisions. For multiple ideas still under consideration, save the comparison as a board brief.
+
 ## When to use this
 
 Use when the user asks for ad copy, paid social copy, search-ad copy, a creative angle,

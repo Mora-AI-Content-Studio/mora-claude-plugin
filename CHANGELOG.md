@@ -2,6 +2,10 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.15.0 — 2026-11-29
+
+- Added separately consented preparation of an editable Meta single-image ad on an existing planned board and kept angle, with a link to the native editor.
+
 ## 0.14.1 — 2026-11-29
 
 - Campaign planning and paid-copy workflows can save a requested creative test brief or storyboard on an existing board. The instructions cover missing campaign history and the handoff to native angle review.

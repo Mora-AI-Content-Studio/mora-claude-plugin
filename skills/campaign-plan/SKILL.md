@@ -75,6 +75,8 @@ Offer distinct angles grounded in the evidence. For the chosen angle, draft a co
 
 For an explicit revision or promotion, use `update_board_brief` with the version just reviewed. For product, offer, end date or prohibited wording, patch the official fields. On conflict, reread and show what changed.
 
+When the user asks for an editable ad, use `prepare_campaign_ad` on their selected planned board and kept angle. Use `list_campaign_draft_images` to find eligible images and `plan_campaign` to identify the board’s kept angles. Show the proposed copy and use the user's selected image. Return the saved ad ID and direct editor link. For an unkept angle, have the user review it in Mora before preparing the ad. Use `plan_campaign` when they ask for a generation quote.
+
 ## Image and motion deliverables
 
 For a production brief, request `get_skill` with `name: "ad-idea-board"` and `file: "references/production-handoff.md"`. Choose the branch for a product still, card set, hook comparison, motion or landing page. Use owned inputs for product fidelity and explicit approval before paid generation.
