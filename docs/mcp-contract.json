@@ -15,7 +15,8 @@
       "mora.write.knowledge",
       "mora.write.drafts",
       "mora.write.briefs",
-      "mora.write.post_drafts"
+      "mora.write.post_drafts",
+      "mora.publish.linkedin"
     ],
     "stepUpScope": "mora.read.ads",
     "accessToken": "opaque_bearer"
@@ -56,6 +57,8 @@
     "get_board_performance",
     "prepare_linkedin_post",
     "get_linkedin_post_receipt",
+    "prepare_linkedin_publication",
+    "submit_approved_linkedin_publication",
     "list_ad_templates",
     "check_site_tracking",
     "check_landing_page",
@@ -80,12 +83,14 @@
     "writeTools": [
       "save_board_draft",
       "update_board_brief",
-      "prepare_linkedin_post"
+      "prepare_linkedin_post",
+      "prepare_linkedin_publication",
+      "submit_approved_linkedin_publication"
     ],
-    "writesNote": "Separate approvals for saving board drafts, revising or promoting a board brief, and preparing an unscheduled LinkedIn text draft. External posting and spending are handled in Mora."
+    "writesNote": "Board documents, official brief edits and LinkedIn draft preparation have separate permissions. Personal LinkedIn text publishing requires mora.publish.linkedin and per-post approval in Mora."
   },
   "limitations": {
-    "writes": "board documents, campaign brief edits and unscheduled LinkedIn post drafts by separate consent",
+    "writes": "Scoped draft, brief and exact-approved immediate personal LinkedIn text publishing operations",
     "apiKeys": false,
     "dynamicClientRegistration": false,
     "discoverCorpus": false,

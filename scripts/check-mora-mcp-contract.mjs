@@ -42,6 +42,8 @@ const expectedTools = [
   "get_board_performance",
   "prepare_linkedin_post",
   "get_linkedin_post_receipt",
+  "prepare_linkedin_publication",
+  "submit_approved_linkedin_publication",
   "list_ad_templates",
   "check_site_tracking",
   "check_landing_page",
@@ -54,10 +56,14 @@ const expectedWriteTools = [
   "save_board_draft",
   "update_board_brief",
   "prepare_linkedin_post",
+  "prepare_linkedin_publication",
+  "submit_approved_linkedin_publication",
 ];
 const editingScopes = {
   save_board_draft: "mora.write.drafts",
   update_board_brief: "mora.write.briefs",
+  prepare_linkedin_publication: "mora.publish.linkedin",
+  submit_approved_linkedin_publication: "mora.publish.linkedin",
   prepare_linkedin_post: "mora.write.post_drafts",
 };
 const expectedResource = "mora://brand/voice";
@@ -146,7 +152,7 @@ if (card) {
     ?.filter(({ tier }) => tier === "mutate")
     .map(({ name }) => name);
   if (JSON.stringify(actualWrites) === JSON.stringify(expectedWriteTools))
-    pass("public catalog exposes only the board draft write");
+    pass("public catalog exposes the declared write tools");
   else
     fail(
       "write tools",

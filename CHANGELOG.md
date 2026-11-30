@@ -2,6 +2,11 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.14.0 — 2026-11-29
+
+- Claude and Codex can request human review of one public, text-only personal LinkedIn post and submit its exact approval. The existing native editor also supports scheduling.
+- Added a native Codex marketplace index and automated installation checks for all eight shared skills.
+
 ## 0.13.1 — 2026-11-29
 
 - Campaign guidance distinguishes changes to official product and offer details from Markdown revisions. LinkedIn target receipts also identify the selected destination and timezone where recorded.

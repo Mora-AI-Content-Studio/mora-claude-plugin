@@ -12,8 +12,7 @@ repository (https://github.com/Mora-AI-Content-Studio/mora-claude-plugin) bundle
 server connector so an authorized agent can read a user's own Mora account, never anyone else's, before writing anything
 for them.
 
-Default access reads the selected workspace. Only specially entitled knowledge workspaces can consent to library writes. Nothing here publishes, schedules, changes account settings, or changes anything in an ad account. That
-is a deliberate design position on Mora's side (see "Writes" below), not a plugin limitation.
+Default access reads the selected workspace. Only specially entitled knowledge workspaces can consent to library writes. Publishing one personal LinkedIn text post requires its own workspace permission and exact human approval in Mora.
 
 ## First workspace
 
@@ -44,6 +43,8 @@ confident, off-brand copy about a business it does not actually know.
 ## After first use
 
 To work a brief, use `get_board_brief` → `save_board_draft` or `update_board_brief` → `get_board_performance`. For LinkedIn, `prepare_linkedin_post` creates an unscheduled text draft. Open its editor link for the final publishing decision, then check `get_linkedin_post_receipt`. Never report publication from a draft receipt.
+
+For immediate publication of a public, text-only post to the author’s personal profile, use `prepare_linkedin_publication`. Show the native approval link. After the author approves the exact post on Mora, submit only its approval ID with `submit_approved_linkedin_publication`. If delivery is pending or unknown, inspect `get_linkedin_post_receipt` before taking any further action. Use the editor for scheduled, organization, and media posts.
 
 ## Review campaign media
 
@@ -95,7 +96,7 @@ full schema, instead of reading the full catalog up front:
 In a specially entitled knowledge workspace only, four tools write, all to the account's own knowledge library and nowhere else: `save_source`,
 `upload_attached_file`, `request_upload_link` and `update_source`. They sit behind the separately consented
 `mora.write.knowledge` scope, add or relabel but never delete, and every change is logged on the source. Ask the
-person before calling one. There is no publish, schedule, connect, ad-account or billing action. Handing an
+person before calling one. Knowledge permission covers library changes only. Handing an
 unattended agent loop that kind of access to a real business's social presence is not something Mora can honestly
 grade as safe yet; every failure mode Mora has shipped (fabricated brand names, unrequested drafts) happened even
 with a human reviewing every step.

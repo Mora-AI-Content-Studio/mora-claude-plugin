@@ -1,6 +1,6 @@
 {
   "name": "mora",
-  "version": "0.13.1",
+  "version": "0.14.0",
   "description": "Your real brand, posts and ad results from Mora, inside your agent.",
   "author": {
     "name": "Mora AI",
@@ -31,7 +31,7 @@
   "interface": {
     "displayName": "Mora AI",
     "shortDescription": "Your real brand, posts and ad results, inside your agent.",
-    "longDescription": "Mora connects an agent to your own Mora account so it can use your brand, catalogue, audiences, posts and results. It reads by default. Saving a board draft, editing a brief and preparing an unscheduled LinkedIn draft each need their own approval. It does not publish or spend.",
+    "longDescription": "Mora connects an agent to your own Mora account so it can use your brand, catalogue, audiences, posts and results. It reads by default. Saving a board draft, editing a brief and preparing an unscheduled LinkedIn draft each need their own approval. Personal LinkedIn text publishing requires a separate permission and human approval of each post in Mora.",
     "developerName": "Mora AI",
     "category": "Marketing",
     "capabilities": [
