@@ -64,6 +64,7 @@ async function verify() {
     env,
     stdio: ["pipe", "pipe", "ignore"],
   });
+  const stopped = new Promise((resolve) => proc.once("close", resolve));
   const pending = new Map();
   let nextId = 0;
   const send = (message) => proc.stdin.write(JSON.stringify(message) + "\n");
@@ -173,10 +174,11 @@ async function verify() {
     clearTimeout(timer);
     lines.close();
     proc.kill();
+    await stopped;
   }
 }
 try {
   await verify();
 } finally {
-  await rm(scratch, { recursive: true, force: true });
+  await rm(scratch, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 }

@@ -59,14 +59,14 @@ const checks = [
       assert.match(r.type, /text\/html/);
       assert.ok(
         r.body.includes('rel="canonical" href="' + help + '"') &&
-          r.body.includes("Connect Claude to Mora"),
+          r.body.includes("Connect Claude, Codex or ChatGPT to Mora"),
       );
     },
   ],
   [
     "Markdown guide is an article rather than an HTML fallback",
     async () =>
-      assert.match(await body(help + ".md"), /^# Connect Claude to Mora/m),
+      assert.match(await body(help + ".md"), /^# Connect Claude, Codex or ChatGPT to Mora/m),
   ],
   [
     "Help article supplies the current server URL",
