@@ -42,10 +42,10 @@ claude plugin install mora
 ```bash
 codex plugin marketplace add Mora-AI-Content-Studio/mora-claude-plugin
 codex plugin add mora@mora
-codex mcp login mora
+codex mcp login mora --scopes mora.read
 ```
 
-Codex asks for every permission at once, including the three that save. Check the boxes on Mora's approval screen before you choose **Allow**.
+This command requests workspace reads. To save a board draft, run `codex mcp login mora --scopes mora.read,mora.write.drafts` and approve the workspace on Mora’s consent screen.
 
 ### Or paste this to Claude Code
 
@@ -115,7 +115,7 @@ None of these publishes, spends or makes media. `plan_campaign` prices a make; y
 | Claude web | Verified 29 November 2026 |
 | Claude Code | Supported, this repository is its plugin |
 | Claude Desktop | Expected, not yet verified |
-| Codex CLI | 0.171.0 installs and signs in, 29 November 2026. Tool calls not yet verified |
+| Codex CLI | 0.171.0 installed the plugin, signed in, listed workspaces and retrieved a skill reference on 29 November 2026 |
 | Cursor, VS Code | Not verified |
 | Windsurf | Not yet, it needs an API key |
 

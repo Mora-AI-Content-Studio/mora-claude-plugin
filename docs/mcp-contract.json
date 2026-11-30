@@ -101,7 +101,7 @@
       },
       "2026-11-29": {
         "claude-web": "Custom connector connected with Claude’s published identity. Claude called list_workspaces and returned one workspace. Mora recorded HTTP 200.",
-        "codex-cli-0.171.0": "Plugin installs from this repository marketplace and `codex mcp login mora` completes with a CIMD client ID. Tool calls not yet verified."
+        "codex-cli-0.171.0": "Plugin installs from this repository marketplace and `codex mcp login mora --scopes mora.read` completes with a CIMD client ID. Verified list_workspaces and get_skill through the Codex app server."
       }
     },
     "unverified": [

@@ -35,3 +35,14 @@ jobs:
           node-version: 22
       - name: Check the public first-connection journey
         run: node scripts/check-connection-journey.mjs
+
+  codex-install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --global @openai/codex@0.171.0
+      - run: node scripts/check-codex-plugin.mjs
