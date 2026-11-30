@@ -148,4 +148,4 @@ method behavior. It does not claim input/output JSON Schemas that the public ser
 
 `get_board_brief` exposes versioned board text; `update_board_brief` revises or promotes it with separate brief-edit consent. `get_board_performance` reads board-bound paid reporting. `prepare_linkedin_post` creates an unscheduled post with separate post-draft consent; `get_linkedin_post_receipt` reports recorded delivery evidence. For an immediate personal text post, `prepare_linkedin_publication` returns a native human approval link and `submit_approved_linkedin_publication` submits the approved ID through Mora’s native delivery path.
 
-An editor can use `prepare_campaign_ad` with `mora.write.ad_drafts` to save an editable Meta single-image creative on a kept board angle. The receipt links to the saved creative. Campaign execution is a separate operation.
+`list_campaign_draft_images` lists eligible workspace image IDs. An editor can use `prepare_campaign_ad` with `mora.write.ad_drafts` to save an editable Meta single-image creative on a kept board angle. The receipt links to the saved creative. Campaign execution is a separate operation.

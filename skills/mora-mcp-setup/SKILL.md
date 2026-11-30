@@ -46,6 +46,8 @@ To work a brief, use `get_board_brief` → `save_board_draft` or `update_board_b
 
 For immediate publication of a public, text-only post to the author’s personal profile, use `prepare_linkedin_publication`. Show the native approval link. After the author approves the exact post on Mora, submit only its approval ID with `submit_approved_linkedin_publication`. If delivery is pending or unknown, inspect `get_linkedin_post_receipt` before taking any further action. Use the editor for scheduled, organization, and media posts.
 
+For an editable Meta feed ad, find the board and kept angle with `list_projects` and `plan_campaign`. Use `list_campaign_draft_images` to choose an eligible owned image. With `mora.write.ad_drafts` use `prepare_campaign_ad`, keep the request key for retries, and return its editor URL. Open **Change the words** to edit the headline and primary text. Saving on the board leaves paid-plan slots untouched.
+
 ## Review campaign media
 
 Load `get_skill` with `static-ad-critic` for a finished picture or `video-ad-critic` for a clip or motion brief. Start with the current board ad and inspect each requested placement. The campaign-plan skill covers the handoff to the board’s approval step.
