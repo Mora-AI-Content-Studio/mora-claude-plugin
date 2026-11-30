@@ -5,9 +5,7 @@ description: This skill should be used when the user asks for a content campaign
 
 # Campaign Plan
 
-Create a campaign plan from the user's real Mora AI context. This skill creates a proposed plan in the
-conversation; it does not create projects, schedule posts, publish content, set ad budgets, or change any
-account state.
+Draft a campaign from the selected workspace’s brand, evidence and offer. When the user asks to save it, put the brief or storyboard on their chosen existing board and return the saved document link or board link.
 
 ## When to use this
 
@@ -22,8 +20,7 @@ executed. Route those requests to `paid-ad-copy`, `content-performance-audit`, o
 - Whether an existing plan actually got executed — route to `content-gap-check`.
 - LinkedIn-specific audience, sizing, or format decisions for a B2B offer — route to
   `linkedin-b2b-campaign-plan`, then fold its output into this plan's paid section.
-- Creating projects, scheduling posts, publishing content, or setting ad budgets — this
-  connection has no such tool. Say so plainly if asked; this skill only proposes a plan.
+- For paid campaign setup, scheduling or budget changes, hand off to the relevant editor in Mora.
 
 ## Preconditions
 
@@ -72,7 +69,11 @@ executed. Route those requests to `paid-ad-copy`, `content-performance-audit`, o
 
 ## Work the board
 
-Read with `get_board_brief`. For a new draft use `save_board_draft`; for explicit revisions or promotion use `update_board_brief` with the version just reviewed. For a product, offer, end date or prohibited wording change, read the official brief’s fields and use the field patch so the makers receive the new detail. On conflict, reread and show what changed. On Monday use `get_board_performance` for the board’s linked campaigns; keep channels, currency, windows and missing coverage visible.
+Read the current brief with `get_board_brief`. To plan the next test, read the board’s linked campaign results with `get_board_performance` when authorized. Name the reporting window and what the evidence supports. If there is no linked history, start from the product and a customer problem, and label the idea as a hypothesis.
+
+Offer distinct angles grounded in the evidence. For the chosen angle, draft a control and a variant that change one thing, the metric to watch, and the decision the result will inform. For video, write the opening shot, action, timing and audio. On a save request, use `save_board_draft` with `kind: brief` for the proposed test or `kind: storyboard` for the shot list. Return its title, document ID and board link. This creates an editable text document. The person can keep an angle or make assets in Mora.
+
+For an explicit revision or promotion, use `update_board_brief` with the version just reviewed. For product, offer, end date or prohibited wording, patch the official fields. On conflict, reread and show what changed.
 
 ## Image and motion deliverables
 

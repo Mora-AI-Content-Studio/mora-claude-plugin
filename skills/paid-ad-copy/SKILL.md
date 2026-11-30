@@ -5,9 +5,7 @@ description: This skill should be used when the user asks for ad copy, paid soci
 
 # Paid Ad Copy
 
-Create a grounded paid-ad copy brief from the user's real Mora AI account data. This skill
-writes copy and planning material in the conversation; it does not create campaigns, set
-budgets, publish ads, or call an advertising platform.
+Draft paid copy from the selected workspace’s brand and offer. When the user asks to save ad variants, put them in one editable test brief on their chosen existing board using `save_board_draft`. Include what changes between variants and the metric the marketer will compare. Return the saved document ID and board link. Paid delivery and budgets are managed in Mora.
 
 ## When to use this
 

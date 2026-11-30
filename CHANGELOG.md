@@ -2,6 +2,10 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.14.1 — 2026-11-29
+
+- Campaign planning and paid-copy workflows can save a requested creative test brief or storyboard on an existing board. The instructions cover missing campaign history and the handoff to native angle review.
+
 ## 0.14.0 — 2026-11-29
 
 - Claude and Codex can request human review of one public, text-only personal LinkedIn post and submit its exact approval. The existing native editor also supports scheduling.

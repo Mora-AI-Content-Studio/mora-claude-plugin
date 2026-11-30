@@ -11,7 +11,7 @@
 # Mora for Claude
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-0.14.0-green.svg)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.14.1-green.svg)](./CHANGELOG.md)
 [![Skills](https://img.shields.io/badge/skills-8-blueviolet.svg)](#skills)
 [![Tools](https://img.shields.io/badge/tools-44-0c3a46.svg)](#what-claude-can-do)
 [![Setup guide](https://img.shields.io/badge/setup%20guide-help%20center-0c3a46.svg)](https://www.mora-marketer.com/help/connections/connect-claude)
@@ -99,6 +99,8 @@ The server lists 44 tools, including 39 reads, three draft and brief tools, and 
 | Helpers | `get_skill`, `search_tools`, `describe` |
 
 Prompts: `product_hunt_launch_week`, `first_maker_comment`, `write_like_what_worked`, `marketing_performance_overview`, `marketing_diagnosis`. Resource: `mora://brand/voice`.
+
+Try asking: “Use my board brief and linked campaign results to suggest three angles for the next test. Show the evidence for each, then save the angle I choose as an editable test brief.” For a video concept, ask for a shot-by-shot storyboard on the same board. A saved brief or storyboard is a text document you can reopen and revise in Mora.
 
 ### Saving, and what stays in Mora
 
