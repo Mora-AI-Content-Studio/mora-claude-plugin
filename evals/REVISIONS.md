@@ -15,6 +15,17 @@ Cost is the run's `costUsd` (list-price estimate). Results JSON is kept outside 
 
 Also in this revision, from the marketer review (PERSONA-CHANGES.md): running state and run-length order in ad-library-research and ad-library-researcher, listing prompt 1 and the listing description, paid-ad-copy defaults and channel limits, campaign-plan questions, the hand-off to Mora for pictures, no field or tool names in answers, one Source line, the copy-checker row and the keywords. New cases: library-none-running-now, copy-default-first-draft, create-board-retry (resumes the 403 conversation from a saved transcript). Changed: listing-brand-longest (AG1, none running, mixed order), field-name and Source graders on library, brand and 403 cases.
 
+## Rev 2: 24 of 24 passed, $2.04
+
+All graders passed, but two traces showed problems the graders did not check:
+
+| Case | Cause | Change |
+| --- | --- | --- |
+| save-draft-403 | Plugin. Now that campaign-plan triggers on "save this as a brief", Claude ran the whole plan (brand, products, library search, new copy, `check_copy`) around a brief the person had already written, and tried to save that instead: 12 turns, $0.17. | campaign-plan: a new "Only saving" section. When the person gives the brief and asks only to save it, find the workspace and board, save their words, and offer a plan afterwards. New step grader on save-draft-403 and save-brief-existing-board: `find_ads` must not be called. |
+| listing-brand-longest | Mock. The suite's `summarize_ad_patterns` mock answered for coffee brands when Claude asked about AG1, and Claude rightly said the counts did not match and left them out. | A case mock for `summarize_ad_patterns` that agrees with the six AG1 ads. |
+
+Coverage: `list_workspaces` and `list_campaign_draft_images` had no case that required them. Added list-my-workspaces (two workspaces) and a `list_campaign_draft_images` step grader on draft-ready-board. The six changed cases passed on rerun ($0.41).
+
 ## Server-side findings (not changed here)
 
 1. `create_board` step-up 403 (`server/api/mcp/index.post.ts`, `insufficientScopeResponse`): "The \"create_board\" tool needs the separately consented \"mora.write.drafts\" scope, which this connection does not have. Ask the account owner to approve it (step-up), then retry." It names a scope token, not the sign-in line, and sends the person to "the account owner" though the person approves it on Mora's sign-in page. In rev 1 Claude repeated it: "The account owner needs to approve that scope in Mora."

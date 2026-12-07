@@ -9,6 +9,10 @@ description: This skill should be used when someone asks Claude to plan a campai
 
 If `find_ads` isn't available in this chat, this plugin's Mora connector isn't connected yet. Say so and point to the Mora plugin's page (**Customize** > **Plugins** > **Mora**, then **Connect** under **Connectors**; in Claude Code, `/mcp`). The mora-setup skill has the full steps. Don't invent brand facts while it's disconnected.
 
+## Only saving
+
+When the person gives the brief's content and asks only to save it, skip Gather and Write: call `list_workspaces` and `list_projects` to find the workspace and board, save their words as a short Markdown brief with nothing added, and share the link. Offer a full plan afterwards.
+
 ## Gather
 
 1. Call `list_workspaces`. On an account with several, use the one the person names. Keep its `workspace_id`: saving needs it.
