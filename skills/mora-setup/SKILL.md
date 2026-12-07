@@ -32,7 +32,7 @@ Mora's sign-in opens in the browser. No API key or token is ever pasted.
 
 ## When a save asks for permission
 
-If `create_board`, `save_board_draft`, `prepare_campaign_ad` or `send_mora_feedback` answers with a 403 that asks for a permission, that is not a failure. Mora's sign-in opens again: the person ticks the line named above for that job (it starts unticked again, and with several workspaces they tick the workspace too), selects **Allow**, and then Claude retries the same call once with the same inputs.
+If `create_board`, `save_board_draft`, `prepare_campaign_ad` or `send_mora_feedback` answers with a 403 that asks for a permission, that is not a failure. Mora's sign-in opens again, and every saving line starts unticked again. The new approval replaces the old one, so the person ticks the line for this job and every other saving line they still want (for example both the board line and the ad-drafts line), and with several workspaces the workspaces too. They select **Allow**, and then Claude retries the same call once with the same inputs.
 
 If a save says the workspace or board is unavailable to this connection, the workspace was not ticked at sign-in. The person reconnects Mora (remove and connect again) and ticks it.
 

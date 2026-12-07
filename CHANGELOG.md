@@ -9,7 +9,7 @@ Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 - campaign-plan and paid-ad-copy plan from the brand, its products and the ad library, and end by saving a brief to a board. They save an editable Meta draft only where the board has a kept angle and an image the workspace confirmed as its own.
 - Removed the skills and agents that read ad accounts, results, organic posts or LinkedIn posting, and the guide to tools this connection doesn't list. Reading ad account results moves to Mora's separate plugin, `mora-paid-ads`.
 - Two agents remain: ad-library-researcher and copy-checker.
-- The listing description, keywords, README, contract summary and Codex manifest describe the new tool list. Mora's sign-in page offers each saving permission unticked; the setup skill and README say which line to tick for each job, and a save that lacks one answers with a 403 that asks for it, after which Claude retries. The Codex login no longer passes scopes, which changed nothing on that page.
+- The listing description, keywords, README, contract summary and Codex manifest describe the new tool list. Mora's sign-in page offers each saving permission unticked; the setup skill and README say which line to tick for each job, and a save that lacks one answers with a 403 that asks for it, after which Claude retries. The Codex login passes only `mora.read`: asking for the write scopes there ticked nothing on that page.
 
 ## 0.16.2 — 2026-12-06
 

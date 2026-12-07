@@ -33,7 +33,7 @@ Run `check_copy` on every line of copy and fix each banned term, em dash and phr
 1. Show the brief and the board. Say people with board access will see it, and that saving needs the **Create boards and save draft briefs and storyboards** line on Mora's sign-in page, which starts unticked. Ask once.
 2. **New board:** call `create_board` with `workspace_id`, a `name` the person would recognise, and `brief_title` plus `brief_markdown` together. **Existing board:** call `save_board_draft` with that `board_id`, `kind: brief`, a `title` and the `markdown`.
 3. Share the `board_url`. Each save is a new document; this plugin cannot revise a saved brief or make it the working brief. The person does that in Mora.
-4. **A 403 asking for permission** is not a failure: the line was not ticked. Mora's sign-in opens again; the person ticks **Create boards and save draft briefs and storyboards** (and, with several workspaces, the workspace) and selects **Allow**. Then retry the same call once with the same inputs. A retried `create_board` with the same name on the same day returns the same board.
+4. **A 403 asking for permission** is not a failure: the line was not ticked. Mora's sign-in opens again with every saving line unticked, and the new approval replaces the old one. The person ticks **Create boards and save draft briefs and storyboards**, any other saving line they still want (such as **Save editable Meta ad drafts**) and, with several workspaces, the workspaces, then selects **Allow**. Then retry the same call once with the same inputs. A retried `create_board` with the same name on the same day returns the same board.
 5. **The workspace or board is unavailable to this connection:** the workspace was not ticked at sign-in. The person reconnects Mora and ticks it. Don't retry until they have.
 
 ## An editable Meta draft, where the board is ready
@@ -44,7 +44,7 @@ Only when the person asks for one:
 2. Call `list_campaign_draft_images` with the `workspace_id`. If no image is listed, pass `next_cursor` as `cursor`; if still none, say a workspace owner or admin must confirm a square or 4:5 JPEG or PNG as the brand's own in Mora.
 3. Let the person choose the angle and image and confirm the headline, primary text and a Meta call to action (such as Learn more or Shop now).
 4. Call `prepare_campaign_ad` with `workspace_id`, `board_id`, `angle_id`, `media_id`, `headline`, `body`, `cta` and a new `request_key`. Share the `editor_url`. After a timeout, retry once with the same key and inputs.
-5. A 403 asking for permission means **Save editable Meta ad drafts** was not ticked for this workspace. It is chosen on its own, and **Allow all** does not tick it. The person ticks it on Mora's sign-in page and selects **Allow**; then retry with the same key and inputs. A refusal that says the role cannot save drafts needs editing access from a workspace admin.
+5. A 403 asking for permission means **Save editable Meta ad drafts** was not ticked for this workspace. It is chosen on its own, and **Allow all** does not tick it. The person ticks it on Mora's sign-in page, together with **Create boards and save draft briefs and storyboards** if they still want briefs saved (the new approval replaces the old one), and selects **Allow**; then retry with the same key and inputs. A refusal that says the role cannot save drafts needs editing access from a workspace admin.
 
 The draft is a Meta single-image ad. Google and LinkedIn copy stays in the brief.
 

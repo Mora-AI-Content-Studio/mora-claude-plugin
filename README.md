@@ -132,17 +132,17 @@ The same repository is also a Codex plugin, with the same skills and server.
 ```bash
 codex plugin marketplace add Mora-AI-Content-Studio/mora-claude-plugin
 codex plugin add mora@mora
-codex mcp login mora
+codex mcp login mora --scopes mora.read
 ```
 
-Mora's sign-in page offers every permission as its own line, whatever scopes the app asks for, so tick the saving lines there as above.
+Mora's sign-in page offers every permission as its own line, whatever scopes the app asks for, so tick the saving lines there as above. Asking for more scopes on the command line ticks nothing.
 
 ## If something goes wrong
 
 | What you see                                 | What to do                                                           |
 | -------------------------------------------- | -------------------------------------------------------------------- |
 | No Mora tools                                | Remove the connector, add it again and start a new chat              |
-| A save asks for a permission                 | Tick the line Mora's sign-in page shows and select **Allow**; Claude then tries again |
+| A save asks for a permission                 | Tick that line, and any other saving line you still want, on Mora's sign-in page and select **Allow**; Claude then tries again |
 | A save says the workspace is unavailable     | Reconnect Mora and tick that workspace                               |
 | No products                                  | Connect your Shopify store in Mora, or tell Claude the product facts. If the note says the catalogue is withheld, the connection covers only some of the account's workspaces |
 | No angle on the board                        | Keep an angle on the board in Mora, then ask for the draft again     |
