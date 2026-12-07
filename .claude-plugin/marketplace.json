@@ -1,6 +1,6 @@
 {
   "name": "mora",
-  "description": "Plan from Mora campaign results and save editable briefs, storyboards and Meta ad drafts.",
+  "description": "Plan Meta, Google and LinkedIn ads from your Mora brand, ad library and campaign results, then save editable drafts to review in Mora.",
   "owner": {
     "name": "Mora AI",
     "url": "https://www.mora-marketer.com"
@@ -9,7 +9,7 @@
     {
       "name": "mora",
       "source": "./",
-      "description": "Plan from Mora campaign results and save editable briefs, storyboards and Meta ad drafts."
+      "description": "Plan Meta, Google and LinkedIn ads from your Mora brand, ad library and campaign results, then save editable drafts to review in Mora."
     }
   ]
 }

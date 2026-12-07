@@ -13,11 +13,15 @@
       "mora.read",
       "mora.read.ads",
       "mora.write.knowledge",
+      "mora.write.reach",
       "mora.write.drafts",
       "mora.write.briefs",
       "mora.write.post_drafts",
+      "mora.write.feedback",
+      "mora.write.video_plans",
+      "mora.write.ad_drafts",
       "mora.publish.linkedin",
-      "mora.write.ad_drafts"
+      "mora.propose.ad_changes"
     ],
     "stepUpScope": "mora.read.ads",
     "accessToken": "opaque_bearer"
@@ -33,6 +37,7 @@
     "list_audiences",
     "list_content_angles",
     "find_ads",
+    "look_up_brand_ads",
     "summarize_ad_patterns",
     "list_brief_runs",
     "get_paid_campaign_performance",
@@ -62,6 +67,15 @@
     "get_linkedin_post_receipt",
     "prepare_linkedin_publication",
     "submit_approved_linkedin_publication",
+    "plan_video_remake",
+    "create_board",
+    "get_campaign_review",
+    "get_ad_fatigue",
+    "get_ad_breakdown_results",
+    "get_paid_change_log",
+    "get_ad_iteration_diagnosis",
+    "propose_campaign_change",
+    "send_mora_feedback",
     "list_ad_templates",
     "check_site_tracking",
     "check_landing_page",
@@ -89,7 +103,11 @@
       "update_board_brief",
       "prepare_linkedin_post",
       "prepare_linkedin_publication",
-      "submit_approved_linkedin_publication"
+      "submit_approved_linkedin_publication",
+      "plan_video_remake",
+      "create_board",
+      "propose_campaign_change",
+      "send_mora_feedback"
     ],
     "writesNote": "Board documents, official brief edits and LinkedIn draft preparation have separate permissions. Personal LinkedIn text publishing requires mora.publish.linkedin and per-post approval in Mora. Preparing a Meta single-image campaign ad requires mora.write.ad_drafts."
   },

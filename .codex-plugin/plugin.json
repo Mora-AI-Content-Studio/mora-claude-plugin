@@ -1,7 +1,7 @@
 {
   "name": "mora",
-  "version": "0.15.1",
-  "description": "Plan from Mora campaign results and save editable briefs, storyboards and Meta ad drafts.",
+  "version": "0.15.2",
+  "description": "Plan Meta, Google and LinkedIn ads from your Mora brand, ad library and campaign results, then save editable drafts to review in Mora.",
   "author": {
     "name": "Mora AI",
     "email": "hello@mora-marketer.com",
@@ -11,14 +11,15 @@
   "repository": "https://github.com/Mora-AI-Content-Studio/mora-claude-plugin",
   "license": "MIT",
   "keywords": [
-    "mora-ai",
-    "brand-voice",
-    "content",
-    "social-media",
-    "marketing",
+    "mora",
     "paid-ads",
-    "mcp",
-    "shopify",
+    "meta-ads",
+    "google-ads",
+    "linkedin-ads",
+    "ad-copy",
+    "campaign-planning",
+    "brand-voice",
+    "marketing",
     "ecommerce"
   ],
   "skills": "./skills/",
@@ -40,8 +41,6 @@
       "Write"
     ],
     "websiteURL": "https://www.mora-marketer.com/developers/mcp",
-    "composerIcon": "./assets/mora-ai-icon.png",
-    "logo": "./assets/mora-ai-icon.png",
     "defaultPrompt": [
       "Ground this draft in my Mora AI brand voice and catalogue.",
       "Audit what my Mora AI content has actually learned.",

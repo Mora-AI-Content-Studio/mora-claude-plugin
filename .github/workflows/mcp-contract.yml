@@ -1,48 +1,26 @@
-name: MCP contract
+name: Repository checks
+
+# The live MCP contract and first-connection checks run from Mora's product repository
+# (scripts/mora-plugin), because the Claude directory accepts no scripts in this repository.
 
 on:
   push:
   pull_request:
   workflow_dispatch:
-  schedule:
-    - cron: '17 4 * * *'
 
 permissions:
   contents: read
 
 jobs:
-  contract:
+  files:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
       - name: Check repository formatting
         run: git diff --check --exit-code
-      - name: Check connector script syntax
-        run: node --check scripts/check-mora-mcp-contract.mjs
-      - name: Check the live Mora MCP contract
-        run: node scripts/check-mora-mcp-contract.mjs
-
-  first-connection:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Check the public first-connection journey
-        run: node scripts/check-connection-journey.mjs
-
-  codex-install:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: npm install --global @openai/codex@0.171.0
-      - run: node scripts/check-codex-plugin.mjs
+      - name: Check every JSON file parses
+        run: git ls-files '*.json' | xargs -n1 jq empty
+      - name: Check only directory-accepted file types are tracked
+        run: |
+          bad=$(git ls-files | grep -Ev '^(\.github/|\.gitignore$|LICENSE$)|\.(md|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$' || true)
+          if [ -n "$bad" ]; then echo "Not accepted by the Claude directory:"; echo "$bad"; exit 1; fi

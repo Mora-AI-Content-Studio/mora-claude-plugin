@@ -2,6 +2,13 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.15.2 — 2026-12-06
+
+- Kept only file types the Claude directory accepts. The header pictures are PNG files, and the contract, first-connection and Codex install checks moved to Mora's product repository, where they run daily against this one. Nothing in this repository reads a credential from your machine.
+- Added the plugin icon (`.claude-plugin/icon.png`) and the privacy policy link to the manifest. The Codex manifest no longer points at an image file.
+- Synced the documented tools with the live server: 56 tools, including `create_board`, `plan_video_remake`, `look_up_brand_ads`, five campaign review reads, `propose_campaign_change` (waits for an owner's approval in Mora) and `send_mora_feedback`.
+- New description and keywords. The README starts with the install from Claude's plugin directory; Codex setup moved to its own section.
+
 ## 0.15.1 — 2026-11-29
 
 - Updated the Claude and Codex marketplace descriptions and the paid-copy skill trigger for editable campaign ads.

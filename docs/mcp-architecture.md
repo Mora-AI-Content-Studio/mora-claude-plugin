@@ -87,7 +87,7 @@ code, database access, credentials, or a replacement OAuth server.
 
 Tools are selected by the model. The tools are:
 
-`list_posts`, `get_post_performance`, `get_brand_profile`, `get_brief_workspace`, `list_products`, `get_revenue_attribution`, `list_projects`, `list_audiences`, `list_content_angles`, `find_ads`, `summarize_ad_patterns`, `list_brief_runs`, `get_paid_campaign_performance`, `estimate_linkedin_audience`, `get_linkedin_campaign_setup`, `list_linkedin_matched_audiences`, `get_linkedin_conversion_tracking`, `get_workspace_insights`, `get_paid_delivery_status`, `get_paid_trend`, `get_paid_audience_delivery`, `get_conversion_setup`, `get_creative_performance`, `get_google_search_terms`, `audit_paid_account`, `list_workspaces`, `list_campaign_ads`, `get_campaign_ad`, `plan_campaign`, `save_board_draft`, `get_board_brief`, `update_board_brief`, `get_board_performance`, `prepare_linkedin_post`, `get_linkedin_post_receipt`, `list_ad_templates`, `check_site_tracking`, `check_landing_page`, `check_copy`, `get_skill`, `search_tools`, `describe`.
+`list_posts`, `get_post_performance`, `get_brand_profile`, `get_brief_workspace`, `list_products`, `get_revenue_attribution`, `list_projects`, `list_audiences`, `list_content_angles`, `find_ads`, `summarize_ad_patterns`, `list_brief_runs`, `get_paid_campaign_performance`, `estimate_linkedin_audience`, `get_linkedin_campaign_setup`, `list_linkedin_matched_audiences`, `get_linkedin_conversion_tracking`, `get_workspace_insights`, `get_paid_delivery_status`, `get_paid_trend`, `get_paid_audience_delivery`, `get_conversion_setup`, `get_creative_performance`, `get_google_search_terms`, `audit_paid_account`, `list_workspaces`, `list_campaign_ads`, `get_campaign_ad`, `plan_campaign`, `save_board_draft`, `get_board_brief`, `update_board_brief`, `get_board_performance`, `prepare_linkedin_post`, `get_linkedin_post_receipt`, `list_ad_templates`, `check_site_tracking`, `check_landing_page`, `check_copy`, `get_skill`, `search_tools`, `describe`, `list_campaign_draft_images`, `prepare_campaign_ad`, `prepare_linkedin_publication`, `submit_approved_linkedin_publication`, `look_up_brand_ads`, `plan_video_remake`, `create_board`, `get_campaign_review`, `get_ad_fatigue`, `get_ad_breakdown_results`, `get_paid_change_log`, `get_ad_iteration_diagnosis`, `propose_campaign_change`, `send_mora_feedback`.
 
 Every tool answers for one workspace at a time: the active one, unless `workspace_id` or `workspace_name` is passed.
 Ad-account tools need `mora.read.ads`.
@@ -121,7 +121,7 @@ top-level README because it's implementation detail, not something a first-time 
 | Claude web | Verified | Custom connector, browser consent and a successful `list_workspaces` call, 29 November 2026. |
 | Claude Code       | Supported                     | This repository is its connector; exercised on every use.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | Claude Desktop    | Expected, unverified          | Ships Anthropic's CIMD-capable SDK. No independent live test performed.                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Codex CLI 0.171.0 | Verified | Marketplace install, eight shared skills, browser consent, `list_workspaces` and `get_skill` through the Codex app server on 29 November 2026. Run `node scripts/check-codex-plugin.mjs` for installation or add `--live` for signed-in reads. |
+| Codex CLI 0.171.0 | Verified | Marketplace install, eight shared skills, browser consent, `list_workspaces` and `get_skill` through the Codex app server on 29 November 2026. Mora maintainers re-run the installation check before each release. |
 | Cursor            | Not yet supported             | Not independently live-tested (Cursor isn't installed on the machine this was verified from). Cursor has an open community feature request specifically asking for CIMD support (forum: "MCP OAuth: CIMD Support Plans and Timelines"), with no shipped-support changelog entry found as of 2026-08-19 — i.e. this is Cursor's own tracked gap, not speculation.                                                                                                                                                                                      |
 | VS Code           | Not yet supported, unverified | No public evidence of CIMD support found as of 2026-08-19. Not independently live-tested.                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 
@@ -131,13 +131,7 @@ older; re-test or find a dated changelog entry from the client vendor.
 ## Contract source of truth
 
 The live server card is authoritative for primitive names and availability. The checked-in summary is
-[`docs/mcp-contract.json`](./mcp-contract.json). Run:
-
-```bash
-node scripts/check-mora-mcp-contract.mjs
-```
-
-The check compares the summary and public documentation with the live card and verifies the transport
+[`docs/mcp-contract.json`](./mcp-contract.json). Mora runs a daily check from its product repository. The check compares the summary and public documentation with the live card and verifies the transport
 method behavior. It does not claim input/output JSON Schemas that the public server card does not expose.
 
 ### Board documents
