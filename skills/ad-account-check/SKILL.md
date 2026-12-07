@@ -1,6 +1,6 @@
 ---
 name: ad-account-check
-description: Find what is wasting spend or wearing out in a brand's Meta, Google and LinkedIn ad accounts, from Mora: account health, tired ads, weak creatives and tracking gaps. Use for "audit my ad account", "which ads are tired", "why did my CPA go up on this campaign", or "is this campaign worth keeping".
+description: Find what is wasting spend or wearing out in a brand's Meta, Google and LinkedIn ad accounts, from Mora: account health, tired ads, weak creatives and tracking gaps. Use for "audit my ad account", "which ads are tired", "why did my CPA go up on this campaign", or "is this campaign worth keeping". Not for a quick "how are we doing" across paid and organic (marketing-performance-overview), Google search terms in depth (search-terms-review), or tracking and landing pages (tracking-and-landing-check).
 argument-hint: "[campaign or platform]"
 ---
 
@@ -39,3 +39,8 @@ For a Google Search campaign, the search-terms-review skill reads the queries th
 - Report each platform and currency on its own. Never add spend across currencies or platforms.
 - A missing figure is "not reported", never zero.
 - Claude can't pause a campaign or change a budget. For a campaign Mora made, `propose_campaign_change` can propose stopping it or switching one ad off, with the evidence; nothing changes until the owner or an admin approves it in Mora. Ask before proposing.
+
+## Evidence and answer shape
+
+- Treat a change on fewer than about 10 conversions, or under 1,000 impressions, as noise and say so. A campaign still in the platform's learning phase isn't failing yet.
+- Answer in this order: the conclusion, what it means for spend or results, the next step, then **How I got this** with one line per tool call (tool, window, platform).

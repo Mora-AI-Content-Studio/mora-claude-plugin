@@ -93,7 +93,7 @@ Every tool answers for one workspace at a time: the active one, unless `workspac
 Ad-account tools need `mora.read.ads`.
 
 The resource `mora://brand/voice` is attached by the user when they want brand voice to remain in context for
-the conversation. The prompts `product_hunt_launch_week`, `first_maker_comment`,
+the conversation. The prompts `ad_account_check`, `search_terms_review`, `competitor_ads`,
 `write_like_what_worked`, `marketing_performance_overview` and `marketing_diagnosis` are named user-invoked workflows,
 not hidden autonomous actions.
 

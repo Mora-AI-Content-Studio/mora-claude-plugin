@@ -26,6 +26,8 @@ Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
   - `mora.publish.social`: scheduling one Instagram or LinkedIn picture post the person approved in Mora
   - `mora.propose.ad_changes`: proposing a campaign change that an owner approves in Mora
   - `mora.write.feedback`: telling Mora's team an answer looked wrong
+- Mora's server also supports `mora.write.knowledge` and `mora.write.reach` for other Mora connections; no tool in
+  this plugin asks for them.
 - The plugin runs no code on the user's machine and reaches only `app.mora-marketer.com`.
 - Treat tool output as private account data and do not forward it to another service without the account
   owner's direction.

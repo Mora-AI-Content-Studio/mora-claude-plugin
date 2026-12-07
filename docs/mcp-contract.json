@@ -89,11 +89,12 @@
     "mora://brand/voice"
   ],
   "prompts": [
-    "product_hunt_launch_week",
-    "first_maker_comment",
     "write_like_what_worked",
     "marketing_performance_overview",
-    "marketing_diagnosis"
+    "marketing_diagnosis",
+    "search_terms_review",
+    "ad_account_check",
+    "competitor_ads"
   ],
   "scope": {
     "readOnly": false,

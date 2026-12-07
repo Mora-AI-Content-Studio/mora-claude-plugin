@@ -13,9 +13,9 @@ description: >
   </example>
 
   <example>
-  Context: An agency checking three client accounts before a Monday call.
-  user: "Audit all three ad accounts before Monday."
-  assistant: "Running paid-account-analyst on each connected platform, then I'll summarize."
+  Context: An agency checking three client workspaces before a Monday call.
+  user: "Audit all three clients' ad accounts before Monday."
+  assistant: "Running paid-account-analyst once per client workspace, then I'll summarize."
   </example>
 model: sonnet
 color: blue
@@ -50,7 +50,7 @@ These tools need the ad-reporting approval. If a call says the approval is missi
 ## How to read
 
 1. Start with `get_paid_campaign_performance` for the window in your task (default 30 days). For "vs last period", set `compare_to_previous: true` and report only the `comparison` it returns.
-2. Check `delivery_status` and `connection_health` before calling anything quiet. A window that was never synced is "not measured", not "no delivery".
+2. Check each provider's `delivery_status` (or call `get_paid_delivery_status`) before calling anything quiet. A window that was never synced is "not measured", not "no delivery".
 3. Go deeper only where the question points:
    - Whole account: `audit_paid_account`, one provider at a time.
    - One campaign: `get_campaign_review`, then `get_ad_fatigue`, `get_creative_performance`, and on Meta `get_ad_breakdown_results`.

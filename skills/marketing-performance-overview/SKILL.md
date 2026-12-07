@@ -1,6 +1,6 @@
 ---
 name: marketing-performance-overview
-description: How a brand's marketing is doing across Meta, Google, LinkedIn and organic posts, from Mora, with each channel reported separately. Use for "how are my ads doing", "how is my marketing performing", "is LinkedIn working", or a spend trend for the last few weeks.
+description: How a brand's marketing is doing across Meta, Google, LinkedIn and organic posts, from Mora, with each channel reported separately. Use for "how are my ads doing", "how is my marketing performing", "is LinkedIn working", or a spend trend for the last few weeks. Not for an account audit or tired ads (ad-account-check), Google search terms (search-terms-review), or organic posts alone (content-performance-audit).
 argument-hint: "[channel or date range]"
 ---
 
@@ -93,7 +93,7 @@ not a data dump of two tool results; it is the synthesized read a marketer would
      hand-written personas, not delivery data. `get_linkedin_campaign_setup` is what a LinkedIn
      campaign was built to reach, not what it reached; never conflate the two.
    - Shopify revenue by channel, first-touch or last-touch, comes from `get_revenue_attribution`,
-     one currency at a time. It is Mora's attribution, not the ad platforms', so name the model.
+     each currency reported on its own. It is Mora's attribution, not the ad platforms', so name the model.
    - Organic and paid are reported as two separate figures on purpose. Never combine an engagement
      count with a spend or click number into one blended "performance" figure.
 8. Close with **one concrete next step**, tied to what the numbers actually showed — not a list of
@@ -113,3 +113,8 @@ not a data dump of two tool results; it is the synthesized read a marketer would
 - A connection holding only `mora.read` (no ads step-up yet): report organic fully, and say the
   paid half needs the account owner to approve ad reporting — don't silently drop the paid section
   without explaining why it's missing.
+
+## Evidence and answer shape
+
+- Treat a change on fewer than about 10 conversions, or under 1,000 impressions, as noise and say so. A campaign still in the platform's learning phase isn't failing yet.
+- Answer in this order: the conclusion, what it means for spend or results, the next step, then **How I got this** with one line per tool call (tool, window, platform).

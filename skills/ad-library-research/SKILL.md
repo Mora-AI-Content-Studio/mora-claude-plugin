@@ -1,6 +1,6 @@
 ---
 name: ad-library-research
-description: See which ads other brands are running now on Meta, Google and LinkedIn, from Mora's shared ad library, and what their hooks, angles and offers have in common. Use for "what ads is [brand] running", "show me ads for coffee brands", "what hooks work in my niche", or competitor ad research before writing copy.
+description: See which ads other brands are running now on Meta, Google and LinkedIn, from Mora's shared ad library, and what their hooks, angles and offers have in common. Use for "what ads is [brand] running", "show me ads for coffee brands", "what hooks work in my niche", or competitor ad research before writing copy. Not for the brand's own ad results (ad-account-check).
 argument-hint: "[brand or niche]"
 ---
 

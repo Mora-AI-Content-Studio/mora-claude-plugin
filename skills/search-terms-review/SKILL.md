@@ -1,6 +1,6 @@
 ---
 name: search-terms-review
-description: Review the Google Ads search terms that triggered a brand's ads, from Mora, and list the ones worth a look as negative keywords. Use for "what are people searching to find our ads", "where is our Google spend going", "find wasted search terms", or "which negatives should we add".
+description: Review the Google Ads search terms that triggered a brand's ads, from Mora, and list the ones worth a look as negative keywords. Use for "what are people searching to find our ads", "where is our Google spend going", "find wasted search terms", or "which negatives should we add". Not for Meta or LinkedIn, or for an account-wide audit (ad-account-check).
 argument-hint: "[campaign] [days]"
 ---
 
@@ -26,6 +26,16 @@ This reads the Google Ads account connected in Mora and needs the ad-reporting a
 - One line on the window and how much of spend the terms cover.
 - Top terms table.
 - Terms to review, each with its reason, as candidates for the person to decide on.
-- A suggested negative keyword list, phrase or exact match, marked as a suggestion to check in Google Ads.
+- A suggested negative keyword list, marked as a suggestion to check before adding. Give it as a table the person can paste into Google Ads Editor:
+
+  | Keyword | Match type | Campaign | Why | Spend in window |
+  | --- | --- | --- | --- | --- |
+
+  Use exact match for one specific query, phrase match for a group sharing a two or three word phrase, and broad match only for a single word that should never trigger an ad. Suggest adding the five to ten costliest first and checking volume after a week.
 
 Claude can't add negative keywords or change a campaign. The person adds them in Google Ads.
+
+## Evidence and answer shape
+
+- Treat a change on fewer than about 10 conversions, or under 1,000 impressions, as noise and say so. A campaign still in the platform's learning phase isn't failing yet.
+- Answer in this order: the conclusion, what it means for spend or results, the next step, then **How I got this** with one line per tool call (tool, window, platform).

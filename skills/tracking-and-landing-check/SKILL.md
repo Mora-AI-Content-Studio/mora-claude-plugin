@@ -1,6 +1,6 @@
 ---
 name: tracking-and-landing-check
-description: Check that a brand can measure its ads and that each ad's landing page backs up its offer, from Mora: Meta Pixel, Google tag and LinkedIn Insight Tag on the site, conversion setup in each ad account, and the page an ad sends people to. Use for "is my pixel set up", "are we tracking conversions", "does the landing page match the ad", or before launching a campaign.
+description: Check that a brand can measure its ads and that each ad's landing page backs up its offer, from Mora: Meta Pixel, Google tag and LinkedIn Insight Tag on the site, conversion setup in each ad account, and the page an ad sends people to. Use for "is my pixel set up", "are we tracking conversions", "does the landing page match the ad", or before launching a campaign. Not for how campaigns perform (ad-account-check).
 argument-hint: "[url or ad]"
 ---
 
