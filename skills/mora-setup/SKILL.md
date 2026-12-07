@@ -5,7 +5,7 @@ description: This skill should be used when someone asks how to connect Claude t
 
 # Connect Mora
 
-Mora turns ads that brands run now into a campaign of on-brand ad drafts for Meta, Google and LinkedIn. With this plugin, Claude can search Mora's shared ad library (Meta, Google, LinkedIn and TikTok), read the person's brand and products in Mora, plan a campaign, save the brief to a board, and save an editable Meta ad draft where the board is ready for one. No ad account is needed.
+Mora turns ads that other brands run into a campaign of on-brand ad drafts for Meta, Google and LinkedIn. With this plugin, Claude can search Mora's shared ad library (Meta, Google, LinkedIn and TikTok), read the person's brand and products in Mora, plan a campaign, save the brief to a board, and save an editable Meta ad draft where the board is ready for one. No ad account is needed.
 
 ## If Mora isn't connected yet
 
@@ -32,7 +32,7 @@ Mora's sign-in opens in the browser. No API key or token is ever pasted.
 
 ## When a save asks for permission
 
-If `create_board`, `save_board_draft`, `prepare_campaign_ad` or `send_mora_feedback` answers with a 403 that asks for a permission, that is not a failure. Mora's sign-in opens again, and every saving line starts unticked again. The new approval replaces the old one, so the person ticks the line for this job and every other saving line they still want (for example both the board line and the ad-drafts line), and with several workspaces the workspaces too. They select **Allow**, and then Claude retries the same call once with the same inputs.
+If `create_board`, `save_board_draft`, `prepare_campaign_ad` or `send_mora_feedback` answers with a 403 or a refusal that asks for a permission or approval, that is not a failure. Name the line to tick, not the error code or scope name. Mora's sign-in opens again, and every saving line starts unticked again. The new approval replaces the old one, so the person ticks the line for this job and every other saving line they still want (for example both the board line and the ad-drafts line), and with several workspaces the workspaces too. They select **Allow**, and then Claude retries the same call once with the same inputs.
 
 If a save says the workspace or board is unavailable to this connection, the workspace was not ticked at sign-in. The person reconnects Mora (remove and connect again) and ticks it.
 
@@ -45,7 +45,7 @@ If a save says the workspace or board is unavailable to this connection, the wor
    - `list_products`: empty means no Shopify catalogue is connected or, when its `note` says so, that the catalogue is withheld because this connection covers only some workspaces. Ask the person for product facts; never invent one.
    - `list_projects`: no boards yet is normal. A board can be made from Claude.
 4. Offer three next questions that fit:
-   - Nothing set up: "What ads is [brand] running right now, and which have run longest?" or "What do the long-running ads for [niche] brands have in common?"
+   - Nothing set up: "What has [brand] run on Meta, and which ads ran the longest?" or "What do the long-running ads for [niche] brands have in common?"
    - A brand in Mora: "Give me our brand brief." or "Write five Meta headlines for [product] in our voice."
    - Ready to plan: "Plan a campaign for our spring sale and save the brief to a new board in Mora." Say before it runs that saving needs the **Create boards and save draft briefs and storyboards** line.
 

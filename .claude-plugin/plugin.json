@@ -2,7 +2,7 @@
   "name": "mora",
   "displayName": "Mora AI",
   "version": "0.17.0",
-  "description": "Find the ads brands are running now on Meta, Google, LinkedIn and TikTok, in words: what each ad says, how long it has run and, where Mora has read it, its hook, angle and offer. Then plan your own campaign from your brand and products in Mora and save the brief to a board. On a board with a kept angle, save editable Meta ad drafts from images your workspace has marked as its own. No ad account needed.",
+  "description": "Search Mora's library of ads other brands run on Meta, Google and LinkedIn, and read each one in words: its text, how long it ran and, where Mora has read it, its hook, angle and offer. Then write copy in your brand's voice from your products in Mora, plan a campaign and save the brief to a board in Mora, where the pictures are made. No ad account needed.",
   "author": {
     "name": "Mora AI",
     "url": "https://www.mora-marketer.com",
@@ -27,6 +27,11 @@
     "meta-ads",
     "google-ads",
     "linkedin-ads",
-    "tiktok-ads"
+    "tiktok-ads",
+    "facebook-ads",
+    "instagram-ads",
+    "meta-ad-library",
+    "ad-inspiration",
+    "creative-research"
   ]
 }

@@ -21,7 +21,8 @@ The brief is the deliverable: a short, factual summary the person can paste into
    - **Audience:** who it sells to, as Mora states it.
    - **Voice:** quoted or closely paraphrased, with any words to use or avoid.
    - **Products:** title, price (`min_price`) and one short line from the description, for each product returned.
-5. Keep it tight. No commentary or marketing language of your own.
+5. Keep it tight. No commentary or marketing language of your own. No field names or tool names in it.
+   End with one **Source** line: the brand profile and catalogue in Mora, and today's date as the date read.
 6. If the person will reuse it for ad copy, offer to run `check_copy` on any line they plan to publish.
 
 ## When something is missing

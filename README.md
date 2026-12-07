@@ -7,17 +7,17 @@
 [![Tools](https://img.shields.io/badge/tools-14-0c3a46.svg)](#what-claude-can-do)
 [![Setup guide](https://img.shields.io/badge/setup%20guide-help%20center-0c3a46.svg)](https://www.mora-marketer.com/help/ai-assistants/connect-claude-to-mora)
 
-Find the ads brands are running now on Meta, Google, LinkedIn and TikTok, in words: what each ad says, how long it has run and, where Mora has read it, its hook, angle and offer. Then plan your own campaign from your brand and products in Mora and save the brief to a board. On a board with a kept angle, save editable Meta ad drafts from images your workspace has marked as its own. No ad account needed.
+Search Mora's library of ads other brands run on Meta, Google and LinkedIn, and read each one in words: its text, how long it ran and, where Mora has read it, its hook, angle and offer. Then write copy in your brand's voice from your products in Mora, plan a campaign and save the brief to a board in Mora, where the pictures are made. No ad account needed.
 
 ## What you can ask
 
-- "What ads is Olipop running right now, and which have run longest?"
+- "What has AG1 run on Meta, and which ads ran the longest?"
 - "What do the long-running ads for coffee subscription brands have in common?"
 - "Plan a campaign for our spring sale and save the brief to a new board in Mora."
 
 The third saves to your Mora workspace, so it needs **Create boards and save draft briefs and storyboards** ticked on Mora's sign-in page (see [Install](#install)); if it isn't, Claude's save asks for it and tries again once you tick it.
 
-Claude quotes what each ad says and how long it has run. The library holds no spend or results for any ad, so Claude reports how long an ad has run, not how well it did.
+Claude quotes what each ad says, how long it ran and whether Mora last saw it running. The library holds no spend or results for any ad, so Claude reports how long an ad ran, not how well it did.
 
 ## What it needs
 
@@ -123,7 +123,7 @@ In Cowork and Claude Code, the plugin adds two agents that only read and can't r
 | Agent                   | What it does                                                                                       |
 | ----------------------- | -------------------------------------------------------------------------------------------------- |
 | `ad-library-researcher` | Sweeps Mora's ad library for a brand or niche and returns the hooks, offers and formats it shares  |
-| `copy-checker`          | Checks draft ad copy against your brand voice, products and banned claims before anything is saved |
+| `copy-checker`          | Checks draft ad copy against your brand's banned words, products and prices, and flags any figure that needs approved proof |
 
 ## Codex
 

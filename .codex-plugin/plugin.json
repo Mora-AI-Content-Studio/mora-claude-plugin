@@ -1,7 +1,7 @@
 {
   "name": "mora",
   "version": "0.17.0",
-  "description": "Search ads brands run now, plan a campaign from your brand in Mora, and save the brief and editable Meta ad drafts to a board. No ad account needed.",
+  "description": "Search ads other brands run, plan a campaign from your brand in Mora, and save the brief and editable Meta ad drafts to a board. No ad account needed.",
   "author": {
     "name": "Mora AI",
     "email": "hello@mora-marketer.com",
@@ -21,7 +21,12 @@
     "meta-ads",
     "google-ads",
     "linkedin-ads",
-    "tiktok-ads"
+    "tiktok-ads",
+    "facebook-ads",
+    "instagram-ads",
+    "meta-ad-library",
+    "ad-inspiration",
+    "creative-research"
   ],
   "skills": "./skills/",
   "mcpServers": {
@@ -32,8 +37,8 @@
   },
   "interface": {
     "displayName": "Mora AI",
-    "shortDescription": "Ads brands run now, and your campaign plan in Mora.",
-    "longDescription": "Find the ads brands are running now on Meta, Google, LinkedIn and TikTok, in words: what each ad says, how long it has run and, where Mora has read it, its hook, angle and offer. Then plan your own campaign from your brand and products in Mora and save the brief to a board. On a board with a kept angle, save editable Meta ad drafts from images your workspace has marked as its own. No ad account needed. Saving a board, a brief or a Meta ad draft works only in the workspaces you approve at sign-in, with that saving line ticked there. Nothing is published, scheduled or spent.",
+    "shortDescription": "Ads other brands run, and your campaign plan in Mora.",
+    "longDescription": "Search Mora's library of ads other brands run on Meta, Google and LinkedIn, and read each one in words: its text, how long it ran and, where Mora has read it, its hook, angle and offer. Then write copy in your brand's voice from your products in Mora, plan a campaign and save the brief to a board in Mora, where the pictures are made. No ad account needed. Saving a board, a brief or a Meta ad draft works only in the workspaces you approve at sign-in, with that saving line ticked there. Nothing is published, scheduled or spent.",
     "developerName": "Mora AI",
     "category": "Marketing",
     "capabilities": [
@@ -43,7 +48,7 @@
     ],
     "websiteURL": "https://www.mora-marketer.com/developers/mcp",
     "defaultPrompt": [
-      "What ads is Olipop running right now, and which have run longest?",
+      "What has AG1 run on Meta, and which ads ran the longest?",
       "What do the long-running ads for coffee subscription brands have in common?",
       "Plan a campaign for our spring sale and save the brief to a new board in Mora."
     ],
