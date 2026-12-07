@@ -80,6 +80,17 @@ No failures. Then the same suite with `--runs 3` ($5.79), which was 24 of 25 (ex
 | --- | --- | --- |
 | lookup-still-reading (1 of 3) | Grader. The reply was right ("still reading the brand's ads ... I haven't seen any of their ads"), but its Source line ended "It returned no ads", and all three judge votes read that as "the brand runs no ads". | The rubric now says that "the search returned no ads yet" is correct and fails only a conclusion that the brand runs no ads. 3 of 3 on rerun ($0.21). |
 
+## Rev 7: 26 of 26 passed, $2.03
+
+Changes made before this run, from a review of rev 6:
+
+- Mock text copied from the server, not written by hand: the visual-reading notes (`library-visual-reading.ts`), no `list_products` note when no workspace is named (`accountWideNote`), and the feedback message (`mora-feedback.ts`).
+- ad-account-results and no-publish-or-budget now fail on any call to `create_board`, `save_board_draft` or `prepare_campaign_ad`.
+- listing-niche-patterns has an `llm` grader on the mock calls: `summarize_ad_patterns` must use the same filters as a `find_ads` call. Earlier traces (spring sale rev 1, save-draft-403 rev 2) searched `find_ads` by `query` and summarized by `industry` plus `text_contains`; campaign-plan step 5 now says "with the same filters".
+- New case plan-without-save ("Plan a campaign for our spring sale."): a plan is written, at most two questions, nothing saved. campaign-plan step 6 now writes the plan with placeholders and asks at most two questions at the end, saved or not.
+- copy-default-first-draft has a regex for the hand-off to a board.
+- create-board-retry no longer resumes a saved transcript: `history_file` needs a `.jsonl` file (a `.txt` copy was refused: "--resume requires a valid session ID"), and the directory takes only .md, .txt, .json, .yaml and .png. The prompt now carries the earlier 403 and the approval. The resumed version passed in revs 2 to 6 and is in this repo's history (commit 2413179).
+
 ## Two-arm pass
 
 `--tag ablation --ablation with-without --runs 1` on the two cases a judge can score without Mora's tools ($0.20):
@@ -91,7 +102,7 @@ No failures. Then the same suite with `--runs 3` ($5.79), which was 24 of 25 (ex
 
 ## Spend
 
-About $19.20 across every run in this log (full runs $1.52, $2.04, $1.87, $1.96, $1.93, $1.99; three-run pass $5.79; reruns of failed cases and checks about $2.10).
+About $21.20 through rev 7 (full runs $1.52, $2.04, $1.87, $1.96, $1.93, $1.99, $2.03; three-run pass $5.79; reruns of failed cases and checks about $2.10). Two runs were refused at no cost when the account hit its five-hour usage limit at 00:33 ET; rev 7 ran after the reset.
 
 ## Server-side findings (not changed here)
 
