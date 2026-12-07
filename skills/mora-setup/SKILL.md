@@ -38,6 +38,8 @@ If a save says the workspace or board is unavailable to this connection, the wor
 
 ## First answer
 
+When the person asks what the plugin does, say in the first lines that it needs no ad account: the library, the brand, boards and copy all work without one. Say that the library shows how long each ad ran, which is what the advertiser did, not a sign the ad worked.
+
 1. Call `list_workspaces`. With more than one, ask which brand to use and keep to it. Every save needs its `workspace_id`.
 2. Answer something useful straight away from the ad library, which needs nothing set up: `find_ads` for a brand or niche the person named, or `summarize_ad_patterns` for what a category runs. If a named brand has no ads in the library, offer the lookup in ad-library-research, which uses a daily allowance and waits for the person's yes.
 3. Then say in one line each what the workspace holds:
