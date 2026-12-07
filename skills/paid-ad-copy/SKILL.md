@@ -71,7 +71,7 @@ If the user wants a headline or hook test, start from the approved version. For 
 
 For localization, preserve the approved product, offer, price, units and claim. A new market or currency needs its own authorized offer. Adapt the words for the audience, then check text fit in the delivered crop. In a voiceover or captioned clip, check reading time and alignment with the proof on screen. Identify changes that require brand approval. If only copy is available, return the candidate words and name the placement or timing checks still to run.
 
-For an organic LinkedIn text post, ground the opening in the person's actual voice and one supportable fact. If hooks are requested, offer distinct approaches and recommend one. Approval of wording permits preparing a draft when requested. Use `prepare_linkedin_post` for the exact text, review the destination and time in Mora, and use `get_linkedin_post_receipt` for delivery. For an immediate personal text post, follow the exact-approval steps in `mora-mcp-setup`. Report delivery only when the receipt records it.
+For an organic LinkedIn text post, ground the opening in the person's actual voice and one supportable fact. If hooks are requested, offer distinct approaches and recommend one. Approval of wording permits preparing a draft when requested. Use `prepare_linkedin_post` for the exact text, review the destination and time in Mora, and use `get_linkedin_post_receipt` for delivery. For an immediate personal text post, follow [references/linkedin-publish.md](references/linkedin-publish.md). Report delivery only when the receipt records it.
 
 ## Output shape
 

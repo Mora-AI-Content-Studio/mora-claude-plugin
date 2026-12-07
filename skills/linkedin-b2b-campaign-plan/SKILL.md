@@ -11,8 +11,8 @@ argument-hint: "[offer and audience]"
 If Mora's tools aren't available, Mora isn't connected yet. Say so, and point to the Mora plugin's page (**Customize** > **Plugins** > **Mora**), where **Connect** sits under **Connectors** (in Claude Code, `/mcp`). The mora-mcp-setup skill has the full steps. Don't invent brand facts or numbers while it's disconnected.
 
 Produce a grounded LinkedIn Ads plan — audience approach, real sizing, format choice, and a verified
-measurement-readiness check — for a B2B or considered-purchase offer. This connection has no
-LinkedIn write tool: it does not build the campaign, it prepares the decisions a human (or Mora's
+measurement-readiness check — for a B2B or considered-purchase offer. This connection can't
+create or change a LinkedIn Ads campaign: it does not build the campaign, it prepares the decisions a human (or Mora's
 own in-app LinkedIn wizard) needs before building one. It does have a real, live audience-sizing
 tool (`estimate_linkedin_audience`) — use it instead of guessing at reach from job-title
 plausibility.

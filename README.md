@@ -1,18 +1,11 @@
-<p>
-  <a href="https://www.mora-marketer.com/developers/mcp">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.png">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.png">
-      <img alt="Mora for Claude. Your real brand, results and ads, inside your agent." src="./assets/header-light.png" width="600">
-    </picture>
-  </a>
-</p>
+![Mora for Claude: your real brand, results and ads, inside Claude](./assets/header-light.png)
 
 # Mora for Claude
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-0.15.4-green.svg)](./CHANGELOG.md)
-[![Skills](https://img.shields.io/badge/skills-10-blueviolet.svg)](#skills)
+[![Version](https://img.shields.io/badge/version-0.16.0-green.svg)](./CHANGELOG.md)
+[![Skills](https://img.shields.io/badge/skills-12-blueviolet.svg)](#skills)
+[![Agents](https://img.shields.io/badge/agents-3-blueviolet.svg)](#agents)
 [![Tools](https://img.shields.io/badge/tools-57-0c3a46.svg)](#what-claude-can-do)
 [![Setup guide](https://img.shields.io/badge/setup%20guide-help%20center-0c3a46.svg)](https://www.mora-marketer.com/help/ai-assistants/connect-claude-to-mora)
 
@@ -24,7 +17,7 @@ Connecting is free. After you install, open Mora's plugin page (**Customize** > 
 
 ### From Claude's plugin directory
 
-Mora is listed in Claude's plugin directory. **[Open Mora in the directory](https://claude.ai/customize/plugins/id/a747d7f7-be72-4606-94ca-3ffc6e9e8ffe%40anthropic-plugin-directory?via=directory)** and select **Install**. The plugin adds Mora's connector and its ten skills to Claude on the web, Desktop and Cowork, and Claude Code picks it up from the same account.
+Mora is listed in Claude's plugin directory. **[Open Mora in the directory](https://claude.ai/customize/plugins/id/a747d7f7-be72-4606-94ca-3ffc6e9e8ffe%40anthropic-plugin-directory?via=directory)** and select **Install**. The plugin adds Mora's connector and its twelve skills to Claude on the web, Desktop and Cowork, plus three agents in Cowork and Claude Code. Claude Code picks it up from the same account.
 
 In Claude Code on its own:
 
@@ -80,6 +73,8 @@ On Mora's approval screen, tick the workspaces Claude may use. Ad results and ea
 | [Setup](skills/mora-mcp-setup/SKILL.md) | `/mora:mora-mcp-setup` | First connection and what each tool is for |
 | [Ad library research](skills/ad-library-research/SKILL.md) | `/mora:ad-library-research` | What a brand or niche is running now, and the hooks and offers it shares |
 | [Ad account check](skills/ad-account-check/SKILL.md) | `/mora:ad-account-check` | Account health, tired ads and what is carrying a campaign |
+| [Search terms review](skills/search-terms-review/SKILL.md) | `/mora:search-terms-review` | Google search terms, and the ones worth a look as negatives |
+| [Tracking and landing check](skills/tracking-and-landing-check/SKILL.md) | `/mora:tracking-and-landing-check` | Pixels and tags, conversion setup, and whether a landing page backs the ad |
 | [Brand brief](skills/brand-brief/SKILL.md) | `/mora:brand-brief` | A brand and catalogue summary to share |
 | [Content performance](skills/content-performance-audit/SKILL.md) | `/mora:content-performance-audit` | What is working and what to do next |
 | [Content gaps](skills/content-gap-check/SKILL.md) | `/mora:content-gap-check` | Planned against what went out |
@@ -90,7 +85,7 @@ On Mora's approval screen, tick the workspaces Claude may use. Ad results and ea
 
 ## What Claude can do
 
-The plugin's connection lists 57 tools: 47 reads and 10 that need their own approval. Five save drafts or boards, two publish a LinkedIn post you approved in Mora, one schedules an Instagram or LinkedIn picture post you approve in Mora, one proposes a campaign change that waits for an owner's approval in Mora, and one sends feedback to Mora's team.
+The plugin's connection lists 57 tools: 46 reads, one ad-library lookup that spends a daily allowance (`look_up_brand_ads`), and 10 that need their own approval. Five save drafts or boards, two publish a LinkedIn post you approved in Mora, one schedules an Instagram or LinkedIn picture post you approve in Mora, one proposes a campaign change that waits for an owner's approval in Mora, and one sends feedback to Mora's team.
 
 | Area | Tools |
 | --- | --- |
@@ -126,6 +121,34 @@ Try asking: “Use my board brief and linked campaign results to suggest three a
 - `look_up_brand_ads` fetches a named brand's current ads into Mora's shared library when it holds none, at most three a day.
 
 This plugin does not make pictures or video. New ads are made in Mora's app. No tool spends money in an ad account.
+
+## Data
+
+The plugin itself is Markdown and JSON. It runs no code on your computer. Everything goes through Mora's server at `app.mora-marketer.com`, signed in with your Mora account over OAuth, and only for the workspaces you approve.
+
+| What | Where it goes | When |
+| --- | --- | --- |
+| Your questions' tool calls (workspace, dates, filters) | Mora's server | Each time Claude calls a Mora tool |
+| Draft copy you ask Claude to check | Mora's server (`check_copy`) | When Claude checks a draft against your brand |
+| Text you ask Claude to save: briefs, board drafts, LinkedIn drafts, Meta ad drafts | Your Mora workspace | Only after you grant that kind of saving |
+| A LinkedIn text post you approved in Mora | LinkedIn, through Mora | Only after you approve the exact post in Mora |
+| An Instagram or LinkedIn picture post you approved in Mora | Instagram or LinkedIn, through Mora | Only after you approve it in Mora |
+| A proposed campaign change | Mora, for the account owner to approve | Nothing changes in the ad account until they approve it |
+| A web address you or your ad points to | Mora fetches that one public page (`check_site_tracking`, `check_landing_page`) | When Claude checks tracking or a landing page |
+| A brand name | Mora reads that brand's public ads from the Meta, Google and LinkedIn ad libraries (`look_up_brand_ads`) | Only for a brand you named that Mora's library lacks, at most three a day |
+| A note that an answer looked wrong | Mora's team (`send_mora_feedback`), with emails and phone numbers removed | Only when Claude reports a wrong answer |
+
+What comes back is your own account's data: brand, products, posts, plans and paid results from the ad accounts you connected in Mora. Mora's privacy policy: https://www.mora-marketer.com/legal/privacy-policy
+
+## Agents
+
+In Cowork and Claude Code, the plugin adds three read-only agents that Claude can hand a long job to. None of them saves, publishes or proposes anything; they return a readout and Claude asks you before any saving.
+
+| Agent | What it does |
+| --- | --- |
+| `paid-account-analyst` | Reads Meta, Google and LinkedIn results in Mora and returns a per-platform readout with evidence |
+| `ad-library-researcher` | Sweeps Mora's ad library for a brand or niche and returns the hooks, offers and formats it shares |
+| `copy-checker` | Checks draft ad copy against your brand voice and banned claims before anything is saved |
 
 ## Works with
 

@@ -15,7 +15,18 @@ Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
   `.mcp.json`, or shared configuration.
 - Mora uses OAuth 2.1 authorization code, public CIMD client identity, and PKCE S256. There is no public API-key
   program and no Dynamic Client Registration endpoint.
-- Connections default to `mora.read`. Mora requests consent separately for `mora.read.ads` (ad-account reporting), `mora.write.drafts` (adding draft documents to boards the user can edit), and `mora.write.knowledge` (knowledge-library writes in entitled workspaces). All tools are account-scoped.
+- Connections default to `mora.read`. Each of these is asked for separately, only when a tool needs it, and only for
+  the workspaces the person approves. All tools are account-scoped.
+  - `mora.read.ads`: ad-account reporting
+  - `mora.write.drafts`: board draft documents and new boards
+  - `mora.write.briefs`: editing a board's working brief
+  - `mora.write.post_drafts`: unscheduled LinkedIn text drafts
+  - `mora.write.ad_drafts`: editable Meta single-image ad drafts
+  - `mora.publish.linkedin`: publishing one personal LinkedIn text post the person approved in Mora
+  - `mora.publish.social`: scheduling one Instagram or LinkedIn picture post the person approved in Mora
+  - `mora.propose.ad_changes`: proposing a campaign change that an owner approves in Mora
+  - `mora.write.feedback`: telling Mora's team an answer looked wrong
+- The plugin runs no code on the user's machine and reaches only `app.mora-marketer.com`.
 - Treat tool output as private account data and do not forward it to another service without the account
   owner's direction.
 

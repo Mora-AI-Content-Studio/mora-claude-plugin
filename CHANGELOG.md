@@ -2,6 +2,14 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.16.0 — 2026-12-06
+
+- Three read-only agents for Cowork and Claude Code: paid-account-analyst, ad-library-researcher and copy-checker. None of them can save, publish or propose a change.
+- Two new skills: search-terms-review (Google search terms and negatives to review) and tracking-and-landing-check (pixels and tags, conversion setup, and whether a landing page backs the ad).
+- The README lists every place data goes, and SECURITY.md lists every permission Mora can ask for.
+- Corrections: the marketing overview uses the period comparison, ROAS and CPA the server returns, and who a campaign reached; the ad account check covers tracking, change history and Google search terms; the LinkedIn publishing steps are back, in the paid ad copy skill.
+- The manifest names the one host the plugin reaches and a support email. The README header uses a plain Markdown image.
+
 ## 0.15.4 — 2026-12-06
 
 - Two new skills: ad-library-research (what a brand or niche is running now) and ad-account-check (account health, tired ads, what carries a campaign).

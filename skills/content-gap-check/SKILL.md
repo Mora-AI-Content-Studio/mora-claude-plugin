@@ -22,8 +22,8 @@ performance questions ("what's working") to content-performance-audit and brand 
 
 ## Procedure
 
-1. Call `list_projects` to get this account's content projects, each with its `slots` (from
-   `project_tasks`: `topic`, `cta`, `platform`, `scheduled_at`, `status`).
+1. Call `list_projects` to get this account's content projects, each with its planned `slots`
+   (`topic`, `cta`, `platform`, `scheduled_at`, `status`).
 2. Call `list_posts` (no status filter, or a generous limit) to get the account's actual posts
    across all statuses.
 3. Compare, per project:

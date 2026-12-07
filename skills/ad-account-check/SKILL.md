@@ -23,6 +23,16 @@ Call `audit_paid_account` (one `provider`, or each connected one in turn). Repor
 3. **Which ads carry it:** `get_creative_performance` for that campaign. On Meta, `get_ad_breakdown_results` sets each ad's opening line and offer beside its results; quote its `state` and don't rank ads further than it does.
 4. **An ad Mora made:** `get_ad_iteration_diagnosis` with the ad's `createdBy.commandId` from the review says whether the hook, the landing page or nothing needs changing.
 5. **Cost trend:** `get_paid_trend` for that provider. Describe only the change the series shows.
+6. **Who changed what:** `get_paid_change_log` lists budget and on/off changes on Meta and Google, each marked as made by Mora or outside it. LinkedIn isn't watched.
+7. **Who it reached:** `get_paid_audience_delivery` with the campaign name, when the question is whether the right people saw it.
+
+## Tracking gaps
+
+Before calling a campaign weak on conversions, check it can count them: `get_conversion_setup` (LinkedIn Insight Tag and rules, Meta Pixels and when they last fired, Google conversion actions and which are primary). Zero conversions on a campaign with no working conversion is a tracking problem, not a performance verdict. The tracking-and-landing-check skill covers the site itself.
+
+## Google search terms
+
+For a Google Search campaign, the search-terms-review skill reads the queries that triggered the ads.
 
 ## Rules
 

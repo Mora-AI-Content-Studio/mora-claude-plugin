@@ -69,12 +69,13 @@ not a data dump of two tool results; it is the synthesized read a marketer would
    trackable. A live Insight Tag with zero attached conversion rules can show zero conversions for a
    structural reason that has nothing to do with the campaign — say that explicitly rather than
    reading zero conversions as a performance verdict.
-5. State the window plainly (the tool snaps `days` to 7, 30, or 90, and returns the resolved
-   `since`/`until` dates — read those back, don't assume the number you asked for is the number you
-   got). `get_paid_campaign_performance` is a snapshot with no prior-period comparison. Never compute or
-   imply a week-over-week or month-over-month trend from one snapshot. When the user wants a paid
-   trend, call `get_paid_trend` (daily, weekly or monthly series, per provider and per currency) and
-   describe only the change that series shows. Organic posts have no trend tool, so say that plainly.
+5. State the window plainly. `days` snaps to 7, 30, 90, 180 or 365 and the result says so
+   (`window.snapped`); read the resolved `since`/`until` back rather than assuming the number you
+   asked for. For "vs last month" or "how did it change", pass `compare_to_previous: true`: the
+   `comparison` block carries the change in each metric for the equal window just before. Never
+   compute a change yourself from two separate calls, and never claim a comparison the tool did not
+   return. For a shape over time (daily, weekly or monthly), call `get_paid_trend` and describe only
+   the change that series shows. Organic posts have no trend tool, so say that plainly.
 6. Report per channel:
    - **Organic** — from `get_post_performance`: what published, what engaged, and its own `note`
      if the result is empty or thin.
@@ -83,14 +84,16 @@ not a data dump of two tool results; it is the synthesized read a marketer would
      name the campaign(s) driving spend from the `campaigns` array (ranked by spend already).
 7. Coverage caveats — state these every time, briefly, not as a footnote buried at the end:
    - A `null` metric means **not reported**, never zero.
-   - No ROAS or CPA is computed by this tool; that needs an attribution decision it doesn't make.
-   - No per-campaign audience/targeting _delivery_ breakdown (seniority, industry, job function,
-     geo actually reached) is available from `get_paid_campaign_performance` for any provider.
-     `list_audiences` is a different object — hand-authored personas, not ad-platform delivery
-     data — and is not a substitute. For LinkedIn specifically, `get_linkedin_campaign_setup`
-     returns a named campaign's stored targeting facets (what it was built to reach, not what it
-     actually reached) — a related but distinct question; do not conflate the two even though both
-     are now available through this connection.
+   - `roas` and `cpa` are the provider's own figures. Quote `roas_basis` with every ROAS: a Google
+     ROAS on `all_conversions` counts store visits, calls and installs and reads far higher than
+     purchases alone. `cpa` exists only for Conversions, Leads and Purchases results.
+   - Who a campaign actually reached (LinkedIn seniority, industry, job function, company size and
+     country; Meta age, gender, country, placement and device) comes from
+     `get_paid_audience_delivery`, not from `get_paid_campaign_performance`. `list_audiences` holds
+     hand-written personas, not delivery data. `get_linkedin_campaign_setup` is what a LinkedIn
+     campaign was built to reach, not what it reached; never conflate the two.
+   - Shopify revenue by channel, first-touch or last-touch, comes from `get_revenue_attribution`,
+     one currency at a time. It is Mora's attribution, not the ad platforms', so name the model.
    - Organic and paid are reported as two separate figures on purpose. Never combine an engagement
      count with a spend or click number into one blended "performance" figure.
 8. Close with **one concrete next step**, tied to what the numbers actually showed — not a list of
