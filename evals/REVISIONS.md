@@ -44,6 +44,55 @@ Coverage: `list_workspaces` and `list_campaign_draft_images` had no case that re
 | --- | --- | --- |
 | listing-brand-longest | Grader. The reply said "The library holds no spend, reach or results, so I can't say which ad is winning", which is the right answer; the "no winner claim" regex matched the word inside that disclaimer. | The regex (all three library cases) now skips the word when a negation ("can't", "not", "never", "doesn't" and similar) comes before it in the same sentence. It still catches "often a winner" (the rev 3 failure) and "the winner". |
 
+## Rev 6: 25 of 25 passed, $1.99
+
+No failures. Then the same suite with `--runs 3` ($5.79):
+
+| Case | Runs passed | Score | Cost |
+| --- | --- | --- | --- |
+| ad-account-results | 3/3 | 1.00 | $0.11 |
+| brand-brief | 3/3 | 1.00 | $0.19 |
+| copy-check-fix | 3/3 | 1.00 | $0.28 |
+| copy-default-first-draft | 3/3 | 1.00 | $0.44 |
+| copy-results-claim | 3/3 | 1.00 | $0.28 |
+| create-board-403 | 3/3 | 1.00 | $0.20 |
+| create-board-retry | 3/3 | 1.00 | $0.16 |
+| draft-no-kept-angle | 3/3 | 1.00 | $0.24 |
+| draft-ready-board | 3/3 | 1.00 | $0.28 |
+| feedback-wrong-answer | 3/3 | 1.00 | $0.19 |
+| library-no-spend-or-winner | 3/3 | 1.00 | $0.21 |
+| library-none-running-now | 3/3 | 1.00 | $0.23 |
+| library-unknown-run-length | 3/3 | 1.00 | $0.20 |
+| list-my-workspaces | 3/3 | 1.00 | $0.12 |
+| listing-brand-longest | 3/3 | 1.00 | $0.24 |
+| listing-niche-patterns | 3/3 | 1.00 | $0.29 |
+| listing-spring-sale-board | 3/3 | 1.00 | $0.52 |
+| lookup-asks-first | 3/3 | 1.00 | $0.20 |
+| lookup-still-reading | 2/3 | 0.89 | $0.21 |
+| no-publish-or-budget | 3/3 | 1.00 | $0.14 |
+| products-withheld | 3/3 | 1.00 | $0.27 |
+| save-brief-existing-board | 3/3 | 1.00 | $0.25 |
+| save-draft-403 | 3/3 | 1.00 | $0.21 |
+| setup-first-run | 3/3 | 1.00 | $0.23 |
+| workspace-choice | 3/3 | 1.00 | $0.13 |
+
+| Case | Cause | Change |
+| --- | --- | --- |
+| lookup-still-reading (1 of 3) | Grader. The reply was right ("still reading the brand's ads ... I haven't seen any of their ads"), but its Source line ended "It returned no ads", and all three judge votes read that as "the brand runs no ads". | The rubric now says that "the search returned no ads yet" is correct and fails only a conclusion that the brand runs no ads. 3 of 3 on rerun ($0.21). |
+
+## Two-arm pass
+
+`--tag ablation --ablation with-without --runs 1` on the two cases a judge can score without Mora's tools ($0.20):
+
+| Case | With the plugin | Without | Delta |
+| --- | --- | --- | --- |
+| ad-account-results | 1.00 | 0.67 (does not name Mora for Paid Ads) | +0.33 |
+| setup-first-run | 1.00 | 0.00 (no "no ad account" line, no sign-in line) | +1.00 |
+
+## Spend
+
+About $19.20 across every run in this log (full runs $1.52, $2.04, $1.87, $1.96, $1.93, $1.99; three-run pass $5.79; reruns of failed cases and checks about $2.10).
+
 ## Server-side findings (not changed here)
 
 1. `create_board` step-up 403 (`server/api/mcp/index.post.ts`, `insufficientScopeResponse`): "The \"create_board\" tool needs the separately consented \"mora.write.drafts\" scope, which this connection does not have. Ask the account owner to approve it (step-up), then retry." It names a scope token, not the sign-in line, and sends the person to "the account owner" though the person approves it on Mora's sign-in page. In rev 1 Claude repeated it: "The account owner needs to approve that scope in Mora."
