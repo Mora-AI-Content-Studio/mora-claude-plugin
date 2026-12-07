@@ -1,7 +1,7 @@
 {
   "name": "mora",
-  "version": "0.16.2",
-  "description": "Plan Meta, Google and LinkedIn ads from your Mora brand, ad library and campaign results, then save editable drafts to review in Mora.",
+  "version": "0.17.0",
+  "description": "Search ads brands run now, plan a campaign from your brand in Mora, and save the brief and editable Meta ad drafts to a board. No ad account needed.",
   "author": {
     "name": "Mora AI",
     "email": "hello@mora-marketer.com",
@@ -12,27 +12,28 @@
   "license": "MIT",
   "keywords": [
     "mora",
-    "paid-ads",
+    "ad-library",
+    "competitor-ads",
+    "ad-copy",
+    "brand-voice",
+    "campaign-planning",
+    "ad-drafts",
     "meta-ads",
     "google-ads",
     "linkedin-ads",
-    "ad-copy",
-    "campaign-planning",
-    "brand-voice",
-    "marketing",
-    "ecommerce"
+    "tiktok-ads"
   ],
   "skills": "./skills/",
   "mcpServers": {
     "mora": {
       "type": "http",
-      "url": "https://app.mora-marketer.com/api/mcp?profile=directory"
+      "url": "https://app.mora-marketer.com/api/mcp?profile=ads"
     }
   },
   "interface": {
     "displayName": "Mora AI",
-    "shortDescription": "Your real brand, posts and ad results, inside your agent.",
-    "longDescription": "Mora connects an agent to your own Mora account so it can use your brand, catalogue, audiences, posts and results. It reads by default. Board editors can separately authorize editable Meta single-image ad drafts. Saving a board draft, editing a brief and preparing an unscheduled LinkedIn draft each need their own approval. Personal LinkedIn text publishing requires a separate permission and human approval of each post in Mora.",
+    "shortDescription": "Ads brands run now, and your campaign plan in Mora.",
+    "longDescription": "Find the ads brands are running now on Meta, Google, LinkedIn and TikTok, in words: what each ad says, how long it has run and, where Mora has read it, its hook, angle and offer. Then plan your own campaign from your brand and products in Mora and save the brief to a board. On a board with a kept angle, save editable Meta ad drafts from images your workspace has marked as its own. No ad account needed. Saving a board, a brief or a Meta ad draft works only in the workspaces you approve at sign-in. Nothing is published, scheduled or spent.",
     "developerName": "Mora AI",
     "category": "Marketing",
     "capabilities": [
@@ -42,9 +43,9 @@
     ],
     "websiteURL": "https://www.mora-marketer.com/developers/mcp",
     "defaultPrompt": [
-      "Ground this draft in my Mora AI brand voice and catalogue.",
-      "Audit what my Mora AI content has actually learned.",
-      "Write paid-ad copy from my real brand and performance data."
+      "What ads is Olipop running right now, and which have run longest?",
+      "What do the long-running ads for coffee subscription brands have in common?",
+      "Plan a campaign for our spring sale and save the brief to a new board in Mora."
     ],
     "brandColor": "#0C3A46"
   }

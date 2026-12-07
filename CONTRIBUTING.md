@@ -2,16 +2,16 @@
 
 Contributions to this repository must stay within the public connector and workflow boundary. Do not add
 private Mora runtime code, database queries, credentials, API keys, or claims that are not present in the
-live server card or public documentation.
+server card or public documentation.
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
 ## Documentation changes
 
-1. Check the live server card and OAuth metadata.
+1. Check the server card, the `?profile=ads` tool list and OAuth metadata.
 2. Update `README.md`, the relevant skill, `docs/mcp-architecture.md`, and `docs/mcp-contract.json` together
    when the public contract changes.
-   Keep the current safety boundary (`mora.read` by default, each write behind its own consent, account-scoped) explicit when changing auth or
+   Keep the current safety boundary (reading, boards and briefs, Meta ad drafts and feedback asked for at sign-in, only for the workspaces approved, account-scoped) explicit when changing auth or
    capability documentation.
 3. The contract check runs daily from Mora's product repository against this repository's `master`.
    The Claude directory accepts no scripts here, so it lives there. Mora maintainers run it before a release.
@@ -21,5 +21,5 @@ Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 ## Pull requests
 
 Describe whether the change affects connector installation, workflow behavior, or only documentation. Include
-the live contract-check result. Never include access tokens, customer payloads, or unredacted OAuth URLs with
+the contract-check result. Never include access tokens, customer payloads, or unredacted OAuth URLs with
 authorization codes.

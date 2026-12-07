@@ -2,7 +2,7 @@
   "mcpServers": {
     "mora": {
       "type": "http",
-      "url": "https://app.mora-marketer.com/api/mcp?profile=directory"
+      "url": "https://app.mora-marketer.com/api/mcp?profile=ads"
     }
   }
 }

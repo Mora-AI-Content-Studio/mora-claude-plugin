@@ -1,107 +1,51 @@
 ---
 name: campaign-plan
-description: Plan the next campaign or ad test from a brand's real results in Mora: angles with evidence, a control and a variant, and the metric to watch. Use for "plan our next campaign", "what should we test next", or a launch plan for a new product.
-argument-hint: "[product or goal]"
+description: This skill should be used when someone asks Claude to plan a campaign, a sale, a new product's first ads or the next ad test for their brand, and to keep the plan in Mora. It plans from the brand, its products and ads other brands run now in Mora's ad library, writes the brief with angles and sample copy for Meta, Google and LinkedIn, checks the words against the brand's voice, and saves the brief to a new or existing Mora board. Where the board has a kept angle and an image the workspace confirmed as its own, it can also save one editable Meta ad draft. It does not read ad account results.
 ---
 
-# Campaign Plan
+# Campaign plan
 
 ## Before you start
 
-If Mora's tools aren't available, Mora isn't connected yet. Say so, and point to the Mora plugin's page (**Customize** > **Plugins** > **Mora**), where **Connect** sits under **Connectors** (in Claude Code, `/mcp`). The mora-mcp-setup skill has the full steps. Don't invent brand facts or numbers while it's disconnected.
+If Mora's tools aren't available, Mora isn't connected yet. Say so and point to the Mora plugin's page (**Customize** > **Plugins** > **Mora**, then **Connect** under **Connectors**; in Claude Code, `/mcp`). The mora-setup skill has the full steps. Don't invent brand facts while it's disconnected.
 
-Draft a campaign from the selected workspace’s brand, evidence and offer. When the user asks to save it, put the brief on their chosen existing board and return the saved document link or board link.
+## Gather
 
-## When to use this
+1. On an account with several workspaces, call `list_workspaces` and use the one the person names.
+2. Call `get_brand_profile`. If it is thin, say which facts are missing and ask for them.
+3. Call `list_products` when the plan needs product names, prices or links. If it is empty, read its `note` and ask the person for the product facts. Never invent one.
+4. Call `list_projects` to see boards already planned, so the plan doesn't repeat one.
+5. Call `find_ads` and `summarize_ad_patterns` for the category or the competitors named. If the library has nothing for a named brand, offer the lookup in ad-library-research. If it has nothing for the niche, plan from the brand alone and label the angles untested.
+6. Ask for what is missing: objective, offer, dates, channels and call to action. State any assumption you still make.
 
-Use for a launch plan, content calendar, campaign direction, or a request to decide what to create next.
-Do not use it for a single piece of copy, a performance audit, or checking whether an existing plan was
-executed. Route those requests to `paid-ad-copy`, `content-performance-audit`, or `content-gap-check`.
+## Write the plan
 
-**Do not use this skill for:**
+- **Objective, audience, offer and dates.**
+- **Two to four angles.** For each: the idea, the brand or product fact behind it, and library ads with a similar angle, quoted with brand, channel and run length. A run length is what the advertiser did, not proof it worked. Readings exist only for some ads; say how many were read.
+- **Per channel:** sample Meta, Google and LinkedIn copy for each angle. Leave out a channel the person doesn't use and say why.
+- **The first test:** a control and a variant that change one thing. This plugin cannot read results; the person compares them in their ad account.
+- **Open decisions** the person must make.
 
-- A single piece of copy — route to `paid-ad-copy`.
-- "How is my marketing/ads performing right now" — route to `marketing-performance-overview`.
-- Whether an existing plan actually got executed — route to `content-gap-check`.
-- LinkedIn-specific audience, sizing, or format decisions for a B2B offer — route to
-  `linkedin-b2b-campaign-plan`, then fold its output into this plan's paid section.
-- For paid campaign setup, scheduling or budget changes, hand off to the relevant editor in Mora.
+Run `check_copy` on every line of copy and fix each banned term, em dash and phrasing finding. A `results_claim` finding stays open until the person confirms the figure is approved proof.
 
-## Preconditions
+## Save the brief to a board
 
-- Call `list_workspaces` first on any account that might hold more than one workspace —
-  every tool below answers for one workspace at a time.
-- If the plan includes a paid component and the user wants it grounded in what has already spent,
-  `get_paid_campaign_performance` needs the separately consented `mora.read.ads` scope. A step-up
-  failure on first call is expected on a connection that only holds `mora.read` — say Mora needs the
-  account owner to approve ad reporting, let them re-authorize, then retry once.
+1. Show the brief and the board. Say people with board access will see it. Ask once.
+2. **New board:** call `create_board` with `workspace_id`, a `name` the person would recognise, and `brief_title` plus `brief_markdown` together. **Existing board:** call `save_board_draft` with that `board_id`, `kind: brief`, a title and the Markdown.
+3. Share the `board_url`. Each save is a new document; this plugin cannot revise a saved brief or make it the working brief. The person does that in Mora.
+4. On a permission or workspace error, tell the person to reconnect Mora and tick the workspace and the board permission. Don't retry.
 
-## Procedure
+## An editable Meta draft, where the board is ready
 
-1. Call `get_brand_profile` first. Use it as the factual baseline for the business, voice, audience, and
-   offerings.
-2. Call `list_projects` and `list_posts` to understand commitments already planned, drafted, scheduled,
-   and published. Do not propose a calendar that silently duplicates active work.
-3. Call `list_audiences` and `list_content_angles` to choose a target audience and a small set of grounded
-   messages. If those results are thin, identify the missing context instead of inventing personas or pain
-   language.
-4. Call `get_post_performance` when there is published-history data. Use it to prioritize proven themes or
-   formats, but do not claim it establishes causation.
-5. When the plan has a paid component naming a platform (Google, Meta, or LinkedIn Ads), call
-   `get_paid_campaign_performance` with the matching `provider` to ground the paid section in what has
-   actually run — real spend and delivery precedent, never an industry-average guess. Cite each
-   campaign's own `ad_account_id` and `delivery.last_delivery_date`/`last_synced_at`. A `null` metric
-   means not reported, never zero; report its `note` verbatim when a provider is connected but nothing
-   delivered, and surface `connection_health.reconnect_url` rather than reporting an unhealthy
-   connection's numbers as current. If the paid component targets LinkedIn specifically, route the
-   audience/sizing/format decisions to `linkedin-b2b-campaign-plan` and fold its output in here rather
-   than reasoning about LinkedIn targeting from this tool alone.
-6. Before recommending real budget behind any paid component, check conversion-tracking readiness for
-   that platform where this connection can verify it — for LinkedIn, call
-   `get_linkedin_conversion_tracking` and read `insightTag.status` and `conversionRules` rather than
-   assuming measurement is in place. State each check as verified (cite the field), verified-not-ready,
-   or unconfirmed — never silently skip this because the plan is otherwise ready.
-7. Call `list_products` only when the campaign needs catalogue facts. Use returned product names, prices,
-   and descriptions exactly; an empty result means no connected catalogue context is available.
-8. Ask for the campaign objective, time horizon, primary platform, offer, and CTA when they are not
-   supplied. State any assumptions that remain after the question.
-9. Produce a plan with a specific objective, audience, angle sequence, content inventory, cadence, CTA
-   logic, evidence used, and open decisions. Separate recommended organic posts from paid-ad variants; the
-   public connection can draft copy but cannot create or manage campaigns.
-10. Close with **one concrete next step** the user can act on immediately, tied to what the tools actually
-    returned (e.g. the single gap to fill before the plan is buildable, or the first slot to fill given
-    what's already scheduled) — not a generic "start posting" line.
+Only when the person asks for one:
 
-## Work the board
+1. Call `list_campaign_ads` on the board and read `angles`. A board made from Claude has none; then say a person must keep an angle on the board in Mora first, and stop.
+2. Call `list_campaign_draft_images` for the workspace. If no image is listed, follow `next_cursor`; if still none, say a workspace owner or admin must confirm a square or 4:5 JPEG or PNG as the brand's own in Mora.
+3. Let the person choose the angle and image and confirm the headline, primary text and call to action.
+4. Call `prepare_campaign_ad` with a new `request_key`. After a timeout, retry once with the same key and inputs. Share the `editor_url`.
 
-Read the current brief with `get_board_brief`. To plan the next test, read the board’s linked campaign results with `get_board_performance` when authorized. Name the reporting window and what the evidence supports. If there is no linked history, start from the product and a customer problem, and label the idea as a hypothesis.
+The draft is a Meta single-image ad. Google and LinkedIn copy stays in the brief.
 
-Offer distinct angles grounded in the evidence. For the chosen angle, draft a control and a variant that change one thing, the metric to watch, and the decision the result will inform. On a save request, use `save_board_draft` with `kind: brief` for the proposed test. Return its title, document ID and board link. This creates an editable text document. The person reviews the angle in Mora.
+## What this skill does not do
 
-For an explicit revision or promotion, use `update_board_brief` with the version just reviewed. For product, offer, end date or prohibited wording, patch the official fields. On conflict, reread and show what changed.
-
-When the user asks for an editable ad, use `prepare_campaign_ad` on their selected board and an angle the team kept there. Use `list_campaign_draft_images` to find eligible images the workspace already owns and `list_campaign_ads` to identify the board’s kept angles. Show the proposed copy and use the user's selected image. Return the saved ad ID and direct editor link. For an unkept angle, have the user review it in Mora before preparing the ad.
-
-Before saving any brief or ad copy, run `check_copy` on the words and fix what it finds.
-
-## Saving
-
-1. Show the exact text, the board it goes to, and the approval it needs.
-2. Ask once: save it, or not now.
-3. Call the saving tool once.
-4. Report only what the result shows: the saved document or draft, and its link in Mora. Never say it was published or scheduled.
-5. If the result says an approval is missing, name that approval and stop. Don't retry.
-
-## Review existing ads
-
-Load `get_skill` with `static-ad-critic` for a picture ad or `video-ad-critic` for a video ad that already exists. For an existing ad, use `list_campaign_ads`, then `get_campaign_ad`. Follow `newer_version_id` to review the current edit. Check `width_px`, `height_px` and `aspect_matches` for each picture. Missing dimensions are unknown. Request picture links only for a requested visual review. `link_status: not_requested` means the caller has metadata only. If a requested link is unavailable, ask for a current export.
-
-This plugin does not make pictures or video. When the person wants new ads made, point them to their board in Mora.
-
-## Quality bar
-
-- Every recommendation must trace to account data, a user-provided goal, or a clearly labeled assumption.
-- Do not use a scheduled post as evidence that it was published or performed.
-- Do not invent a product, offer, price, audience, metric, landing page, or platform capability.
-- Keep the plan useful to a human operator: a concise table or ordered sequence is better than generic
-  campaign language.
+It does not read ad account results (that is the separate `mora-paid-ads` plugin), make pictures or video, publish, or change a campaign or budget.

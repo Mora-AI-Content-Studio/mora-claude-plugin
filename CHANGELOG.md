@@ -2,6 +2,15 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.17.0 — 2026-12-07
+
+- The plugin has one job: ads brands run now, and your own campaign planned from them. It connects to `https://app.mora-marketer.com/api/mcp?profile=ads`, which lists 14 tools: the ad library, the brand and products, boards and briefs, editable Meta ad drafts, the copy check and feedback. No ad account is needed.
+- Five skills: ad-library-research, brand-brief, campaign-plan, paid-ad-copy and mora-setup (renamed from mora-mcp-setup). Each says what to do when Mora isn't connected and, where it applies, when the library has no ads for a brand or the workspace has no products.
+- campaign-plan and paid-ad-copy plan from the brand, its products and the ad library, and end by saving a brief to a board. They save an editable Meta draft only where the board has a kept angle and an image the workspace confirmed as its own.
+- Removed the skills and agents that read ad accounts, results, organic posts or LinkedIn posting, and the guide to tools this connection doesn't list. Reading ad account results moves to Mora's separate plugin, `mora-paid-ads`.
+- Two agents remain: ad-library-researcher and copy-checker.
+- The listing description, keywords, README, contract summary and Codex manifest describe the new tool list. The sign-in asks once for reading, boards and briefs, Meta ad drafts and feedback.
+
 ## 0.16.2 — 2026-12-06
 
 - Fixes the refusal of 0.16.1: no text file names a bundled image's path any more. Only the manifest's icon field points at the icon.

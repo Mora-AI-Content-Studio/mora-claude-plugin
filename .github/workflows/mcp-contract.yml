@@ -1,6 +1,6 @@
 name: Repository checks
 
-# The live MCP contract and first-connection checks run from Mora's product repository
+# The MCP contract, profile tool and first-connection checks run from Mora's product repository
 # (scripts/mora-plugin), because the Claude directory accepts no scripts in this repository.
 
 on:
