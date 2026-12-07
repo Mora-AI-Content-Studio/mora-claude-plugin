@@ -125,3 +125,7 @@ About $23.60 through rev 8 (full runs $1.52, $2.04, $1.87, $1.96, $1.93, $1.99, 
 4. Code evidence only, not seen in a trace: with `brand`, `find_ads` returns ads interleaved by channel and not in run-length order even with `sort: longest` (`pickAdvertiserRows` in `src/lib/ai-agent/tools/find-competitor-ads-library.ts`); the `sort` description says 'longest' sorts "by run length". The skill now orders by run length itself.
 5. Code evidence only: the `ads` server instructions say "say \"has run for N days\"" whatever the ad's `running` flag is, which reads as present tense for an ad Mora did not see running at its last read. The skills now say "ran for N days when Mora last read it" unless `running` is true.
 6. `evalgen/ads/output-schemas.json` holds a TypeError for every tool; mock shapes were taken from `contracts.ts` and the module schemas.
+
+## Rev 9: 26 of 26 passed, $2.12
+
+A full run after the two rev 8 grader fixes, with no change to the plugin or the suite in between. Every case passed.
