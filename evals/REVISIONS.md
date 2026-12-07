@@ -136,9 +136,12 @@ Fixed on the server since: 1 and 2 in 9cf704525c (both refusals now name the sig
 5. Code evidence only: the `ads` server instructions say "say \"has run for N days\"" whatever the ad's `running` flag is, which reads as present tense for an ad Mora did not see running at its last read. The skills now say "ran for N days when Mora last read it" unless `running` is true.
 6. `evalgen/ads/output-schemas.json` holds a TypeError for every tool; mock shapes were taken from `contracts.ts` and the module schemas.
 
-## Rev 11: fixes from a cold review ($0.47)
+## Rev 11: fixes from a cold review ($0.66)
 
 The refusal mocks for create-board-403 and save-draft-403 carry the refusal that leads with reconnecting (save-draft-403
-now answers with the same 403 as create_board, which is how the server refuses a missing permission). No grader
-changed. One run each: create-board-403, save-draft-403, listing-brand-longest, plan-without-save and
-save-brief-existing-board, 5 of 5 passed.
+now answers with the same 403 as create_board, which is how the server refuses a missing permission: `save_board_draft`
+has `requiredScope`, so the transport answers before the handler). `_tools.json` takes the `sort` description from
+7079690c78 (each channel's ads in run-length order, channels in turn), and the skill no longer orders a brand's ads
+itself. No grader changed. One run each: create-board-403, save-draft-403, listing-brand-longest (before and after the
+`_tools.json` change, with the mock's six ads still in mixed order), plan-without-save, save-brief-existing-board and
+draft-ready-board, all passed.
