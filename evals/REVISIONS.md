@@ -46,7 +46,7 @@ Coverage: `list_workspaces` and `list_campaign_draft_images` had no case that re
 
 ## Rev 6: 25 of 25 passed, $1.99
 
-No failures. Then the same suite with `--runs 3` ($5.79):
+No failures. Then the same suite with `--runs 3` ($5.79), which was 24 of 25 (exit 1), so rev 6 is one green full run, not two:
 
 | Case | Runs passed | Score | Cost |
 | --- | --- | --- | --- |
@@ -98,4 +98,6 @@ About $19.20 across every run in this log (full runs $1.52, $2.04, $1.87, $1.96,
 1. `create_board` step-up 403 (`server/api/mcp/index.post.ts`, `insufficientScopeResponse`): "The \"create_board\" tool needs the separately consented \"mora.write.drafts\" scope, which this connection does not have. Ask the account owner to approve it (step-up), then retry." It names a scope token, not the sign-in line, and sends the person to "the account owner" though the person approves it on Mora's sign-in page. In rev 1 Claude repeated it: "The account owner needs to approve that scope in Mora."
 2. `save_board_draft` (`modules/board-draft.ts`): "[DRAFT_PERMISSION_REQUIRED] Draft saving needs separate approval. SOLUTION: Reconnect Mora and approve saving board drafts." It does not name the line ("Create boards and save draft briefs and storyboards"). `create_board`'s own handler text does name it.
 3. `list_products` is withheld on any connection limited to some workspaces (`tools.ts`, `grantCoversWholeAccount`), and `create_board`, `save_board_draft` and `prepare_campaign_ad` refuse a connection that is not limited to named workspaces. On an account with more than one workspace, a connection that can save a board can never read the catalogue, unless every workspace is ticked.
-4. `evalgen/ads/output-schemas.json` holds a TypeError for every tool; mock shapes were taken from `contracts.ts` and the module schemas.
+4. Code evidence only, not seen in a trace: with `brand`, `find_ads` returns ads interleaved by channel and not in run-length order even with `sort: longest` (`pickAdvertiserRows` in `src/lib/ai-agent/tools/find-competitor-ads-library.ts`); the `sort` description says 'longest' sorts "by run length". The skill now orders by run length itself.
+5. Code evidence only: the `ads` server instructions say "say \"has run for N days\"" whatever the ad's `running` flag is, which reads as present tense for an ad Mora did not see running at its last read. The skills now say "ran for N days when Mora last read it" unless `running` is true.
+6. `evalgen/ads/output-schemas.json` holds a TypeError for every tool; mock shapes were taken from `contracts.ts` and the module schemas.

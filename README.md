@@ -78,7 +78,7 @@ Install from the directory or from this repository, not both: each adds a server
 | Skill                                                      | Run in Claude Code          | What it does                                                                   |
 | ---------------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------ |
 | [Setup](skills/mora-setup/SKILL.md)                        | `/mora:mora-setup`          | Connecting, a first answer, and what to try next                               |
-| [Ad library research](skills/ad-library-research/SKILL.md) | `/mora:ad-library-research` | What a brand or niche runs now, and the hooks, angles and offers its ads share |
+| [Ad library research](skills/ad-library-research/SKILL.md) | `/mora:ad-library-research` | What a brand or niche runs, and the hooks, angles and offers its ads share |
 | [Brand brief](skills/brand-brief/SKILL.md)                 | `/mora:brand-brief`         | What the brand sells, who it is for and how it sounds                          |
 | [Campaign plan](skills/campaign-plan/SKILL.md)             | `/mora:campaign-plan`       | A plan from the brand, products and library, saved as a brief on a board       |
 | [Paid ad copy](skills/paid-ad-copy/SKILL.md)               | `/mora:paid-ad-copy`        | Meta, Google and LinkedIn copy in the brand's voice, checked before you see it |
