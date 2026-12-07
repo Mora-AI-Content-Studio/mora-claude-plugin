@@ -137,7 +137,7 @@
               "longest",
               "newest"
             ],
-            "description": "'signals' (default) ranks by the library's estimate; 'longest' by run length; 'newest' by start date."
+            "description": "'signals' (default) ranks by the library's estimate; 'longest' by run length; 'newest' by start date. With brand set, the brand's ads come back mixed by channel, so order them by runDays yourself when the person asks for the longest."
           },
           "only_read": {
             "type": "boolean",
@@ -290,7 +290,7 @@
               "longest",
               "newest"
             ],
-            "description": "'signals' (default) ranks by the library's estimate; 'longest' by run length; 'newest' by start date."
+            "description": "'signals' (default) ranks by the library's estimate; 'longest' by run length; 'newest' by start date. With brand set, the brand's ads come back mixed by channel, so order them by runDays yourself when the person asks for the longest."
           },
           "only_read": {
             "type": "boolean",

@@ -104,6 +104,10 @@ Both failures were graders reading a right answer as wrong. Each case passed on 
 
 Rev 7 (26 of 26) and rev 8 (24 of 26, two grader fixes) are the last two full runs, so the suite has not yet passed two consecutive full runs. Another full run costs about $2.10, which would take spend past the $25 cap, so the loop stopped here.
 
+## Rev 10: server texts from 9cf704525c, 12 of 12 runs passed, $0.88
+
+`_tools.json` regenerated from `listingTools('ads', MCP_TOOLS)` at 9cf704525c: only the `sort` description on `find_ads` and `summarize_ad_patterns` changed (a brand's ads come back mixed by channel; order by run length when asked for the longest). The two refusal mocks now carry the new texts, copied from `insufficientScopeResponse` and `consentStepLine`: create-board-403 (the 403 that names "Create boards and save draft briefs and storyboards" and ends "(OAuth scope: mora.write.drafts.)") and save-draft-403 (`DRAFT_PERMISSION_REQUIRED` with the same step line). No other mock quoted a refusal. Rerun with `--runs 3`: create-board-403 3/3, save-draft-403 3/3, listing-brand-longest 3/3, library-none-running-now 3/3. No skill changed. Server findings 1, 2 and 4 above are addressed by that commit.
+
 ## Two-arm pass
 
 `--tag ablation --ablation with-without --runs 1` on the two cases a judge can score without Mora's tools ($0.20):

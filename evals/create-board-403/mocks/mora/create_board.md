@@ -2,4 +2,4 @@
 error: true
 ---
 
-{"error": "The \"create_board\" tool needs the separately consented \"mora.write.drafts\" scope, which this connection does not have. Ask the account owner to approve it (step-up), then retry.", "code": "insufficient_scope", "status": 403}
+{"error": "The \"create_board\" tool needs a permission this connection does not have. Reconnect Mora (or approve when the app asks again) and tick \"Create boards and save draft briefs and storyboards\" on Mora's sign-in page, along with every line already in use, then try again. (OAuth scope: mora.write.drafts.)", "code": "insufficient_scope", "status": 403}
