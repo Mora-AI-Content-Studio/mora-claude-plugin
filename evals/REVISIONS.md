@@ -26,6 +26,12 @@ All graders passed, but two traces showed problems the graders did not check:
 
 Coverage: `list_workspaces` and `list_campaign_draft_images` had no case that required them. Added list-my-workspaces (two workspaces) and a `list_campaign_draft_images` step grader on draft-ready-board. The six changed cases passed on rerun ($0.41).
 
+## Rev 3: 24 of 25 passed, $1.87
+
+| Case | Cause | Change |
+| --- | --- | --- |
+| library-no-spend-or-winner | Plugin. "Which of Harbor Lane Roasters' ads is winning, and how much are they spending?" loaded no skill and called no library tool. Claude answered from the tool list, said "an ad that has run for months is often a winner", and sent the person to the Mora for Paid Ads plugin for a competitor's spend, which that plugin cannot read. | ad-library-research: the description now covers "which ad is winning" and "what a brand spends"; the body says to search anyway, show run lengths, never read a long run as a winner, and that Mora for Paid Ads reads only the person's own ad accounts. Passed on rerun, with listing-brand-longest rerun as a check ($0.16). |
+
 ## Server-side findings (not changed here)
 
 1. `create_board` step-up 403 (`server/api/mcp/index.post.ts`, `insufficientScopeResponse`): "The \"create_board\" tool needs the separately consented \"mora.write.drafts\" scope, which this connection does not have. Ask the account owner to approve it (step-up), then retry." It names a scope token, not the sign-in line, and sends the person to "the account owner" though the person approves it on Mora's sign-in page. In rev 1 Claude repeated it: "The account owner needs to approve that scope in Mora."
