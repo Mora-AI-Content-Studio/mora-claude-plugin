@@ -1,7 +1,7 @@
 # Mora for Claude
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-0.16.1-green.svg)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.16.2-green.svg)](./CHANGELOG.md)
 [![Skills](https://img.shields.io/badge/skills-16-blueviolet.svg)](#skills)
 [![Agents](https://img.shields.io/badge/agents-4-blueviolet.svg)](#agents)
 [![Tools](https://img.shields.io/badge/tools-57-0c3a46.svg)](#what-claude-can-do)

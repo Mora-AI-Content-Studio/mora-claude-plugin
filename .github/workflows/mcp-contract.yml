@@ -24,3 +24,10 @@ jobs:
         run: |
           bad=$(git ls-files | grep -Ev '^(\.github/|\.gitignore$|LICENSE$)|\.(md|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$' || true)
           if [ -n "$bad" ]; then echo "Not accepted by the Claude directory:"; echo "$bad"; exit 1; fi
+      - name: Check no text file names a bundled image or font
+        # The directory holds a version when a command, script or document names a bundled image or font path
+        # (finding UNREAD_ASSET_REFERENCED). Only the manifest's icon field may point at the icon.
+        run: |
+          bad=$(git ls-files ':!*.png' ':!*.jpg' ':!*.jpeg' ':!*.gif' ':!*.webp' ':!*.ico' ':!.claude-plugin/plugin.json' ':!.github/*' \
+            | xargs grep -nE '[A-Za-z0-9_./-]+\.(png|jpe?g|gif|webp|ico|svg|ttf|otf|woff2?)\b' | grep -vE 'https?://' || true)
+          if [ -n "$bad" ]; then echo "Text names a bundled image or font:"; echo "$bad"; exit 1; fi
