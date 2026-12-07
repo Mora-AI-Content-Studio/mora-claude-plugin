@@ -1,9 +1,14 @@
 ---
 name: marketing-performance-overview
-description: This skill should be used when the user asks an open-ended performance question — "how is my marketing performing", "give me an overview of my marketing", "how are my ads doing", "how's LinkedIn doing right now" — that spans or doesn't name a single channel, grounded in Mora AI's organic and paid data together.
+description: How a brand's marketing is doing across Meta, Google, LinkedIn and organic posts, from Mora, with each channel reported separately. Use for "how are my ads doing", "how is my marketing performing", "is LinkedIn working", or a spend trend for the last few weeks.
+argument-hint: "[channel or date range]"
 ---
 
 # Marketing Performance Overview
+
+## Before you start
+
+If Mora's tools aren't available, Mora isn't connected yet. Say so, and point to the Mora plugin's page (**Customize** > **Plugins** > **Mora**), where **Connect** sits under **Connectors** (in Claude Code, `/mcp`). The mora-mcp-setup skill has the full steps. Don't invent brand facts or numbers while it's disconnected.
 
 Answer the single most common opening question — "how is my marketing doing right now" — with
 one canonical shape: organic and paid reported **separately, per channel, never blended**, the
@@ -12,7 +17,7 @@ not a data dump of two tool results; it is the synthesized read a marketer would
 
 ## Preconditions
 
-- Call `list_workspaces` first on any account that might hold more than one workspace (brand kit) —
+- Call `list_workspaces` first on any account that might hold more than one workspace —
   every tool below answers for ONE workspace at a time (its active/default one unless
   `workspace_id`/`workspace_name` is passed), so a question about one client's marketing must never
   accidentally answer with another's.
@@ -25,16 +30,18 @@ not a data dump of two tool results; it is the synthesized read a marketer would
   prompt directly (pass a `provider` argument — `"google-ads"`, `"meta-ads"`, or `"linkedin-ads"`
   — only when the user named one channel; omit it for "all my marketing"). The prompt carries the
   same grounding and non-blending rules this skill describes, so following it is equivalent to the
-  procedure below. If the host is tools-only (no prompt support — this is the normal case for
-  ChatGPT-style connectors), run the procedure below directly.
+  procedure below. If the host is tools-only (no prompt support),
+  run the procedure below directly.
 
 ## Do not use this skill for
 
 - Writing ad copy or a campaign plan — route to `paid-ad-copy` or `campaign-plan`.
 - A LinkedIn audience/targeting/format decision for a new campaign — route to
   `linkedin-b2b-campaign-plan`.
-- Anything that would create, edit, launch, or pause a campaign, or change a budget — this
-  connection has no such tool. Say so plainly if asked.
+- Creating, editing, launching or pausing a campaign, or changing a budget: this connection can't do
+  any of that. For a campaign Mora made, `propose_campaign_change` can propose stopping it or switching
+  one ad off, with evidence; nothing changes until the owner or an admin approves it in Mora. Say so
+  plainly if asked.
 
 ## Procedure
 
@@ -64,10 +71,10 @@ not a data dump of two tool results; it is the synthesized read a marketer would
    reading zero conversions as a performance verdict.
 5. State the window plainly (the tool snaps `days` to 7, 30, or 90, and returns the resolved
    `since`/`until` dates — read those back, don't assume the number you asked for is the number you
-   got). **This MCP surface has no prior-period comparison parameter.** Do not compute or imply a
-   week-over-week or month-over-month trend from a single snapshot call — that would be inventing a
-   comparison the tool never returned. If the user wants a trend, say plainly that this connection
-   returns a snapshot, not a comparison, rather than approximating one.
+   got). `get_paid_campaign_performance` is a snapshot with no prior-period comparison. Never compute or
+   imply a week-over-week or month-over-month trend from one snapshot. When the user wants a paid
+   trend, call `get_paid_trend` (daily, weekly or monthly series, per provider and per currency) and
+   describe only the change that series shows. Organic posts have no trend tool, so say that plainly.
 6. Report per channel:
    - **Organic** — from `get_post_performance`: what published, what engaged, and its own `note`
      if the result is empty or thin.

@@ -1,9 +1,14 @@
 ---
 name: content-gap-check
-description: This skill should be used when the user asks "what's planned vs what's actually gone out", "check my Mora content calendar for gaps", "am I behind on my content schedule", "what's overdue in Mora", or wants to know whether their content plan is actually being executed. Combines Mora's `list_projects` and `list_posts` tools to compare planned slots against real post history and surface gaps.
+description: Compare a brand's planned posts in Mora with what actually went out. Use for "am I behind on posting", "what's overdue", or "did we post what we planned this month".
+argument-hint: "[month or date range]"
 ---
 
 # Content Gap Check
+
+## Before you start
+
+If Mora's tools aren't available, Mora isn't connected yet. Say so, and point to the Mora plugin's page (**Customize** > **Plugins** > **Mora**), where **Connect** sits under **Connectors** (in Claude Code, `/mcp`). The mora-mcp-setup skill has the full steps. Don't invent brand facts or numbers while it's disconnected.
 
 Compare what a Mora account has *planned* against what has actually been *posted*, and surface
 the difference. This is a distinct question from performance (content-performance-audit) or

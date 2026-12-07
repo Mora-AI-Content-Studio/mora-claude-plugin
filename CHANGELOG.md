@@ -2,6 +2,13 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.15.4 — 2026-12-06
+
+- Two new skills: ad-library-research (what a brand or niche is running now) and ad-account-check (account health, tired ads, what carries a campaign).
+- Every skill now says what to do when Mora isn't connected yet, and skill descriptions use the words people ask with. The setup skill is shorter, with the tool guide in a reference file.
+- The listing shows the name Mora AI and links to the setup guide, support and terms of service.
+- The marketing overview reads a paid trend with `get_paid_trend` instead of saying none exists, and the setup skill gives the directory address everywhere.
+
 ## 0.15.3 — 2026-12-06
 
 - The plugin connects to `https://app.mora-marketer.com/api/mcp?profile=directory`, the tool list Mora serves for Claude's plugin directory. The plugin reads results, the ad library and the brand, writes copy and text briefs, saves Meta drafts from pictures the workspace already owns, and prepares posts for approval in Mora. It does not make pictures or video; ads are made in Mora's app.

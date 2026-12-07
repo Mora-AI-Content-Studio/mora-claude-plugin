@@ -1,0 +1,31 @@
+---
+name: ad-account-check
+description: Find what is wasting spend or wearing out in a brand's Meta, Google and LinkedIn ad accounts, from Mora: account health, tired ads, weak creatives and tracking gaps. Use for "audit my ad account", "which ads are tired", "why did my CPA go up on this campaign", or "is this campaign worth keeping".
+argument-hint: "[campaign or platform]"
+---
+
+# Ad Account Check
+
+## Before you start
+
+If Mora's tools aren't available, Mora isn't connected yet. Say so, and point to the Mora plugin's page (**Customize** > **Plugins** > **Mora**), where **Connect** sits under **Connectors** (in Claude Code, `/mcp`). The mora-mcp-setup skill has the full steps. Never give a figure while it's disconnected.
+
+Every tool here needs the separate ad-reporting approval (`mora.read.ads`). If the first call asks for it, tell the person Mora needs that approval to read their ad accounts, and that it only reads.
+
+## Whole account
+
+Call `audit_paid_account` (one `provider`, or each connected one in turn). Report each check's status, finding and evidence as given. List the `manual` checks as things to look at themselves, and present `nextTests` as ideas to test, not verdicts.
+
+## One campaign
+
+1. Find it with `get_paid_campaign_performance`, then read `get_campaign_review` for its 30-day readouts, ads, target and past changes.
+2. **Tired ads:** `get_ad_fatigue`. A band is a reason to look, not a verdict: the thresholds aren't validated on Mora's data yet, so say that when you pass one on. `not_reviewed` is not the same as healthy.
+3. **Which ads carry it:** `get_creative_performance` for that campaign. On Meta, `get_ad_breakdown_results` sets each ad's opening line and offer beside its results; quote its `state` and don't rank ads further than it does.
+4. **An ad Mora made:** `get_ad_iteration_diagnosis` with the ad's `createdBy.commandId` from the review says whether the hook, the landing page or nothing needs changing.
+5. **Cost trend:** `get_paid_trend` for that provider. Describe only the change the series shows.
+
+## Rules
+
+- Report each platform and currency on its own. Never add spend across currencies or platforms.
+- A missing figure is "not reported", never zero.
+- Claude can't pause a campaign or change a budget. For a campaign Mora made, `propose_campaign_change` can propose stopping it or switching one ad off, with the evidence; nothing changes until the owner or an admin approves it in Mora. Ask before proposing.

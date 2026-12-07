@@ -1,9 +1,14 @@
 ---
 name: brand-brief
-description: This skill should be used when the user asks to "give me my Mora brand brief", "what does my brand sell", "summarize my Mora catalogue", "pull my brand info from Mora", or needs their real brand facts on hand for work happening outside Mora — briefing a designer, writing ad copy, prepping a pitch.
+description: Summarize what a brand sells, who it's for and how it sounds, from its Mora workspace. Use for "what do we sell", "give me our brand brief", briefing a designer or agency, or before writing anything for the brand.
+argument-hint: "[what the brief is for]"
 ---
 
 # Brand Brief
+
+## Before you start
+
+If Mora's tools aren't available, Mora isn't connected yet. Say so, and point to the Mora plugin's page (**Customize** > **Plugins** > **Mora**), where **Connect** sits under **Connectors** (in Claude Code, `/mcp`). The mora-mcp-setup skill has the full steps. Don't invent brand facts or numbers while it's disconnected.
 
 Produce a portable, factual summary of a user's real business — pulled from their own Mora
 account, not written from a guess — for use in work that happens outside Mora entirely. The

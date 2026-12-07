@@ -1,6 +1,7 @@
 {
   "name": "mora",
-  "version": "0.15.3",
+  "displayName": "Mora AI",
+  "version": "0.15.4",
   "description": "Plan Meta, Google and LinkedIn ads from your Mora brand, ad library and campaign results, then save editable drafts to review in Mora.",
   "author": {
     "name": "Mora AI",
@@ -11,6 +12,9 @@
   "license": "MIT",
   "icon": ".claude-plugin/icon.png",
   "privacyPolicyUrl": "https://www.mora-marketer.com/legal/privacy-policy",
+  "documentationUrl": "https://www.mora-marketer.com/help/ai-assistants/connect-claude-to-mora",
+  "supportUrl": "https://www.mora-marketer.com/contact",
+  "termsOfServiceUrl": "https://www.mora-marketer.com/legal/terms-of-service",
   "keywords": [
     "mora",
     "paid-ads",

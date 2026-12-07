@@ -1,13 +1,18 @@
 ---
 name: paid-ad-copy
-description: This skill should be used when the user asks for ad copy, paid social copy, search-ad copy, campaign creative copy, or a paid-ad brief grounded in their Mora AI brand, catalogue, audience, and real content performance or wants to prepare an editable Meta single-image ad on a campaign board.
+description: Write ad copy for Meta, Google or LinkedIn from a brand's real voice, products and results in Mora: headlines, primary text, hook variants and a test plan. Saves an editable Meta draft only when asked. Use for "write ad copy", "headlines for our sale", or "new hooks for this product".
+argument-hint: "[product] [platform]"
 ---
 
 # Paid Ad Copy
 
+## Before you start
+
+If Mora's tools aren't available, Mora isn't connected yet. Say so, and point to the Mora plugin's page (**Customize** > **Plugins** > **Mora**), where **Connect** sits under **Connectors** (in Claude Code, `/mcp`). The mora-mcp-setup skill has the full steps. Don't invent brand facts or numbers while it's disconnected.
+
 Draft paid copy from the selected workspace’s brand and offer. When the user asks to save ad variants, put them in one editable test brief on their chosen existing board using `save_board_draft`. Include what changes between variants and the metric the marketer will compare. Return the saved document ID and board link. Paid delivery and budgets are managed in Mora.
 
-For one ready-to-edit Meta single-image ad, call `prepare_campaign_ad` with the selected board, kept angle, eligible image and copy. Use the returned editor link for revisions. For multiple ideas still under consideration, save the comparison as a board brief.
+For one ready-to-edit Meta single-image ad, call `prepare_campaign_ad` with the selected board, an angle the team kept there, an image the workspace already owns, and the copy. Use the returned editor link for revisions. For multiple ideas still under consideration, save the comparison as a board brief.
 
 ## When to use this
 
@@ -24,7 +29,7 @@ voice, and performance claims with the account's own evidence.
 
 ## Preconditions
 
-- Call `list_workspaces` first on any account that might hold more than one workspace (brand kit) —
+- Call `list_workspaces` first on any account that might hold more than one workspace —
   every tool below answers for one workspace at a time.
 - If the copy is for a named paid platform (Google, Meta, or LinkedIn Ads) and the user wants it
   grounded in what has already spent there, `get_paid_campaign_performance` needs the separately

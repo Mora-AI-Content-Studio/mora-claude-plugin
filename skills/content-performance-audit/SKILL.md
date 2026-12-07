@@ -1,9 +1,14 @@
 ---
 name: content-performance-audit
-description: This skill should be used when the user asks "how is my content performing", "audit my Mora posts", "what's working on my social", "what should I post more of", or wants a read on their Mora account's actual content performance before planning new posts. Combines Mora's `list_posts` and `get_post_performance` tools into a single synthesized brief grounded in the account's real history.
+description: Organic social only: which of a brand's own posts in Mora got engagement, and what to post more of. Use for "which posts worked", "what should I post more of", or an audit of Instagram or LinkedIn posts. For paid ads or an overall read, use marketing-performance-overview.
+argument-hint: "[network or date range]"
 ---
 
 # Content Performance Audit
+
+## Before you start
+
+If Mora's tools aren't available, Mora isn't connected yet. Say so, and point to the Mora plugin's page (**Customize** > **Plugins** > **Mora**), where **Connect** sits under **Connectors** (in Claude Code, `/mcp`). The mora-mcp-setup skill has the full steps. Don't invent brand facts or numbers while it's disconnected.
 
 Turn Mora's raw post history and engagement data into a short, actionable brief instead of a
 data dump. A user asking "how is my content doing" wants a verdict and a next move, not two

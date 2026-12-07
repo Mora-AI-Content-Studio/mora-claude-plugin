@@ -1,9 +1,14 @@
 ---
 name: linkedin-b2b-campaign-plan
-description: This skill should be used when the user wants to plan a LinkedIn Ads B2B campaign — who to target and why, how to size the audience, which ad format fits a considered-purchase or thought-leadership message, and whether measurement is actually ready — grounded in their Mora AI account's real LinkedIn delivery history. It never creates, edits, launches, or spends on a campaign.
+description: Plan a LinkedIn Ads campaign for a B2B offer: who to target, how big the audience is, which format fits, and whether conversion tracking is ready, from the account's real LinkedIn data in Mora. Use for "plan a LinkedIn ads campaign", "how big is this audience on LinkedIn", or "is my Insight Tag set up". It never creates or launches a campaign.
+argument-hint: "[offer and audience]"
 ---
 
 # LinkedIn B2B Campaign Plan
+
+## Before you start
+
+If Mora's tools aren't available, Mora isn't connected yet. Say so, and point to the Mora plugin's page (**Customize** > **Plugins** > **Mora**), where **Connect** sits under **Connectors** (in Claude Code, `/mcp`). The mora-mcp-setup skill has the full steps. Don't invent brand facts or numbers while it's disconnected.
 
 Produce a grounded LinkedIn Ads plan — audience approach, real sizing, format choice, and a verified
 measurement-readiness check — for a B2B or considered-purchase offer. This connection has no
@@ -22,7 +27,7 @@ campaign doing right now", use `marketing-performance-overview`.
 
 ## Preconditions
 
-- Call `list_workspaces` first on any account that might hold more than one workspace (brand kit).
+- Call `list_workspaces` first on any account that might hold more than one workspace.
 - Every LinkedIn-specific tool this skill uses (`get_paid_campaign_performance`,
   `estimate_linkedin_audience`, `get_linkedin_campaign_setup`, `list_linkedin_matched_audiences`,
   `get_linkedin_conversion_tracking`) needs the separately consented `mora.read.ads` scope. A fresh

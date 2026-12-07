@@ -1,9 +1,14 @@
 ---
 name: campaign-plan
-description: This skill should be used when the user asks for a content campaign, launch plan, marketing plan, editorial calendar, or a plan for what to create next grounded in their Mora AI account data.
+description: Plan the next campaign or ad test from a brand's real results in Mora: angles with evidence, a control and a variant, and the metric to watch. Use for "plan our next campaign", "what should we test next", or a launch plan for a new product.
+argument-hint: "[product or goal]"
 ---
 
 # Campaign Plan
+
+## Before you start
+
+If Mora's tools aren't available, Mora isn't connected yet. Say so, and point to the Mora plugin's page (**Customize** > **Plugins** > **Mora**), where **Connect** sits under **Connectors** (in Claude Code, `/mcp`). The mora-mcp-setup skill has the full steps. Don't invent brand facts or numbers while it's disconnected.
 
 Draft a campaign from the selected workspace’s brand, evidence and offer. When the user asks to save it, put the brief on their chosen existing board and return the saved document link or board link.
 
@@ -24,7 +29,7 @@ executed. Route those requests to `paid-ad-copy`, `content-performance-audit`, o
 
 ## Preconditions
 
-- Call `list_workspaces` first on any account that might hold more than one workspace (brand kit) —
+- Call `list_workspaces` first on any account that might hold more than one workspace —
   every tool below answers for one workspace at a time.
 - If the plan includes a paid component and the user wants it grounded in what has already spent,
   `get_paid_campaign_performance` needs the separately consented `mora.read.ads` scope. A step-up
@@ -75,7 +80,7 @@ Offer distinct angles grounded in the evidence. For the chosen angle, draft a co
 
 For an explicit revision or promotion, use `update_board_brief` with the version just reviewed. For product, offer, end date or prohibited wording, patch the official fields. On conflict, reread and show what changed.
 
-When the user asks for an editable ad, use `prepare_campaign_ad` on their selected planned board and kept angle. Use `list_campaign_draft_images` to find eligible images the workspace already owns and `list_campaign_ads` to identify the board’s kept angles. Show the proposed copy and use the user's selected image. Return the saved ad ID and direct editor link. For an unkept angle, have the user review it in Mora before preparing the ad.
+When the user asks for an editable ad, use `prepare_campaign_ad` on their selected board and an angle the team kept there. Use `list_campaign_draft_images` to find eligible images the workspace already owns and `list_campaign_ads` to identify the board’s kept angles. Show the proposed copy and use the user's selected image. Return the saved ad ID and direct editor link. For an unkept angle, have the user review it in Mora before preparing the ad.
 
 ## Review existing ads
 

@@ -11,18 +11,20 @@
 # Mora for Claude
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-0.15.3-green.svg)](./CHANGELOG.md)
-[![Skills](https://img.shields.io/badge/skills-8-blueviolet.svg)](#skills)
+[![Version](https://img.shields.io/badge/version-0.15.4-green.svg)](./CHANGELOG.md)
+[![Skills](https://img.shields.io/badge/skills-10-blueviolet.svg)](#skills)
 [![Tools](https://img.shields.io/badge/tools-57-0c3a46.svg)](#what-claude-can-do)
 [![Setup guide](https://img.shields.io/badge/setup%20guide-help%20center-0c3a46.svg)](https://www.mora-marketer.com/help/ai-assistants/connect-claude-to-mora)
 
-Claude reads your real brand, posts and ad results from [Mora](https://www.mora-marketer.com), so it plans and writes ads from facts instead of guesses. It covers Meta, Google and LinkedIn. You can also approve one exact LinkedIn text post for delivery. Connecting is free.
+Ask Claude what your competitors are running, why your ads cost more this month, or for new hooks in your own voice. Mora gives Claude your real brand, ad results and a shared library of live Meta, Google and LinkedIn ads, so the answers come from facts instead of guesses.
+
+Connecting is free. After you install, open Mora's plugin page (**Customize** > **Plugins** > **Mora**) and select **Connect** under **Connectors**. Sign in or create a Mora account, choose which workspaces Claude may read, and select **Allow**. Claude reads by default and asks again before it saves anything.
 
 ## Install
 
 ### From Claude's plugin directory
 
-Mora is listed in Claude's plugin directory. **[Open Mora in the directory](https://claude.ai/customize/plugins/id/a747d7f7-be72-4606-94ca-3ffc6e9e8ffe%40anthropic-plugin-directory?via=directory)** and select **Install**. The plugin adds Mora's connector and its eight skills to Claude on the web, Desktop and Cowork, and Claude Code picks it up from the same account.
+Mora is listed in Claude's plugin directory. **[Open Mora in the directory](https://claude.ai/customize/plugins/id/a747d7f7-be72-4606-94ca-3ffc6e9e8ffe%40anthropic-plugin-directory?via=directory)** and select **Install**. The plugin adds Mora's connector and its ten skills to Claude on the web, Desktop and Cowork, and Claude Code picks it up from the same account.
 
 In Claude Code on its own:
 
@@ -76,6 +78,8 @@ On Mora's approval screen, tick the workspaces Claude may use. Ad results and ea
 | Skill | Run in Claude Code | What it does |
 | --- | --- | --- |
 | [Setup](skills/mora-mcp-setup/SKILL.md) | `/mora:mora-mcp-setup` | First connection and what each tool is for |
+| [Ad library research](skills/ad-library-research/SKILL.md) | `/mora:ad-library-research` | What a brand or niche is running now, and the hooks and offers it shares |
+| [Ad account check](skills/ad-account-check/SKILL.md) | `/mora:ad-account-check` | Account health, tired ads and what is carrying a campaign |
 | [Brand brief](skills/brand-brief/SKILL.md) | `/mora:brand-brief` | A brand and catalogue summary to share |
 | [Content performance](skills/content-performance-audit/SKILL.md) | `/mora:content-performance-audit` | What is working and what to do next |
 | [Content gaps](skills/content-gap-check/SKILL.md) | `/mora:content-gap-check` | Planned against what went out |
