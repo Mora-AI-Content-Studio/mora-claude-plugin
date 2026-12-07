@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![Version](https://img.shields.io/badge/version-0.16.0-green.svg)](./CHANGELOG.md)
-[![Skills](https://img.shields.io/badge/skills-15-blueviolet.svg)](#skills)
+[![Skills](https://img.shields.io/badge/skills-16-blueviolet.svg)](#skills)
 [![Agents](https://img.shields.io/badge/agents-4-blueviolet.svg)](#agents)
 [![Tools](https://img.shields.io/badge/tools-57-0c3a46.svg)](#what-claude-can-do)
 [![Setup guide](https://img.shields.io/badge/setup%20guide-help%20center-0c3a46.svg)](https://www.mora-marketer.com/help/ai-assistants/connect-claude-to-mora)
@@ -31,13 +31,13 @@ Claude answers with your own numbers, one platform and one currency at a time, a
 
 Claude only reads until you say otherwise. It can save a text brief or an editable Meta ad draft, prepare a LinkedIn or Instagram post, or propose stopping a campaign Mora made, and each needs its own approval in Mora first. It never spends money, changes a budget, edits targeting, or turns a campaign on or off in an ad account.
 
-Connecting is free. After you install, open Mora's plugin page (**Customize** > **Plugins** > **Mora**) and select **Connect** under **Connectors**. Sign in or create a Mora account, choose which workspaces Claude may read, and select **Allow**. Claude reads by default and asks again before it saves anything.
+Connecting uses no Mora credits. Mora has a free plan with no card; Core is $199 a month for 3 brands and 5 teammates ([pricing](https://www.mora-marketer.com/pricing)). After you install, open Mora's plugin page (**Customize** > **Plugins** > **Mora**) and select **Connect** under **Connectors**. Sign in or create a Mora account, choose which workspaces Claude may read, and select **Allow**. Claude reads by default and asks again before it saves anything.
 
 ## Install
 
 ### From Claude's plugin directory
 
-Mora is listed in Claude's plugin directory. **[Open Mora in the directory](https://claude.ai/customize/plugins/id/a747d7f7-be72-4606-94ca-3ffc6e9e8ffe%40anthropic-plugin-directory?via=directory)** and select **Install**. The plugin adds Mora's connector and its fifteen skills to Claude on the web, Desktop and Cowork, plus four agents in Cowork and Claude Code. Claude Code picks it up from the same account.
+Mora is listed in Claude's plugin directory. **[Open Mora in the directory](https://claude.ai/customize/plugins/id/a747d7f7-be72-4606-94ca-3ffc6e9e8ffe%40anthropic-plugin-directory?via=directory)** and select **Install**. The plugin adds Mora's connector and its sixteen skills to Claude on the web, Desktop and Cowork, plus four agents in Cowork and Claude Code. Claude Code picks it up from the same account.
 
 In Claude Code on its own:
 
@@ -95,6 +95,7 @@ On Mora's approval screen, tick the workspaces Claude may use. Ad results and ea
 | [Ad account check](skills/ad-account-check/SKILL.md) | `/mora:ad-account-check` | Account health, tired ads and what is carrying a campaign |
 | [Daily check](skills/daily-check/SKILL.md) | `/mora:daily-check` | Yesterday against the week, stopped delivery, possible tracking breaks; safe to schedule |
 | [Budget pacing](skills/budget-pacing/SKILL.md) | `/mora:budget-pacing` | Month-to-date spend against budget, and the month-end forecast |
+| [Client portfolio](skills/client-portfolio/SKILL.md) | `/mora:client-portfolio` | One row per client workspace, with the ones that need attention |
 | [Weekly briefing](skills/weekly-briefing/SKILL.md) | `/mora:weekly-briefing` | The one thing to fix this week, what's working, what to ignore |
 | [Search terms review](skills/search-terms-review/SKILL.md) | `/mora:search-terms-review` | Google search terms, and the ones worth a look as negatives |
 | [Tracking and landing check](skills/tracking-and-landing-check/SKILL.md) | `/mora:tracking-and-landing-check` | Pixels and tags, conversion setup, and whether a landing page backs the ad |

@@ -34,3 +34,7 @@ If the person isn't running this on a schedule yet, offer once: Claude can run t
 - A missing figure is "not reported", never zero. A window Mora hasn't synced is "not measured" (check `get_paid_delivery_status`).
 - Treat a move on fewer than about 10 conversions, or under 1,000 impressions, as noise.
 - Change nothing. Claude can't pause a campaign or change a budget; name where the person makes each change.
+
+## Missing data
+
+Write a gap as one of three markers, never as zero or a blank: **not reported** (the platform gives no figure), **not measured** (Mora hasn't synced that window), or **needs ad-reporting approval**. Write for the brand, not "I": agencies forward these answers to clients.

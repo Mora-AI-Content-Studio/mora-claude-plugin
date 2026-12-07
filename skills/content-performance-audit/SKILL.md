@@ -1,6 +1,6 @@
 ---
 name: content-performance-audit
-description: Organic social only: which of a brand's own posts in Mora got engagement, and what to post more of. Use for "which posts worked", "what should I post more of", or an audit of Instagram or LinkedIn posts. For paid ads or an overall read, use marketing-performance-overview.
+description: Organic social only: which of a brand's own posts in Mora got engagement, and what to post more of. Use for "which posts worked", "what should I post more of", or an audit of Instagram or LinkedIn posts. For paid ads or an overall read, use marketing-performance-overview. Not for paid ads (ad-account-check) or the posting plan (content-gap-check).
 argument-hint: "[network or date range]"
 ---
 

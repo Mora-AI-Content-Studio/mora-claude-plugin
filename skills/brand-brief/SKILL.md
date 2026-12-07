@@ -1,6 +1,6 @@
 ---
 name: brand-brief
-description: Summarize what a brand sells, who it's for and how it sounds, from its Mora workspace. Use for "what do we sell", "give me our brand brief", briefing a designer or agency, or before writing anything for the brand.
+description: Summarize what a brand sells, who it's for and how it sounds, from its Mora workspace. Use for "what do we sell", "give me our brand brief", briefing a designer or agency, or before writing anything for the brand. Not for ad copy (paid-ad-copy) or ad results (ad-account-check).
 argument-hint: "[what the brief is for]"
 ---
 

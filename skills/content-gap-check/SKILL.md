@@ -1,6 +1,6 @@
 ---
 name: content-gap-check
-description: Compare a brand's planned posts in Mora with what actually went out. Use for "am I behind on posting", "what's overdue", or "did we post what we planned this month".
+description: Compare a brand's planned posts in Mora with what actually went out. Use for "am I behind on posting", "what's overdue", or "did we post what we planned this month". Not for which posts performed (content-performance-audit).
 argument-hint: "[month or date range]"
 ---
 

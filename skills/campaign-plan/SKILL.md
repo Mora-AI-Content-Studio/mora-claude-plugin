@@ -82,6 +82,16 @@ For an explicit revision or promotion, use `update_board_brief` with the version
 
 When the user asks for an editable ad, use `prepare_campaign_ad` on their selected board and an angle the team kept there. Use `list_campaign_draft_images` to find eligible images the workspace already owns and `list_campaign_ads` to identify the board’s kept angles. Show the proposed copy and use the user's selected image. Return the saved ad ID and direct editor link. For an unkept angle, have the user review it in Mora before preparing the ad.
 
+Before saving any brief or ad copy, run `check_copy` on the words and fix what it finds.
+
+## Saving
+
+1. Show the exact text, the board it goes to, and the approval it needs.
+2. Ask once: save it, or not now.
+3. Call the saving tool once.
+4. Report only what the result shows: the saved document or draft, and its link in Mora. Never say it was published or scheduled.
+5. If the result says an approval is missing, name that approval and stop. Don't retry.
+
 ## Review existing ads
 
 Load `get_skill` with `static-ad-critic` for a picture ad or `video-ad-critic` for a video ad that already exists. For an existing ad, use `list_campaign_ads`, then `get_campaign_ad`. Follow `newer_version_id` to review the current edit. Check `width_px`, `height_px` and `aspect_matches` for each picture. Missing dimensions are unknown. Request picture links only for a requested visual review. `link_status: not_requested` means the caller has metadata only. If a requested link is unavailable, ask for a current export.

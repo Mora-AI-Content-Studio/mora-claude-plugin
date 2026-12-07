@@ -12,7 +12,7 @@ If Mora's tools aren't available, Mora isn't connected yet. Say so, and point to
 
 ## Find the ads
 
-1. **One brand:** call `find_ads` with `brand`. If it returns no ads and the person named that brand, call `look_up_brand_ads` once with the same brand (and `website` if they gave it). It reads the brand's current ads into the library, uses part of a daily allowance (3 lookups a day), and can take about a minute. If it answers `still_reading`, call `find_ads` again a minute later.
+1. **One brand:** call `find_ads` with `brand`. If it returns no ads and the person named that brand, say Mora can look the brand up, that it uses one of 3 lookups a day and takes about a minute, and wait for a yes. Then call `look_up_brand_ads` once with the same brand (and `website` if they gave it). If it answers `still_reading`, call `find_ads` again a minute later.
 2. **A niche or idea:** call `find_ads` with `query`, or `industry` plus `text_contains`. Use `min_run_days` to keep ads that have run for a while, and `channel` or `format` when the person asked for one.
 3. **Patterns:** call `summarize_ad_patterns` with the same search for counts across up to 40 ads.
 

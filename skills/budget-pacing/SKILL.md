@@ -10,6 +10,8 @@ argument-hint: "[monthly budget per platform]"
 
 If Mora's tools aren't available, Mora isn't connected yet. Say so, and point to the Mora plugin's page (**Customize** > **Plugins** > **Mora**), where **Connect** sits under **Connectors** (in Claude Code, `/mcp`). Never give a figure while it's disconnected.
 
+If Mora isn't connected or the ad-reporting approval is missing, the person can paste an export instead (a spend export with budgets). Work from it, label the answer **From what you pasted, not from Mora**, and never quote a figure as Mora's.
+
 ## Budgets
 
 Use the budgets the person gave, per platform and currency. If they gave none, use last month's spend for each account as the reference and say so plainly; ask once only if they want to give real budgets.
@@ -31,3 +33,7 @@ A table: provider | currency | budget (and where it came from) | spent to date |
 - A missing figure is "not reported", never zero. A window Mora hasn't synced is "not measured" (check `get_paid_delivery_status`).
 - Treat a move on fewer than about 10 conversions, or under 1,000 impressions, as noise.
 - Change nothing. Claude can't pause a campaign or change a budget; name where the person makes each change.
+
+## Missing data
+
+Write a gap as one of three markers, never as zero or a blank: **not reported** (the platform gives no figure), **not measured** (Mora hasn't synced that window), or **needs ad-reporting approval**. Write for the brand, not "I": agencies forward these answers to clients.

@@ -10,6 +10,8 @@ argument-hint: "[campaign] [days]"
 
 If Mora's tools aren't available, Mora isn't connected yet. Say so, and point to the Mora plugin's page (**Customize** > **Plugins** > **Mora**), where **Connect** sits under **Connectors** (in Claude Code, `/mcp`). The mora-mcp-setup skill has the full steps. Never give a figure while it's disconnected.
 
+If Mora isn't connected or the ad-reporting approval is missing, the person can paste an export instead (a Google Ads search terms report). Work from it, label the answer **From what you pasted, not from Mora**, and never quote a figure as Mora's.
+
 This reads the Google Ads account connected in Mora and needs the ad-reporting approval (`mora.read.ads`). If the first call asks for it, say Mora needs that approval to read the ad account, and that it only reads.
 
 ## Steps

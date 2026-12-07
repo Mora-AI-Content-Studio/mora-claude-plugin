@@ -6,7 +6,9 @@ Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
 - Four read-only agents for Cowork and Claude Code: paid-account-analyst, ad-library-researcher, copy-checker and portfolio-analyst (every client workspace at once, for agencies). None of them can save, publish or propose a change.
 - Three workflow skills: daily-check (safe as a scheduled morning task), budget-pacing (month-to-date and forecast) and weekly-briefing (the one priority, what's working, what to ignore).
-- The listing description names the platforms and jobs, and the setup skill ends with a first report.
+- The listing description names the platforms and jobs, and the setup skill ends with a first report and questions that fit what is connected.
+- Paid ad copy and campaign plans check every draft against the brand with `check_copy` in chat, and every skill that saves shows the text and asks once first.
+- client-portfolio gives agencies one row per client in chat. Search terms and budget pacing can work from a pasted export when Mora isn't connected. The ad library asks before using a daily brand lookup.
 - Two new skills: search-terms-review (Google search terms and negatives to review) and tracking-and-landing-check (pixels and tags, conversion setup, and whether a landing page backs the ad).
 - The README lists every place data goes, and SECURITY.md lists every permission the plugin's tools can ask for.
 - Corrections: the marketing overview uses the period comparison, ROAS and CPA the server returns, and who a campaign reached; the ad account check covers tracking, change history and Google search terms; the LinkedIn publishing steps are back, in the paid ad copy skill.
