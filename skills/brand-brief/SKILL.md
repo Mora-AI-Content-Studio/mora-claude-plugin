@@ -33,4 +33,4 @@ The brief is the deliverable: a short, factual summary the person can paste into
 
 ## What this skill does not do
 
-It does not read ad results, audiences or past posts; this plugin has no tools for them. It does not save the brief anywhere. To keep it in Mora, use the campaign-plan skill, which saves a brief to a board.
+It does not read ad results, audiences or past posts; this plugin has no tools for them. It does not save the brief anywhere. To keep it in Mora, use the campaign-plan skill, which saves a brief to a board. A campaign brief already on a board is a different thing: the campaign-plan skill reads and revises it.

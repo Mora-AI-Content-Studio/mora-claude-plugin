@@ -31,10 +31,10 @@ published here. Human documentation is at https://www.mora-marketer.com/develope
 
 ## What the connection does
 
-The `ads` profile lists 14 tools. It needs no ad account. It lets Claude search Mora's shared ad library (Meta,
+The `ads` profile lists 16 tools. It needs no ad account. It lets Claude search Mora's shared ad library (Meta,
 Google, LinkedIn and TikTok ads, returned as text and links, never as pictures or video), read the person's brand
 and products in Mora, make a campaign board and save a text brief on it, and save an editable Meta single-image ad
-draft on a board that has a kept angle, using an image a workspace owner or admin confirmed as the brand's own.
+draft on a board that has a kept angle, using an image a workspace owner or admin confirmed as the brand's own. It can also read a board's brief and revise it with the person's approval.
 
 A tool the profile does not list cannot be called through this connection. Ad account reads are served to a
 separate Mora plugin, `mora-paid-ads`.
@@ -54,13 +54,15 @@ separate Mora plugin, `mora-paid-ads`.
 | `save_board_draft`           | A new brief or storyboard document on an existing board                                       | `mora.write.drafts`    |
 | `list_campaign_ads`          | A board's ads and its kept angles (`angles`)                                                  | `mora.read`            |
 | `list_campaign_draft_images` | Images the workspace confirmed as its own, eligible for a Meta draft                          | `mora.read`            |
+| `get_board_brief`            | A board's saved documents and its working brief                                              | `mora.read`            |
+| `update_board_brief`         | Revises a board document, makes one the working brief, or changes its typed details           | `mora.write.briefs`    |
 | `prepare_campaign_ad`        | One editable Meta single-image ad draft under a kept angle                                    | `mora.write.ad_drafts` |
 | `check_copy`                 | Checks a draft against the workspace's voice rules; changes nothing                           | `mora.read`            |
 | `send_mora_feedback`         | Tells Mora's team an answer looked wrong                                                      | `mora.write.feedback`  |
 
 Prompt: `competitor_ads`. The profile serves no resources.
 
-`create_board`, `save_board_draft` and `prepare_campaign_ad` need a connection granted to named workspaces; a grant
+`create_board`, `save_board_draft`, `update_board_brief` and `prepare_campaign_ad` need a connection granted to named workspaces; a grant
 to the whole account is refused. No tool makes pictures or video, publishes, schedules, spends money or changes a
 campaign in an ad account.
 

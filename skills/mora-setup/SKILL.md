@@ -5,7 +5,7 @@ description: This skill should be used when someone asks how to connect Claude t
 
 # Connect Mora
 
-Mora turns ads that other brands run into a campaign of on-brand ad drafts for Meta, Google and LinkedIn. With this plugin, Claude can search Mora's shared ad library (Meta, Google, LinkedIn and TikTok), read the person's brand and products in Mora, plan a campaign, save the brief to a board, and save an editable Meta ad draft where the board is ready for one. No ad account is needed.
+Mora turns ads that other brands run into a campaign of on-brand ad drafts for Meta, Google and LinkedIn. With this plugin, Claude can search Mora's shared ad library (Meta, Google, LinkedIn and TikTok), read the person's brand and products in Mora, plan a campaign, save the brief to a board, read and revise a board's brief, and save an editable Meta ad draft where the board is ready for one. No ad account is needed.
 
 ## If Mora isn't connected yet
 
@@ -24,6 +24,7 @@ Mora's sign-in opens in the browser. No API key or token is ever pasted.
 2. **Choose workspaces:** with one workspace, Mora uses it without asking. With several, tick each brand Claude may use and select **Continue**. Claude cannot see a workspace left unticked.
 3. **Review access:** reading the brand, products, boards and the ad library is always included. Every saving line starts unticked, so tick what the person's job needs:
    - To save a campaign plan or brief to a board (for example "Plan a campaign for our spring sale and save the brief to a new board in Mora"): tick **Create boards and save draft briefs and storyboards**.
+   - To have Claude revise a brief that is already on a board, or make a saved draft the working brief: tick **Edit board documents and set the campaign brief**. It is separate from the saving line, and a person who only saves new briefs does not need it. Reading a board's brief needs nothing extra.
    - To save an editable Meta ad draft: also tick **Save editable Meta ad drafts**. It sits on its own below the other lines, **Allow all** does not tick it, and changing the workspace choice clears it.
    - To let Claude tell Mora's team when an answer looks wrong: tick **Report answers that look wrong**.
    - **Also read ad reporting** is ticked by default. This plugin does not read ad accounts, so the person may untick it.
@@ -32,7 +33,7 @@ Mora's sign-in opens in the browser. No API key or token is ever pasted.
 
 ## When a save asks for permission
 
-If `create_board`, `save_board_draft`, `prepare_campaign_ad` or `send_mora_feedback` answers with a 403 or a refusal that asks for a permission or approval, that is not a failure. Name the line to tick, not the error code or scope name. The person reconnects Mora (disconnect and connect it again in Claude; in Claude Code, `/mcp`) and, on Mora's sign-in page, ticks the line for this job and every other saving line they still want (for example both the board line and the ad-drafts line), and with several workspaces the workspaces too. Every saving line starts unticked again, and the new approval replaces the old one. If the app opens Mora's sign-in by itself, they tick the same lines there. They select **Allow**, and then Claude retries the same call once with the same inputs. A Viewer of a chosen workspace is not offered the saving lines: saving needs an owner, admin or editor of that workspace.
+If `create_board`, `save_board_draft`, `update_board_brief`, `prepare_campaign_ad` or `send_mora_feedback` answers with a 403 or a refusal that asks for a permission or approval, that is not a failure. Name the line to tick, not the error code or scope name: **Edit board documents and set the campaign brief** for `update_board_brief`. The person reconnects Mora (disconnect and connect it again in Claude; in Claude Code, `/mcp`) and, on Mora's sign-in page, ticks the line for this job and every other saving line they still want (for example the board line, the brief-editing line and the ad-drafts line), and with several workspaces the workspaces too. Every saving line starts unticked again, and the new approval replaces the old one. If the app opens Mora's sign-in by itself, they tick the same lines there. They select **Allow**, and then Claude retries the same call once with the same inputs. A Viewer of a chosen workspace is not offered the saving lines: saving needs an owner, admin or editor of that workspace.
 
 If a save says the workspace or board is unavailable to this connection, the workspace was not ticked at sign-in. The person reconnects Mora (remove and connect again) and ticks it.
 

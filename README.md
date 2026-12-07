@@ -4,7 +4,7 @@
 [![Version](https://img.shields.io/badge/version-0.17.0-green.svg)](./CHANGELOG.md)
 [![Skills](https://img.shields.io/badge/skills-5-blueviolet.svg)](#skills)
 [![Agents](https://img.shields.io/badge/agents-2-blueviolet.svg)](#agents)
-[![Tools](https://img.shields.io/badge/tools-14-0c3a46.svg)](#what-claude-can-do)
+[![Tools](https://img.shields.io/badge/tools-16-0c3a46.svg)](#what-claude-can-do)
 [![Setup guide](https://img.shields.io/badge/setup%20guide-help%20center-0c3a46.svg)](https://www.mora-marketer.com/help/ai-assistants/connect-claude-to-mora)
 
 Search Mora's library of ads other brands run on Meta, Google and LinkedIn, and read each one in words: its text, how long it ran and, where Mora has read it, its hook, angle and offer. Then write copy in your brand's voice from your products in Mora, plan a campaign and save the brief to a board in Mora, where the pictures are made. No ad account needed.
@@ -14,8 +14,9 @@ Search Mora's library of ads other brands run on Meta, Google and LinkedIn, and 
 - "What has AG1 run on Meta, and which ads ran the longest?"
 - "What do the long-running ads for coffee subscription brands have in common?"
 - "Plan a campaign for our spring sale and save the brief to a new board in Mora."
+- "Read my Holiday gift box board's brief, tighten the audience section, and save it as the working brief."
 
-The third saves to your Mora workspace, so it needs **Create boards and save draft briefs and storyboards** ticked on Mora's sign-in page (see [Install](#install)); if it isn't, Claude's save asks for it and tries again once you tick it.
+The third saves to your Mora workspace, so it needs **Create boards and save draft briefs and storyboards** ticked on Mora's sign-in page (see [Install](#install)); if it isn't, Claude's save asks for it and tries again once you tick it. The fourth changes a document that is already on the board, so it needs its own line, **Edit board documents and set the campaign brief**.
 
 Claude quotes what each ad says, how long it ran and whether Mora last saw it running. The library holds no spend or results for any ad, so Claude reports how long an ad ran, not how well it did.
 
@@ -24,6 +25,8 @@ Claude quotes what each ad says, how long it ran and whether Mora last saw it ru
 - **For the ad library:** a free Mora account. Nothing else.
 - **For your brand and products:** a brand set up in a Mora workspace, and a Shopify store connected in Mora for the product list.
 - **For a saved board or brief:** tick **Create boards and save draft briefs and storyboards** on Mora's sign-in screen. It starts unticked. Without it, Claude's first save is refused with the line named; you reconnect Mora and tick it then. A Viewer of the workspace is not offered it.
+- **To read a board's brief:** nothing extra. Reading the brief and its saved documents is part of the always-included access.
+- **To revise a board's brief:** tick **Edit board documents and set the campaign brief** on Mora's sign-in screen. It starts unticked and is separate from the saving line above, so a board can be saved to without it. A Viewer of the workspace is not offered it.
 - **For an editable Meta ad draft:** tick **Save editable Meta ad drafts** for the workspace (it is chosen on its own; **Allow all** does not tick it), a board with an angle someone on your team kept in Mora, and an image a workspace owner or admin confirmed as your own (square or 4:5, JPEG or PNG). A board made from Claude starts with no angle, so its first save is the brief.
 
 Connecting uses no Mora credits. Mora has a free plan with no card ([pricing](https://www.mora-marketer.com/pricing)).
@@ -44,7 +47,7 @@ In Claude Code on its own:
 claude plugin install mora-mora-ai-content-studio@anthropic-plugin-directory
 ```
 
-Then open Mora's plugin page (**Customize** > **Plugins** > **Mora**) and select **Connect** under **Connectors**. Sign in or create a Mora account (a new account can create its first workspace there). With several workspaces, tick the ones Claude may use and select **Continue**. On **Review access**, every saving line starts unticked: to save a campaign brief to a board, tick **Create boards and save draft briefs and storyboards**; for Meta ad drafts, also tick **Save editable Meta ad drafts**. **Also read ad reporting** is ticked by default; this plugin does not use it, so you may untick it. Then select **Allow**.
+Then open Mora's plugin page (**Customize** > **Plugins** > **Mora**) and select **Connect** under **Connectors**. Sign in or create a Mora account (a new account can create its first workspace there). With several workspaces, tick the ones Claude may use and select **Continue**. On **Review access**, every saving line starts unticked: to save a campaign brief to a board, tick **Create boards and save draft briefs and storyboards**; to have Claude revise a brief that is already on a board, tick **Edit board documents and set the campaign brief**; for Meta ad drafts, also tick **Save editable Meta ad drafts**. **Also read ad reporting** is ticked by default; this plugin does not use it, so you may untick it. Then select **Allow**.
 
 ### Connector only
 
@@ -85,13 +88,13 @@ Install from the directory or from this repository, not both: each adds a server
 
 ## What Claude can do
 
-The plugin's connection lists 14 tools. A tool outside this list cannot be called through it.
+The plugin's connection lists 16 tools. A tool outside this list cannot be called through it.
 
 | Area                | Tools                                                                    |
 | ------------------- | ------------------------------------------------------------------------ |
 | Workspace and brand | `list_workspaces`, `get_brand_profile`, `list_products`, `check_copy`    |
 | Ad library          | `find_ads`, `look_up_brand_ads`, `summarize_ad_patterns`                 |
-| Boards              | `list_projects`, `create_board`, `save_board_draft`, `list_campaign_ads` |
+| Boards              | `list_projects`, `create_board`, `save_board_draft`, `list_campaign_ads`, `get_board_brief`, `update_board_brief` |
 | Meta ad drafts      | `list_campaign_draft_images`, `prepare_campaign_ad`                      |
 | Feedback            | `send_mora_feedback`                                                     |
 
@@ -99,6 +102,7 @@ Prompt: `competitor_ads`.
 
 - `look_up_brand_ads` reads a named brand's current Meta, Google and LinkedIn ads into Mora's shared library when it holds none. It uses a daily allowance, and Claude asks first.
 - `create_board` makes a board, with an optional first brief. `save_board_draft` adds a brief to a board that exists. Each save is a new editable document.
+- `get_board_brief` reads a board's saved documents and its working brief. `update_board_brief` revises a document that is already on the board, makes a document you have read the working brief, or changes the working brief's product, offer, end date or never-say list. It needs the **Edit board documents and set the campaign brief** line, and a change is refused when the document was edited since Claude read it, so Claude reads it again first. Claude changes a brief only when you ask for the change.
 - `prepare_campaign_ad` saves one editable Meta single-image ad under a kept angle, and returns a link to the editor in Mora.
 - `send_mora_feedback` tells Mora's team that an answer looked wrong. Emails and phone numbers are removed first. It needs the **Report answers that look wrong** line on the sign-in page.
 
@@ -110,7 +114,7 @@ The plugin itself is Markdown and JSON. It runs no code on your computer. Everyt
 | --------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
 | Tool calls (workspace, search words, filters) | Mora's server                                                                                            | Each time Claude calls a Mora tool                |
 | Draft copy to check                           | Mora's server (`check_copy`)                                                                             | When Claude checks a draft against your brand     |
-| Boards, briefs and Meta ad drafts             | Your Mora workspace                                                                                      | Only when you ask Claude to save                  |
+| Boards, briefs and Meta ad drafts             | Your Mora workspace                                                                                      | Only when you ask Claude to save or revise        |
 | A brand name                                  | Mora reads that brand's public ads from the Meta, Google and LinkedIn ad libraries (`look_up_brand_ads`) | Only for a brand you named that the library lacks |
 | A note that an answer looked wrong            | Mora's team (`send_mora_feedback`)                                                                       | Only when Claude reports a wrong answer           |
 

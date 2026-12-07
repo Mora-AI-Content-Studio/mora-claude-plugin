@@ -9,7 +9,7 @@
     "clientIdentification": "client_id_metadata_document",
     "pkce": "S256",
     "scope": "mora.read",
-    "scopeNote": "The sign-in challenge asks for mora.read only. Mora's sign-in page offers every other permission as its own line whatever the client requests: mora.read.ads ticked, every write unticked. create_board and save_board_draft need mora.write.drafts, prepare_campaign_ad needs mora.write.ad_drafts for the workspace, and send_mora_feedback needs mora.write.feedback; a call without its scope answers 403 insufficient_scope.",
+    "scopeNote": "The sign-in challenge asks for mora.read only. Mora's sign-in page offers every other permission as its own line whatever the client requests: mora.read.ads ticked, every write unticked. create_board and save_board_draft need mora.write.drafts, update_board_brief needs mora.write.briefs, prepare_campaign_ad needs mora.write.ad_drafts for the workspace, and send_mora_feedback needs mora.write.feedback; a call without its scope answers 403 insufficient_scope.",
     "scopesSupported": [
       "mora.read",
       "mora.read.ads",
@@ -39,6 +39,8 @@
     "list_campaign_ads",
     "list_campaign_draft_images",
     "prepare_campaign_ad",
+    "get_board_brief",
+    "update_board_brief",
     "check_copy",
     "send_mora_feedback"
   ],
@@ -52,13 +54,14 @@
     "writeTools": [
       "create_board",
       "save_board_draft",
+      "update_board_brief",
       "prepare_campaign_ad",
       "send_mora_feedback"
     ],
-    "writesNote": "create_board and save_board_draft save boards and text briefs (mora.write.drafts). prepare_campaign_ad saves one editable Meta single-image ad draft under a kept angle, from an image the workspace confirmed as its own (mora.write.ad_drafts). All three need a connection granted to named workspaces. send_mora_feedback sends a note to Mora's team (mora.write.feedback). look_up_brand_ads adds a named brand's public ads to Mora's shared library and uses a daily allowance."
+    "writesNote": "create_board and save_board_draft save boards and text briefs (mora.write.drafts). prepare_campaign_ad saves one editable Meta single-image ad draft under a kept angle, from an image the workspace confirmed as its own (mora.write.ad_drafts). All of these save tools need a connection granted to named workspaces. update_board_brief revises a document already on a board, makes a reviewed document the working brief or changes the working brief's product, offer, end date or never-say list; it needs its own line on the sign-in page (mora.write.briefs) and a change is refused when the document was edited after it was read. send_mora_feedback sends a note to Mora's team (mora.write.feedback). look_up_brand_ads adds a named brand's public ads to Mora's shared library and uses a daily allowance."
   },
   "limitations": {
-    "writes": "Boards, text briefs and editable Meta single-image ad drafts in the person's own workspaces. Nothing is published, scheduled or spent, and no ad account is read or changed.",
+    "writes": "Boards, text briefs, revisions to a board's own documents and brief, and editable Meta single-image ad drafts in the person's own workspaces. Nothing is published, scheduled or spent, and no ad account is read or changed.",
     "apiKeys": false,
     "dynamicClientRegistration": false,
     "discoverCorpus": false,
@@ -87,5 +90,5 @@
     }
   },
   "profile": "ads",
-  "profileNote": "The plugin connects to /api/mcp?profile=ads, which lists exactly the 14 tools above and the competitor_ads prompt, with no resources. A tool the profile does not list cannot be called through it. Ad account reads are served to the separate mora-paid-ads plugin."
+  "profileNote": "The plugin connects to /api/mcp?profile=ads, which lists exactly the 16 tools above and the competitor_ads prompt, with no resources. A tool the profile does not list cannot be called through it. Ad account reads are served to the separate mora-paid-ads plugin."
 }

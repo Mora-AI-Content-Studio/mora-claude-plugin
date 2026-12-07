@@ -23,6 +23,8 @@ Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
   - `mora.read`: reading the brand, products, boards and Mora's shared ad library
   - `mora.write.drafts`: new boards and board draft documents ("Create boards and save draft briefs and
     storyboards", unticked by default)
+  - `mora.write.briefs`: revising a document already on a board and setting the working brief ("Edit board documents and
+    set the campaign brief", unticked by default)
   - `mora.write.ad_drafts`: editable Meta single-image ad drafts ("Save editable Meta ad drafts", chosen per
     workspace, unticked by default)
   - `mora.write.feedback`: telling Mora's team an answer looked wrong ("Report answers that look wrong", unticked by
