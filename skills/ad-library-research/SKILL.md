@@ -34,7 +34,7 @@ On an account with several workspaces, call `list_workspaces` and use the one th
 
 ## Longest runs
 
-With `brand`, the ads come back mixed across channels, not in run-length order, even with `sort: longest`. When the person asks which ran longest, order the returned ads by run length yourself and lead with the longest. An ad with no run length (LinkedIn often publishes no start date) goes last, with its run length given as unknown, never as zero.
+With `brand` and `sort: longest`, each channel's ads come back longest first. Lead with the ad that ran longest. An ad with no run length (LinkedIn often publishes no start date) goes last, with its run length given as unknown, never as zero.
 
 ## Report what's there
 

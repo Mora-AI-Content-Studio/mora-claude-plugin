@@ -23,7 +23,7 @@ Claude quotes what each ad says, how long it ran and whether Mora last saw it ru
 
 - **For the ad library:** a free Mora account. Nothing else.
 - **For your brand and products:** a brand set up in a Mora workspace, and a Shopify store connected in Mora for the product list.
-- **For a saved board or brief:** tick **Create boards and save draft briefs and storyboards** on Mora's sign-in screen. It starts unticked. Without it, Claude's first save asks for it, and you tick it then.
+- **For a saved board or brief:** tick **Create boards and save draft briefs and storyboards** on Mora's sign-in screen. It starts unticked. Without it, Claude's first save is refused with the line named; you reconnect Mora and tick it then. A Viewer of the workspace is not offered it.
 - **For an editable Meta ad draft:** tick **Save editable Meta ad drafts** for the workspace (it is chosen on its own; **Allow all** does not tick it), a board with an angle someone on your team kept in Mora, and an image a workspace owner or admin confirmed as your own (square or 4:5, JPEG or PNG). A board made from Claude starts with no angle, so its first save is the brief.
 
 Connecting uses no Mora credits. Mora has a free plan with no card ([pricing](https://www.mora-marketer.com/pricing)).
@@ -118,7 +118,7 @@ Mora's privacy policy: https://www.mora-marketer.com/legal/privacy-policy
 
 ## Agents
 
-In Cowork and Claude Code, the plugin adds two agents that only read and can't run commands or edit files.
+In Cowork and Claude Code, the plugin adds two agents. Neither can run commands or edit files, and both are told to only read; they are not blocked from Mora's saving tools, so a save still happens only from the main conversation, when the person asks.
 
 | Agent                   | What it does                                                                                       |
 | ----------------------- | -------------------------------------------------------------------------------------------------- |
@@ -142,7 +142,7 @@ Mora's sign-in page offers every permission as its own line, whatever scopes the
 | What you see                                 | What to do                                                           |
 | -------------------------------------------- | -------------------------------------------------------------------- |
 | No Mora tools                                | Remove the connector, add it again and start a new chat              |
-| A save asks for a permission                 | Tick that line, and any other saving line you still want, on Mora's sign-in page and select **Allow**; Claude then tries again |
+| A save asks for a permission                 | Reconnect Mora, tick that line and any other saving line you still want on Mora's sign-in page, and select **Allow**; Claude then tries again. A Viewer is not offered the saving lines |
 | A save says the workspace is unavailable     | Reconnect Mora and tick that workspace                               |
 | No products                                  | Connect your Shopify store in Mora, or tell Claude the product facts. If the note says the catalogue is withheld, the connection covers only some of the account's workspaces |
 | No angle on the board                        | Keep an angle on the board in Mora, then ask for the draft again     |

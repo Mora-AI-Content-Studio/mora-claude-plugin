@@ -11,7 +11,7 @@ claude plugin eval . --runs 1 --ablation none --trust-plugin --no-publish \
   --model claude-sonnet-5-5 --judge-model claude-haiku-5-5 -j 6 --json /tmp/mora-evals.json
 ```
 
-One case: add `--case <name>`. The three listing prompts: `--tag listing`. One full run costs about $2 at list price (25 cases, mostly 5 to 12 turns, about 10 minutes with `-j 6`); `--runs 3` about $5.80. `check_copy` is an agent mock, so it adds a few Haiku calls per copy case.
+One case: add `--case <name>`. The three listing prompts: `--tag listing`. One full run costs about $2 at list price (26 cases, mostly 5 to 12 turns, about 10 minutes with `-j 6`); `--runs 3` about $5.80. `check_copy` is an agent mock, so it adds a few Haiku calls per copy case.
 
 Results go to `evals/results/`, which git ignores.
 

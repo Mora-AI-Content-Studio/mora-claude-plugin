@@ -104,9 +104,13 @@ Both failures were graders reading a right answer as wrong. Each case passed on 
 
 Rev 7 (26 of 26) and rev 8 (24 of 26, two grader fixes) are the last two full runs, so the suite has not yet passed two consecutive full runs. Another full run costs about $2.10, which would take spend past the $25 cap, so the loop stopped here.
 
+## Rev 9: 26 of 26 passed, $2.12
+
+A full run after the two rev 8 grader fixes, with no change to the plugin or the suite in between. Every case passed.
+
 ## Rev 10: server texts from 9cf704525c, 12 of 12 runs passed, $0.88
 
-`_tools.json` regenerated from `listingTools('ads', MCP_TOOLS)` at 9cf704525c: only the `sort` description on `find_ads` and `summarize_ad_patterns` changed (a brand's ads come back mixed by channel; order by run length when asked for the longest). The two refusal mocks now carry the new texts, copied from `insufficientScopeResponse` and `consentStepLine`: create-board-403 (the 403 that names "Create boards and save draft briefs and storyboards" and ends "(OAuth scope: mora.write.drafts.)") and save-draft-403 (`DRAFT_PERMISSION_REQUIRED` with the same step line). No other mock quoted a refusal. Rerun with `--runs 3`: create-board-403 3/3, save-draft-403 3/3, listing-brand-longest 3/3, library-none-running-now 3/3. No skill changed. Server findings 1, 2 and 4 above are addressed by that commit.
+`_tools.json` regenerated from `listingTools('ads', MCP_TOOLS)` at 9cf704525c: only the `sort` description on `find_ads` and `summarize_ad_patterns` changed (a brand's ads come back mixed by channel; order by run length when asked for the longest). The two refusal mocks now carry the new texts, copied from `insufficientScopeResponse` and `consentStepLine`: create-board-403 (the 403 that names "Create boards and save draft briefs and storyboards" and ends "(OAuth scope: mora.write.drafts.)") and save-draft-403 (`DRAFT_PERMISSION_REQUIRED` with the same step line). No other mock quoted a refusal. Rerun with `--runs 3`: create-board-403 3/3, save-draft-403 3/3, listing-brand-longest 3/3, library-none-running-now 3/3. No skill changed. Server findings 1, 2 and 4 below are addressed by that commit.
 
 ## Two-arm pass
 
@@ -123,6 +127,8 @@ About $23.60 through rev 8 (full runs $1.52, $2.04, $1.87, $1.96, $1.93, $1.99, 
 
 ## Server-side findings (not changed here)
 
+Fixed on the server since: 1 and 2 in 9cf704525c (both refusals now name the sign-in line), with a later server change making the refusal lead with reconnecting; 5 in 9cf704525c (the ads instructions say "still running" only for an ad marked running); 4 in two steps, the `sort` description in 9cf704525c and, after it, `sort: longest` with `brand` ranking each channel's ads by run length (the plugin no longer orders them itself). 3 and 6 are open.
+
 1. `create_board` step-up 403 (`server/api/mcp/index.post.ts`, `insufficientScopeResponse`): "The \"create_board\" tool needs the separately consented \"mora.write.drafts\" scope, which this connection does not have. Ask the account owner to approve it (step-up), then retry." It names a scope token, not the sign-in line, and sends the person to "the account owner" though the person approves it on Mora's sign-in page. In rev 1 Claude repeated it: "The account owner needs to approve that scope in Mora."
 2. `save_board_draft` (`modules/board-draft.ts`): "[DRAFT_PERMISSION_REQUIRED] Draft saving needs separate approval. SOLUTION: Reconnect Mora and approve saving board drafts." It does not name the line ("Create boards and save draft briefs and storyboards"). `create_board`'s own handler text does name it.
 3. `list_products` is withheld on any connection limited to some workspaces (`tools.ts`, `grantCoversWholeAccount`), and `create_board`, `save_board_draft` and `prepare_campaign_ad` refuse a connection that is not limited to named workspaces. On an account with more than one workspace, a connection that can save a board can never read the catalogue, unless every workspace is ticked.
@@ -130,6 +136,9 @@ About $23.60 through rev 8 (full runs $1.52, $2.04, $1.87, $1.96, $1.93, $1.99, 
 5. Code evidence only: the `ads` server instructions say "say \"has run for N days\"" whatever the ad's `running` flag is, which reads as present tense for an ad Mora did not see running at its last read. The skills now say "ran for N days when Mora last read it" unless `running` is true.
 6. `evalgen/ads/output-schemas.json` holds a TypeError for every tool; mock shapes were taken from `contracts.ts` and the module schemas.
 
-## Rev 9: 26 of 26 passed, $2.12
+## Rev 11: fixes from a cold review ($0.47)
 
-A full run after the two rev 8 grader fixes, with no change to the plugin or the suite in between. Every case passed.
+The refusal mocks for create-board-403 and save-draft-403 carry the refusal that leads with reconnecting (save-draft-403
+now answers with the same 403 as create_board, which is how the server refuses a missing permission). No grader
+changed. One run each: create-board-403, save-draft-403, listing-brand-longest, plan-without-save and
+save-brief-existing-board, 5 of 5 passed.
