@@ -37,7 +37,7 @@
       },
       "visualReading": {
         "status": "read",
-        "note": "What the ad looks like, read from its picture or video.",
+        "note": "decode stored for this ad.",
         "picture": "Kraft coffee bag on a doorstep beside a folded newspaper",
         "angle": "freshness_proof",
         "angleFrom": "decode",
@@ -76,7 +76,7 @@
       "reading": null,
       "visualReading": {
         "status": "not_read",
-        "note": "Nothing about this ad's picture or video is stored yet. Do not describe how it looks.",
+        "note": "No reading of this ad is stored yet. Do not describe its picture; open it in Mora to read it.",
         "picture": null,
         "angle": null,
         "angleFrom": null,
@@ -110,7 +110,7 @@
       "reading": null,
       "visualReading": {
         "status": "words_only",
-        "note": "Only the ad's words are stored; its picture was not read. Do not describe how it looks.",
+        "note": "A reading of the ad text is stored, but nothing about its picture. Do not describe the picture.",
         "picture": null,
         "angle": null,
         "angleFrom": null,

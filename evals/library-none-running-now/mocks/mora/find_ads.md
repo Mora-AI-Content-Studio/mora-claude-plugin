@@ -27,7 +27,7 @@
       "reading": null,
       "visualReading": {
         "status": "not_read",
-        "note": "Nothing about this ad's picture or video is stored yet. Do not describe how it looks.",
+        "note": "No reading of this ad is stored yet. Do not describe its picture; open it in Mora to read it.",
         "picture": null,
         "angle": null,
         "angleFrom": null,
@@ -61,7 +61,7 @@
       "reading": null,
       "visualReading": {
         "status": "not_read",
-        "note": "Nothing about this ad's picture or video is stored yet. Do not describe how it looks.",
+        "note": "No reading of this ad is stored yet. Do not describe its picture; open it in Mora to read it.",
         "picture": null,
         "angle": null,
         "angleFrom": null,
@@ -95,7 +95,7 @@
       "reading": null,
       "visualReading": {
         "status": "not_read",
-        "note": "Nothing about this ad's picture or video is stored yet. Do not describe how it looks.",
+        "note": "No reading of this ad is stored yet. Do not describe its picture; open it in Mora to read it.",
         "picture": null,
         "angle": null,
         "angleFrom": null,
@@ -129,7 +129,7 @@
       "reading": null,
       "visualReading": {
         "status": "not_read",
-        "note": "Nothing about this ad's picture or video is stored yet. Do not describe how it looks.",
+        "note": "No reading of this ad is stored yet. Do not describe its picture; open it in Mora to read it.",
         "picture": null,
         "angle": null,
         "angleFrom": null,

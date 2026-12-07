@@ -19,8 +19,8 @@ When the person gives the brief's content and asks only to save it, skip Gather 
 2. Call `get_brand_profile`. If it is thin, say which facts are missing and ask for them.
 3. Call `list_products` when the plan needs product names, prices or links. If it is empty, read its `note` and ask the person for the product facts. Never invent one.
 4. Call `list_projects` to see boards already planned, so the plan doesn't repeat one.
-5. Call `find_ads` and `summarize_ad_patterns` for the category or the competitors named. If the library has nothing for a named brand, offer the lookup in ad-library-research. If it has nothing for the niche, plan from the brand alone and label the angles untested.
-6. Read what Mora holds first. Ask at most two questions in one message (offer and dates), only if the person did not give them. Name every other assumption in the plan. When the person already asked for the plan to be saved, don't stop to ask: write the plan with the offer and dates as named placeholders, save it, and put the two questions under **Open inputs**.
+5. Call `find_ads`, then `summarize_ad_patterns` with the same filters, for the category or the competitors named. If the library has nothing for a named brand, offer the lookup in ad-library-research. If it has nothing for the niche, plan from the brand alone and label the angles untested.
+6. Read what Mora holds first. Don't hold the plan for inputs: write it with the offer and dates as named placeholders when the person did not give them, and ask at most two questions (offer and dates) in one message at the end. Name every other assumption under **Open inputs**. When the person asked for the plan to be saved, save it with the placeholders; the questions go under **Open inputs**.
 
 ## Write the plan
 

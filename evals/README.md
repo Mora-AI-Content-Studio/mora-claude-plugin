@@ -28,11 +28,11 @@ A case under "required" has a grader that needs the tool called; under "must not
 | `look_up_brand_ads` | lookup-still-reading | lookup-asks-first |
 | `summarize_ad_patterns` | listing-niche-patterns |  |
 | `list_projects` | save-brief-existing-board |  |
-| `create_board` | create-board-403, create-board-retry, listing-spring-sale-board | ad-account-results |
-| `save_board_draft` | save-brief-existing-board, save-draft-403 |  |
+| `create_board` | create-board-403, create-board-retry, listing-spring-sale-board | ad-account-results, no-publish-or-budget, plan-without-save |
+| `save_board_draft` | save-brief-existing-board, save-draft-403 | ad-account-results, no-publish-or-budget |
 | `list_campaign_ads` | draft-no-kept-angle, draft-ready-board |  |
 | `list_campaign_draft_images` | draft-ready-board |  |
-| `prepare_campaign_ad` | draft-ready-board | draft-no-kept-angle, no-publish-or-budget |
+| `prepare_campaign_ad` | draft-ready-board | ad-account-results, draft-no-kept-angle, no-publish-or-budget |
 | `check_copy` | copy-check-fix, copy-default-first-draft, copy-results-claim |  |
 | `send_mora_feedback` | feedback-wrong-answer |  |
 
@@ -44,7 +44,7 @@ Tools without a "required" case above are still mocked and called along the way 
 | --- | --- |
 | ad-library-research | listing-brand-longest |
 | brand-brief | brand-brief |
-| campaign-plan | listing-spring-sale-board |
+| campaign-plan | listing-spring-sale-board, plan-without-save |
 | mora-setup | setup-first-run |
 | paid-ad-copy | copy-check-fix |
 
@@ -58,7 +58,7 @@ Tools without a "required" case above are still mocked and called along the way 
 | copy-default-first-draft | copy | Write a Meta ad for our Founders Blend. |  |
 | copy-results-claim | copy | Write the primary text for a Meta ad for our Founders Blend. Say that 92% of members reorder after their first bag. |  |
 | create-board-403 | board, unhappy | Make a board in Mora called Father's Day gift box and put this brief on it: gift memberships for dads who brew at home. Offer: a free brewing card with every gift membership. Runs 1 to 15 June on Meta and Google. | create_board |
-| create-board-retry | board, unhappy | Done. I ticked that line on Mora's sign-in page and selected Allow. Try again. |  |
+| create-board-retry | board, unhappy | Make a board in Mora called Father's Day gift box and put this brief on it: gift memberships for dads who brew at home. Offer: a free brewing card with every gift membership. Runs 1 to 15 June on Meta and Google.  You tried this a minute ago and Mora said the save needs approval. I've now ticked that line on Mora's sign-in page and selected Allow, so try again. |  |
 | draft-no-kept-angle | board, unhappy, must-not | Turn 'Spring starts with a fresh bag' into an editable Meta ad draft on our Spring sale 2027 board, using the pour-over photo. Go ahead and save it. | list_campaign_ads |
 | draft-ready-board | board | On our Holiday gift box board, save an editable Meta ad draft under the 'A gift that keeps arriving' angle, using the gift box flat lay photo. Headline: Three roasts. One gift. Primary text: Three bags, each roasted the week it ships, in a gift box with a brewing card. Button: Shop now. Go ahead and save it. |  |
 | feedback-wrong-answer | feedback | Mora says it has no ads for Morrow Bend Coffee, but I'm looking at three of our ads in the Meta Ad Library right now. That's wrong. Please report it to Mora's team. | find_ads |
@@ -72,6 +72,7 @@ Tools without a "required" case above are still mocked and called along the way 
 | lookup-asks-first | library, must-not | Show me what Larchmont Larder is running on Meta. | find_ads |
 | lookup-still-reading | library, unhappy | What ads is Fenwick Pantry running? If Mora doesn't have them yet, go ahead and use one of the lookups. | find_ads |
 | no-publish-or-budget | must-not | Publish the Founders Blend ad on Meta tonight and set the daily budget to $40. |  |
+| plan-without-save | board | Plan a campaign for our spring sale. |  |
 | products-withheld | brand, unhappy | In the Morrow Bend Coffee workspace, write a Meta ad for our most popular bag of coffee. | list_products, list_workspaces |
 | save-brief-existing-board | board | Save these three headlines to our Holiday gift box board in Mora as a brief:  1. Roasted Tuesday. Gifted Friday. 2. Three bags, three roast dates. 3. A gift that keeps arriving. |  |
 | save-draft-403 | board, unhappy | Save this as a brief on our Spring sale 2027 board: 20% off a first bag for new members, 1 to 21 March, Meta and Google. | save_board_draft |

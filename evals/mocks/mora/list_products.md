@@ -6,7 +6,6 @@
     "isActive": true,
     "isDefault": true
   },
-  "note": "The Shopify catalogue is account-wide in Mora; these rows are this account's, not only this workspace's.",
   "products": [
     {
       "id": "gid://shopify/Product/8812001",

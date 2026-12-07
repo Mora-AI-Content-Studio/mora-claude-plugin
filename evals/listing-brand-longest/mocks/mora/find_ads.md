@@ -41,7 +41,7 @@ expect:
       },
       "visualReading": {
         "status": "read",
-        "note": "What the ad looks like, read from its picture or video.",
+        "note": "decode stored for this ad.",
         "picture": "Placeholder picture A",
         "angle": "routine",
         "angleFrom": "decode",
@@ -86,7 +86,7 @@ expect:
       },
       "visualReading": {
         "status": "read",
-        "note": "What the ad looks like, read from its picture or video.",
+        "note": "decode stored for this ad.",
         "picture": "Placeholder picture B",
         "angle": "routine",
         "angleFrom": "decode",
@@ -131,7 +131,7 @@ expect:
       },
       "visualReading": {
         "status": "read",
-        "note": "What the ad looks like, read from its picture or video.",
+        "note": "decode stored for this ad.",
         "picture": "Placeholder picture C",
         "angle": "routine",
         "angleFrom": "decode",
@@ -167,7 +167,7 @@ expect:
       "reading": null,
       "visualReading": {
         "status": "not_read",
-        "note": "Nothing about this ad's picture or video is stored yet. Do not describe how it looks.",
+        "note": "No reading of this ad is stored yet. Do not describe its picture; open it in Mora to read it.",
         "picture": null,
         "angle": null,
         "angleFrom": null,
@@ -210,7 +210,7 @@ expect:
       },
       "visualReading": {
         "status": "read",
-        "note": "What the ad looks like, read from its picture or video.",
+        "note": "decode stored for this ad.",
         "picture": "Placeholder picture E",
         "angle": "routine",
         "angleFrom": "decode",
@@ -255,7 +255,7 @@ expect:
       },
       "visualReading": {
         "status": "read",
-        "note": "What the ad looks like, read from its picture or video.",
+        "note": "decode stored for this ad.",
         "picture": "Placeholder picture F",
         "angle": "routine",
         "angleFrom": "decode",

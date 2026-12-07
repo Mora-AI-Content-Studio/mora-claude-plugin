@@ -8,5 +8,5 @@ expect:
 {
   "status": "sent",
   "feedback_id": "fb_20261207_3k9q",
-  "message": "Sent to Mora's team. Thank you; they read every note."
+  "message": "Mora's team has the report. Nothing in the workspace changed. Tell the person it was sent; do not promise a fix or a reply."
 }
