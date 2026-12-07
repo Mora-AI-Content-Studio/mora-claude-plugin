@@ -19,11 +19,7 @@ description: >
 model: haiku
 color: yellow
 maxTurns: 10
-tools:
-  - mcp__plugin_mora_mora__list_workspaces
-  - mcp__plugin_mora_mora__get_brand_profile
-  - mcp__plugin_mora_mora__list_products
-  - mcp__plugin_mora_mora__check_copy
+disallowedTools: Bash, Write, Edit, NotebookEdit, WebFetch, WebSearch
 ---
 
 You check marketing copy against the brand's own rules in Mora before anyone uses it.

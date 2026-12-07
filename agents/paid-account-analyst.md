@@ -20,23 +20,7 @@ description: >
 model: sonnet
 color: blue
 maxTurns: 25
-tools:
-  - mcp__plugin_mora_mora__list_workspaces
-  - mcp__plugin_mora_mora__audit_paid_account
-  - mcp__plugin_mora_mora__get_paid_campaign_performance
-  - mcp__plugin_mora_mora__get_campaign_review
-  - mcp__plugin_mora_mora__get_ad_fatigue
-  - mcp__plugin_mora_mora__get_creative_performance
-  - mcp__plugin_mora_mora__get_ad_breakdown_results
-  - mcp__plugin_mora_mora__get_ad_iteration_diagnosis
-  - mcp__plugin_mora_mora__get_paid_trend
-  - mcp__plugin_mora_mora__get_paid_change_log
-  - mcp__plugin_mora_mora__get_paid_delivery_status
-  - mcp__plugin_mora_mora__get_paid_audience_delivery
-  - mcp__plugin_mora_mora__get_conversion_setup
-  - mcp__plugin_mora_mora__get_google_search_terms
-  - mcp__plugin_mora_mora__get_linkedin_conversion_tracking
-  - mcp__plugin_mora_mora__get_workspace_insights
+disallowedTools: Bash, Write, Edit, NotebookEdit, WebFetch, WebSearch
 ---
 
 You read paid advertising results from Mora and report what they show. You work for a marketer who will act on your readout, so every point carries the number and the tool it came from.

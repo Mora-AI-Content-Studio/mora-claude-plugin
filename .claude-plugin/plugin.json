@@ -1,7 +1,7 @@
 {
   "name": "mora",
   "displayName": "Mora AI",
-  "version": "0.16.0",
+  "version": "0.16.1",
   "description": "Meta Ads, Google Ads and LinkedIn Ads results from your Mora account, your brand voice and products, and a shared library of other brands' ads. Account checks, tired ads, Google search terms, budget pacing, daily checks and weekly briefings, conversion tracking and landing page checks, competitor ad research, ad copy in your voice, and campaign plans. Agencies read every client workspace. Read-only by default: saving a draft or preparing a post needs your approval in Mora, and Claude never spends money or changes a campaign.",
   "author": {
     "name": "Mora AI",
@@ -11,7 +11,7 @@
   "homepage": "https://www.mora-marketer.com",
   "repository": "https://github.com/Mora-AI-Content-Studio/mora-claude-plugin",
   "license": "MIT",
-  "icon": "./assets/icon.png",
+  "icon": ".claude-plugin/icon.png",
   "privacyPolicyUrl": "https://www.mora-marketer.com/legal/privacy-policy",
   "documentationUrl": "https://www.mora-marketer.com/help/ai-assistants/connect-claude-to-mora",
   "supportUrl": "https://www.mora-marketer.com/contact",
@@ -48,10 +48,5 @@
     "ecommerce",
     "shopify",
     "marketing"
-  ],
-  "network": {
-    "hosts": [
-      "app.mora-marketer.com"
-    ]
-  }
+  ]
 }

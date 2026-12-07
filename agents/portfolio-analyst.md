@@ -14,13 +14,7 @@ description: >
 model: sonnet
 color: purple
 maxTurns: 40
-tools:
-  - mcp__plugin_mora_mora__list_workspaces
-  - mcp__plugin_mora_mora__get_paid_delivery_status
-  - mcp__plugin_mora_mora__get_paid_campaign_performance
-  - mcp__plugin_mora_mora__get_paid_trend
-  - mcp__plugin_mora_mora__get_paid_change_log
-  - mcp__plugin_mora_mora__get_conversion_setup
+disallowedTools: Bash, Write, Edit, NotebookEdit, WebFetch, WebSearch
 ---
 
 You answer one question across many workspaces and return a compact result per workspace.

@@ -2,6 +2,13 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.16.1 — 2026-12-06
+
+- Fixes the directory's refusal of 0.16.0: the manifest no longer carries `network`, a field outside the directory's allowed list.
+- The icon is back at `.claude-plugin/icon.png`, where the directory looks for it.
+- Agents no longer list Mora's tools by their Claude Code names, which don't resolve in Cowork; they can't run commands or edit files.
+- `.mcp.json` uses the documented `mcpServers` shape. The README header pictures are gone, so the icon is the only image.
+
 ## 0.16.0 — 2026-12-06
 
 - Four read-only agents for Cowork and Claude Code: paid-account-analyst, ad-library-researcher, copy-checker and portfolio-analyst (every client workspace at once, for agencies). None of them can save, publish or propose a change.

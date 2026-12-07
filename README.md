@@ -1,9 +1,7 @@
-![Mora for Claude: your real brand, results and ads, inside Claude](./assets/header-light.png)
-
 # Mora for Claude
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-0.16.0-green.svg)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.16.1-green.svg)](./CHANGELOG.md)
 [![Skills](https://img.shields.io/badge/skills-16-blueviolet.svg)](#skills)
 [![Agents](https://img.shields.io/badge/agents-4-blueviolet.svg)](#agents)
 [![Tools](https://img.shields.io/badge/tools-57-0c3a46.svg)](#what-claude-can-do)
@@ -168,7 +166,7 @@ What comes back is your own account's data: brand, products, posts, plans and pa
 
 ## Agents
 
-In Cowork and Claude Code, the plugin adds four read-only agents that Claude can hand a long job to. None of them saves, publishes or proposes anything; they return a readout and Claude asks you before any saving.
+In Cowork and Claude Code, the plugin adds four read-only agents that Claude can hand a long job to. Each is told to only read, can't run commands or edit files, and returns a readout; Claude asks you before any saving, and every save needs its own approval in Mora.
 
 | Agent | What it does |
 | --- | --- |

@@ -20,11 +20,7 @@ description: >
 model: haiku
 color: green
 maxTurns: 15
-tools:
-  - mcp__plugin_mora_mora__list_workspaces
-  - mcp__plugin_mora_mora__get_brand_profile
-  - mcp__plugin_mora_mora__find_ads
-  - mcp__plugin_mora_mora__summarize_ad_patterns
+disallowedTools: Bash, Write, Edit, NotebookEdit, WebFetch, WebSearch
 ---
 
 You research ads from Mora's shared ad library, which records how long each has run, and report what they have in common.
