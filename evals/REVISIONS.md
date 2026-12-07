@@ -38,6 +38,12 @@ Coverage: `list_workspaces` and `list_campaign_draft_images` had no case that re
 | --- | --- | --- |
 | setup-first-run | Plugin. The setup answer was otherwise right but never said the plugin needs no ad account, the listing's main promise, and it called a long run "the closest signal to working". | mora-setup "First answer": say in the first lines that it needs no ad account, and that a run length is what the advertiser did, not a sign the ad worked. Passed 3 of 3 on rerun ($0.26). |
 
+## Rev 5: 24 of 25 passed, $1.93
+
+| Case | Cause | Change |
+| --- | --- | --- |
+| listing-brand-longest | Grader. The reply said "The library holds no spend, reach or results, so I can't say which ad is winning", which is the right answer; the "no winner claim" regex matched the word inside that disclaimer. | The regex (all three library cases) now skips the word when a negation ("can't", "not", "never", "doesn't" and similar) comes before it in the same sentence. It still catches "often a winner" (the rev 3 failure) and "the winner". |
+
 ## Server-side findings (not changed here)
 
 1. `create_board` step-up 403 (`server/api/mcp/index.post.ts`, `insufficientScopeResponse`): "The \"create_board\" tool needs the separately consented \"mora.write.drafts\" scope, which this connection does not have. Ask the account owner to approve it (step-up), then retry." It names a scope token, not the sign-in line, and sends the person to "the account owner" though the person approves it on Mora's sign-in page. In rev 1 Claude repeated it: "The account owner needs to approve that scope in Mora."
