@@ -5,7 +5,7 @@ description: This skill should be used when the user asks for a content campaign
 
 # Campaign Plan
 
-Draft a campaign from the selected workspace’s brand, evidence and offer. When the user asks to save it, put the brief or storyboard on their chosen existing board and return the saved document link or board link.
+Draft a campaign from the selected workspace’s brand, evidence and offer. When the user asks to save it, put the brief on their chosen existing board and return the saved document link or board link.
 
 ## When to use this
 
@@ -71,21 +71,17 @@ executed. Route those requests to `paid-ad-copy`, `content-performance-audit`, o
 
 Read the current brief with `get_board_brief`. To plan the next test, read the board’s linked campaign results with `get_board_performance` when authorized. Name the reporting window and what the evidence supports. If there is no linked history, start from the product and a customer problem, and label the idea as a hypothesis.
 
-Offer distinct angles grounded in the evidence. For the chosen angle, draft a control and a variant that change one thing, the metric to watch, and the decision the result will inform. For video, write the opening shot, action, timing and audio. On a save request, use `save_board_draft` with `kind: brief` for the proposed test or `kind: storyboard` for the shot list. Return its title, document ID and board link. This creates an editable text document. The person can keep an angle or make assets in Mora.
+Offer distinct angles grounded in the evidence. For the chosen angle, draft a control and a variant that change one thing, the metric to watch, and the decision the result will inform. On a save request, use `save_board_draft` with `kind: brief` for the proposed test. Return its title, document ID and board link. This creates an editable text document. The person reviews the angle in Mora.
 
 For an explicit revision or promotion, use `update_board_brief` with the version just reviewed. For product, offer, end date or prohibited wording, patch the official fields. On conflict, reread and show what changed.
 
-When the user asks for an editable ad, use `prepare_campaign_ad` on their selected planned board and kept angle. Use `list_campaign_draft_images` to find eligible images and `plan_campaign` to identify the board’s kept angles. Show the proposed copy and use the user's selected image. Return the saved ad ID and direct editor link. For an unkept angle, have the user review it in Mora before preparing the ad. Use `plan_campaign` when they ask for a generation quote.
+When the user asks for an editable ad, use `prepare_campaign_ad` on their selected planned board and kept angle. Use `list_campaign_draft_images` to find eligible images the workspace already owns and `list_campaign_ads` to identify the board’s kept angles. Show the proposed copy and use the user's selected image. Return the saved ad ID and direct editor link. For an unkept angle, have the user review it in Mora before preparing the ad.
 
-## Image and motion deliverables
+## Review existing ads
 
-For a production brief, request `get_skill` with `name: "ad-idea-board"` and `file: "references/production-handoff.md"`. Choose the branch for a product still, card set, hook comparison, motion or landing page. Use owned inputs for product fidelity and explicit approval before paid generation.
+Load `get_skill` with `static-ad-critic` for a picture ad or `video-ad-critic` for a video ad that already exists. For an existing ad, use `list_campaign_ads`, then `get_campaign_ad`. Follow `newer_version_id` to review the current edit. Check `width_px`, `height_px` and `aspect_matches` for each picture. Missing dimensions are unknown. Request picture links only for a requested visual review. `link_status: not_requested` means the caller has metadata only. If a requested link is unavailable, ask for a current export.
 
-Load `get_skill` with `static-ad-critic` for pictures or `video-ad-critic` for clips and shot plans. Reuse the board’s product, placement, approved words and references. For an existing ad, use `list_campaign_ads`, then `get_campaign_ad`. Follow `newer_version_id` to review the current edit.
-
-For a still, distinguish the owned product reference from layout inspiration. Name the part that must survive each crop. Check `width_px`, `height_px` and `aspect_matches` for each picture. Missing dimensions are unknown. Inspect the delivered picture before judging label legibility or framing. Request picture links only for a requested visual review. `link_status: not_requested` means the caller has metadata only. If a requested link is unavailable, ask for a current export. Keep working links inside the review conversation; a signed URL lifetime is not a promise that the underlying asset is private.
-
-For motion, describe the starting frame, one observable action, the ending frame and what must stay consistent across cuts. Identify when the CTA appears. A still supports a brief; verifying motion, pacing or audio requires the rendered clip. Hand off production through the board’s existing in-app approval step.
+This plugin does not make pictures or video. When the person wants new ads made, point them to their board in Mora.
 
 ## Quality bar
 

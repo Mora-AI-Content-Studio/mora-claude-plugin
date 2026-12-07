@@ -1,6 +1,6 @@
 {
   "name": "mora",
-  "version": "0.15.2",
+  "version": "0.15.3",
   "description": "Plan Meta, Google and LinkedIn ads from your Mora brand, ad library and campaign results, then save editable drafts to review in Mora.",
   "author": {
     "name": "Mora AI",
@@ -26,7 +26,7 @@
   "mcpServers": {
     "mora": {
       "type": "http",
-      "url": "https://app.mora-marketer.com/api/mcp"
+      "url": "https://app.mora-marketer.com/api/mcp?profile=directory"
     }
   },
   "interface": {

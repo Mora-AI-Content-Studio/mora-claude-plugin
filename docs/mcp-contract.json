@@ -18,10 +18,10 @@
       "mora.write.briefs",
       "mora.write.post_drafts",
       "mora.write.feedback",
-      "mora.write.video_plans",
       "mora.write.ad_drafts",
       "mora.publish.linkedin",
-      "mora.propose.ad_changes"
+      "mora.propose.ad_changes",
+      "mora.publish.social"
     ],
     "stepUpScope": "mora.read.ads",
     "accessToken": "opaque_bearer"
@@ -56,7 +56,6 @@
     "list_workspaces",
     "list_campaign_ads",
     "get_campaign_ad",
-    "plan_campaign",
     "list_campaign_draft_images",
     "prepare_campaign_ad",
     "save_board_draft",
@@ -67,7 +66,10 @@
     "get_linkedin_post_receipt",
     "prepare_linkedin_publication",
     "submit_approved_linkedin_publication",
-    "plan_video_remake",
+    "check_social_post",
+    "list_calendar_posts",
+    "prepare_social_post",
+    "get_social_post_approval",
     "create_board",
     "get_campaign_review",
     "get_ad_fatigue",
@@ -76,7 +78,6 @@
     "get_ad_iteration_diagnosis",
     "propose_campaign_change",
     "send_mora_feedback",
-    "list_ad_templates",
     "check_site_tracking",
     "check_landing_page",
     "check_copy",
@@ -104,7 +105,7 @@
       "prepare_linkedin_post",
       "prepare_linkedin_publication",
       "submit_approved_linkedin_publication",
-      "plan_video_remake",
+      "prepare_social_post",
       "create_board",
       "propose_campaign_change",
       "send_mora_feedback"
@@ -139,5 +140,7 @@
     "blockedByDesign": {
       "windsurf": "Windsurf's remote MCP support is API-key only as of this writing; this server has no API-key program, OAuth only"
     }
-  }
+  },
+  "profile": "directory",
+  "profileNote": "The plugin connects to /api/mcp?profile=directory, which lists the default tools except the three that price or plan making ads. Ads are made in Mora's app."
 }

@@ -62,7 +62,7 @@ voice, and performance claims with the account's own evidence.
 
 ## Variants of an approved ad
 
-If the user wants a headline or hook test, start from the approved version. For a static headline test, keep the image, offer, CTA and placement fixed. For a video hook test, change the opening beat and keep the body, offer and closing CTA fixed. Write down the one intended change so the operator can compare the resulting ads.
+If the user wants a headline or hook test, start from the approved version. For a static headline test, keep the image, offer, CTA and placement fixed. Write down the one intended change so the operator can compare the resulting ads.
 
 For localization, preserve the approved product, offer, price, units and claim. A new market or currency needs its own authorized offer. Adapt the words for the audience, then check text fit in the delivered crop. In a voiceover or captioned clip, check reading time and alignment with the proof on screen. Identify changes that require brand approval. If only copy is available, return the candidate words and name the placement or timing checks still to run.
 

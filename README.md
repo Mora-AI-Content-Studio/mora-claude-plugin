@@ -11,10 +11,10 @@
 # Mora for Claude
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-0.15.2-green.svg)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.15.3-green.svg)](./CHANGELOG.md)
 [![Skills](https://img.shields.io/badge/skills-8-blueviolet.svg)](#skills)
-[![Tools](https://img.shields.io/badge/tools-56-0c3a46.svg)](#what-claude-can-do)
-[![Setup guide](https://img.shields.io/badge/setup%20guide-help%20center-0c3a46.svg)](https://www.mora-marketer.com/help/connections/connect-claude)
+[![Tools](https://img.shields.io/badge/tools-57-0c3a46.svg)](#what-claude-can-do)
+[![Setup guide](https://img.shields.io/badge/setup%20guide-help%20center-0c3a46.svg)](https://www.mora-marketer.com/help/ai-assistants/connect-claude-to-mora)
 
 Claude reads your real brand, posts and ad results from [Mora](https://www.mora-marketer.com), so it plans and writes ads from facts instead of guesses. It covers Meta, Google and LinkedIn. You can also approve one exact LinkedIn text post for delivery. Connecting is free.
 
@@ -34,10 +34,10 @@ The first time Claude uses Mora, your browser opens Mora's sign-in and approval 
 
 ### Connector only
 
-**[Add Mora to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Mora&connectorUrl=https%3A%2F%2Fapp.mora-marketer.com%2Fapi%2Fmcp)** fills in the name and address. By hand: **Customize** > **Connectors** > **Add custom connector**, name it Mora and paste:
+**[Add Mora to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Mora&connectorUrl=https%3A%2F%2Fapp.mora-marketer.com%2Fapi%2Fmcp%3Fprofile%3Ddirectory)** fills in the name and address. By hand: **Customize** > **Connectors** > **Add custom connector**, name it Mora and paste:
 
 ```text
-https://app.mora-marketer.com/api/mcp
+https://app.mora-marketer.com/api/mcp?profile=directory
 ```
 
 On Team and Enterprise plans an owner adds the connector first.
@@ -69,7 +69,7 @@ On Mora's approval screen, tick the workspaces Claude may use. Ad results and ea
 | "What is my brand voice, and what do we sell?" | A brand in Mora |
 | "Which posts did best last month?" | Posts in Mora |
 | "How is my marketing doing right now?" | Posts, and ad accounts for paid results |
-| "Save this storyboard as a draft on my board." | A campaign board and draft-save approval |
+| "Save this test brief as a draft on my board." | A campaign board and draft-save approval |
 
 ## Skills
 
@@ -86,16 +86,17 @@ On Mora's approval screen, tick the workspaces Claude may use. Ad results and ea
 
 ## What Claude can do
 
-The server lists 56 tools: 46 reads and 10 that need their own approval. Six save drafts, boards or plans, two publish a LinkedIn post you approved in Mora, one proposes a campaign change that waits for an owner's approval in Mora, and one sends feedback to Mora's team.
+The plugin's connection lists 57 tools: 47 reads and 10 that need their own approval. Five save drafts or boards, two publish a LinkedIn post you approved in Mora, one schedules an Instagram or LinkedIn picture post you approve in Mora, one proposes a campaign change that waits for an owner's approval in Mora, and one sends feedback to Mora's team.
 
 | Area | Tools |
 | --- | --- |
 | Brand and workspaces | `get_brand_profile`, `list_workspaces`, `check_copy` |
 | Products and audiences | `list_products`, `list_audiences`, `list_content_angles` |
 | Posts and plans | `list_posts`, `list_projects`, `get_brief_workspace`, `list_brief_runs`, `get_post_performance`, `get_revenue_attribution` |
-| Campaign boards | `create_board`, `list_campaign_ads`, `get_campaign_ad`, `list_campaign_draft_images`, `prepare_campaign_ad`, `list_ad_templates`, `plan_campaign`, `plan_video_remake` |
+| Campaign boards | `create_board`, `list_campaign_ads`, `get_campaign_ad`, `list_campaign_draft_images`, `prepare_campaign_ad` |
 | Board documents | `get_board_brief`, `save_board_draft`, `update_board_brief`, `get_board_performance` |
 | LinkedIn posts | `prepare_linkedin_post`, `prepare_linkedin_publication`, `submit_approved_linkedin_publication`, `get_linkedin_post_receipt` |
+| Picture posts and calendar | `check_social_post`, `prepare_social_post`, `get_social_post_approval`, `list_calendar_posts` |
 | Site checks | `check_site_tracking`, `check_landing_page` |
 | Paid results | `get_campaign_review`, `get_ad_fatigue`, `get_ad_breakdown_results`, `get_paid_change_log`, `get_ad_iteration_diagnosis`, `propose_campaign_change`, `get_paid_campaign_performance`, `get_workspace_insights`, `get_paid_delivery_status`, `get_paid_trend`, `get_paid_audience_delivery`, `get_creative_performance`, `get_google_search_terms`, `get_conversion_setup`, `audit_paid_account` |
 | LinkedIn Ads | `get_linkedin_conversion_tracking`, `get_linkedin_campaign_setup`, `list_linkedin_matched_audiences`, `estimate_linkedin_audience` |
@@ -104,23 +105,23 @@ The server lists 56 tools: 46 reads and 10 that need their own approval. Six sav
 
 Prompts: `product_hunt_launch_week`, `first_maker_comment`, `write_like_what_worked`, `marketing_performance_overview`, `marketing_diagnosis`. Resource: `mora://brand/voice`.
 
-Try asking: “Use my board brief and linked campaign results to suggest three angles for the next test. Show the evidence for each, then save the angle I choose as an editable test brief.” For a video concept, ask for a shot-by-shot storyboard on the same board. A saved brief or storyboard is a text document you can reopen and revise in Mora.
+Try asking: “Use my board brief and linked campaign results to suggest three angles for the next test. Show the evidence for each, then save the angle I choose as an editable test brief.” A saved brief is a text document you can reopen and revise in Mora.
 
 ### Saving, and what stays in Mora
 
 - `prepare_campaign_ad` saves an editable Meta single-image ad under a kept angle on a planned campaign board. Choose the board, angle and eligible image, then open the returned editor link to edit the headline and primary text. The CTA is stored with the draft. It requires `mora.write.ad_drafts`. The receipt identifies a local draft. Provider delivery and campaign budget use their own workflows.
-- `save_board_draft` adds a text brief or storyboard to a board you can edit.
+- `save_board_draft` adds a text brief to a board you can edit.
 - `update_board_brief` revises a board document or makes it the working brief. An out-of-date version is refused. Changes to the approved product, offer, end date or never-say list go in the structured brief details.
 - `prepare_linkedin_post` saves your exact words as an unscheduled draft. You choose **Schedule** or **Post now** in Mora.
 - To publish from Claude or Codex, grant `mora.publish.linkedin` for the selected workspace. Ask the assistant to prepare publication of an existing personal LinkedIn text draft. Open the Mora approval link, check the exact words, profile, public visibility and immediate timing, and approve. Return to the assistant to submit the approval ID. Use the delivery receipt to check the result. Future scheduling, media, and organization pages use the native editor.
 
 - `create_board` makes an empty campaign board in a workspace you chose, with an optional first draft brief. It uses `mora.write.drafts`.
-- `plan_video_remake` plans your own version of a video ad from Mora's library on a board and returns its price. It spends no credits and uses `mora.write.video_plans`.
 - `propose_campaign_change` proposes stopping a campaign Mora made, or switching one of its ads off, with the evidence. Nothing changes in the ad account until the owner or an admin approves it in Mora. It uses `mora.propose.ad_changes`.
 - `send_mora_feedback` tells Mora's team that an answer looked wrong. Emails and phone numbers are removed first. It uses `mora.write.feedback`.
+- `prepare_social_post` prepares one Instagram or LinkedIn picture post or carousel, from pictures already in Mora, for a set time. It is scheduled only when the person approves it in Mora. It uses `mora.publish.social`. `check_social_post` checks a post against each network's rules and changes nothing.
 - `look_up_brand_ads` fetches a named brand's current ads into Mora's shared library when it holds none, at most three a day.
 
-`plan_campaign` and `plan_video_remake` price a make; you press **Make** in Mora. No tool spends money in an ad account.
+This plugin does not make pictures or video. New ads are made in Mora's app. No tool spends money in an ad account.
 
 ## Works with
 
@@ -156,6 +157,6 @@ This requests workspace reads. To save a board draft, run `codex mcp login mora 
 
 ## More
 
-[Setup guide](https://www.mora-marketer.com/help/connections/connect-claude) · [Connection page](https://www.mora-marketer.com/developers/mcp) · [Architecture](docs/mcp-architecture.md) · [Typed results](docs/mcp-typed-results.md) · [Contract](docs/mcp-contract.json) · [Server card](https://app.mora-marketer.com/.well-known/mcp/server-card.json) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+[Setup guide](https://www.mora-marketer.com/help/ai-assistants/connect-claude-to-mora) · [Connection page](https://www.mora-marketer.com/developers/mcp) · [Architecture](docs/mcp-architecture.md) · [Typed results](docs/mcp-typed-results.md) · [Contract](docs/mcp-contract.json) · [Server card](https://app.mora-marketer.com/.well-known/mcp/server-card.json) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 This repository (https://github.com/Mora-AI-Content-Studio/mora-claude-plugin) holds the connector settings and skills. The server runs inside Mora and is not published here. MIT licensed.

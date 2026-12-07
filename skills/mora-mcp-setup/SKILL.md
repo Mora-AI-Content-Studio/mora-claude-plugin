@@ -16,7 +16,7 @@ Default access reads the selected workspace. Only specially entitled knowledge w
 
 ## First workspace
 
-For customer instructions, use [Connect Claude to Mora](https://www.mora-marketer.com/help/connections/connect-claude). The [connection page](https://www.mora-marketer.com/developers/mcp) has the copyable URL and commands.
+For customer instructions, use [Connect Claude to Mora](https://www.mora-marketer.com/help/ai-assistants/connect-claude-to-mora). The [connection page](https://www.mora-marketer.com/developers/mcp) has the copyable URL and commands.
 
 For Claude web, use Settings → Connectors → Add custom connector, paste `https://app.mora-marketer.com/api/mcp`, and choose Connect. For Claude Code, use the plugin. A new owner chooses **Create workspace and continue**, then **Allow**. Brand setup and a payment card are optional for this first connection. An invited teammate needs an existing workspace grant and can choose **Check again** after the owner grants access. Start with a shared-library search such as “Find ads for a coffee brand” if the workspace has no connected data.
 
@@ -46,15 +46,15 @@ To work a brief, use `get_board_brief` → `save_board_draft` or `update_board_b
 
 For immediate publication of a public, text-only post to the author’s personal profile, use `prepare_linkedin_publication`. Show the native approval link. After the author approves the exact post on Mora, submit only its approval ID with `submit_approved_linkedin_publication`. If delivery is pending or unknown, inspect `get_linkedin_post_receipt` before taking any further action. Use the editor for scheduled, organization, and media posts.
 
-For an editable Meta feed ad, find the board and kept angle with `list_projects` and `plan_campaign`. Use `list_campaign_draft_images` to choose an eligible owned image. With `mora.write.ad_drafts` use `prepare_campaign_ad`, keep the request key for retries, and return its editor URL. Open **Change the words** to edit the headline and primary text. Saving on the board leaves paid-plan slots untouched.
+For an editable Meta feed ad, find the board and kept angle with `list_projects` and `list_campaign_ads`. Use `list_campaign_draft_images` to choose an image the workspace already owns. With `mora.write.ad_drafts` use `prepare_campaign_ad`, keep the request key for retries, and return its editor URL. Open **Change the words** to edit the headline and primary text. Saving on the board leaves paid-plan slots untouched.
 
 ## Review campaign media
 
-Load `get_skill` with `static-ad-critic` for a finished picture or `video-ad-critic` for a clip or motion brief. Start with the current board ad and inspect each requested placement. The campaign-plan skill covers the handoff to the board’s approval step.
+Load `get_skill` with `static-ad-critic` for a finished picture or `video-ad-critic` for a finished video. Start with the current board ad and inspect each requested placement. This connection does not make pictures or video; new ads are made in Mora.
 
 ## Tools
 
-Campaign and site tools include `list_campaign_ads`, `get_campaign_ad`, `plan_campaign`, `list_ad_templates`, `check_site_tracking` and `check_landing_page`. Planning returns the price and a link to approve generation in Mora.
+Campaign and site tools include `list_campaign_ads`, `get_campaign_ad`, `check_site_tracking` and `check_landing_page`.
 
 | Tool                               | Use it to                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -98,6 +98,10 @@ full schema, instead of reading the full catalog up front:
 - Proposing a change: `propose_campaign_change` proposes stopping a campaign Mora made or switching one of its
   ads off, with cited evidence. It needs `mora.propose.ad_changes` (owner or admin). Nothing changes in the ad
   account until the owner or an admin approves it in Mora; never report it as done.
+- Picture posts: `check_social_post` checks an Instagram or LinkedIn picture post or carousel against the network's
+  rules and changes nothing. `prepare_social_post` (needs `mora.publish.social`) prepares one for a set time from pictures
+  already in Mora and returns the approval link; it is scheduled only when the person approves it in Mora. Check it with
+  `get_social_post_approval`. `list_calendar_posts` lists what is scheduled or published in a date range.
 - Feedback: when a Mora answer looks wrong, `send_mora_feedback` tells Mora's team (needs `mora.write.feedback`;
   contact details are removed).
 - Knowledge library and drafts: `search_sources`, `read_source`, `list_sources`, `verify_draft`, `review_draft`
@@ -116,9 +120,9 @@ with a human reviewing every step.
 
 ### Board documents
 
-`save_board_draft` saves a new text brief or storyboard to an existing board after separate `mora.write.drafts` consent and a current author check. Identical requests are idempotent. The receipt identifies the board and saved document. The official campaign brief is promoted separately in Mora.
+`save_board_draft` saves a new text brief to an existing board after separate `mora.write.drafts` consent and a current author check. Identical requests are idempotent. The receipt identifies the board and saved document. The official campaign brief is promoted separately in Mora.
 
-`create_board` makes a new, empty campaign board in a workspace the person chose, with an optional first draft brief, under `mora.write.drafts`. `plan_video_remake` plans the person's own version of a library video ad on a board and returns the price; it needs `mora.write.video_plans` and spends no credits. The person presses **Make** in Mora.
+`create_board` makes a new, empty campaign board in a workspace the person chose, with an optional first draft brief, under `mora.write.drafts`.
 
 ## Resource: `mora://brand/voice`
 
