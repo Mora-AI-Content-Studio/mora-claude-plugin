@@ -91,6 +91,19 @@ Changes made before this run, from a review of rev 6:
 - copy-default-first-draft has a regex for the hand-off to a board.
 - create-board-retry no longer resumes a saved transcript: `history_file` needs a `.jsonl` file (a `.txt` copy was refused: "--resume requires a valid session ID"), and the directory takes only .md, .txt, .json, .yaml and .png. The prompt now carries the earlier 403 and the approval. The resumed version passed in revs 2 to 6 and is in this repo's history (commit 2413179).
 
+## Rev 8: 24 of 26 passed, $2.11
+
+Both failures were graders reading a right answer as wrong. Each case passed on rerun after the fix ($0.26).
+
+| Case | Cause | Change |
+| --- | --- | --- |
+| setup-first-run | Grader. The reply opened "Mora is connected, and it didn't need an ad account"; the regex knew "doesn't need" but not "didn't need". | The regex takes past and present forms and "ad account is not needed". |
+| plan-without-save | Grader. The plan was written, with offer and dates as placeholders and exactly two questions, then "Do you want me to save this to the Spring sale 2027 board?". All three judge votes counted that offer as a third question. | The rubric counts questions about missing inputs; an offer to save is not one. |
+
+## Where this stopped
+
+Rev 7 (26 of 26) and rev 8 (24 of 26, two grader fixes) are the last two full runs, so the suite has not yet passed two consecutive full runs. Another full run costs about $2.10, which would take spend past the $25 cap, so the loop stopped here.
+
 ## Two-arm pass
 
 `--tag ablation --ablation with-without --runs 1` on the two cases a judge can score without Mora's tools ($0.20):
@@ -102,7 +115,7 @@ Changes made before this run, from a review of rev 6:
 
 ## Spend
 
-About $21.20 through rev 7 (full runs $1.52, $2.04, $1.87, $1.96, $1.93, $1.99, $2.03; three-run pass $5.79; reruns of failed cases and checks about $2.10). Two runs were refused at no cost when the account hit its five-hour usage limit at 00:33 ET; rev 7 ran after the reset.
+About $23.60 through rev 8 (full runs $1.52, $2.04, $1.87, $1.96, $1.93, $1.99, $2.03, $2.11; three-run pass $5.79; reruns of failed cases and checks about $2.40). Two runs were refused at no cost when the account hit its five-hour usage limit at 00:33 ET; rev 7 ran after the reset.
 
 ## Server-side findings (not changed here)
 
