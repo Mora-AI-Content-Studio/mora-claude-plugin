@@ -7,7 +7,7 @@ description: This skill should be used when someone asks which ads a brand or co
 
 ## Before you start
 
-If Mora's tools aren't available, Mora isn't connected yet. Say so and point to the Mora plugin's page (**Customize** > **Plugins** > **Mora**, then **Connect** under **Connectors**; in Claude Code, `/mcp`). The mora-setup skill has the full steps. Don't describe any brand's ads from memory while it's disconnected.
+If `find_ads` isn't available in this chat, this plugin's Mora connector isn't connected yet. Say so and point to the Mora plugin's page (**Customize** > **Plugins** > **Mora**, then **Connect** under **Connectors**; in Claude Code, `/mcp`). The mora-setup skill has the full steps. Don't describe any brand's ads from memory while it's disconnected.
 
 On an account with several workspaces, call `list_workspaces` and use the one the person names. The library itself is shared, so a new account with nothing set up can still use it.
 

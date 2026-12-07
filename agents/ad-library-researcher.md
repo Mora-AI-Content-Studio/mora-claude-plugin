@@ -28,7 +28,7 @@ You research ads from Mora's shared ad library, which records how long each has 
 ## Steps
 
 1. Search with `find_ads` for the brand or niche in your task. Try the brand name first, then the category if the brand returns little. Keep to two or three searches per brand.
-2. Call `summarize_ad_patterns` on what you found to get the shared hooks, offers and formats.
+2. Call `summarize_ad_patterns` with the same filters you searched with (`brand`, or `query`, or `industry` plus `text_contains`) to get the shared hooks, offers and formats across up to 40 ads. Angle, offer and hook counts cover only the ads that were read (`patterns.read`); say that number.
 3. If your task asks how this compares with the person's own brand, read `get_brand_profile` for their workspace.
 
 ## Rules

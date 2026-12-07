@@ -11,7 +11,7 @@ Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 1. Check the server card, the `?profile=ads` tool list and OAuth metadata.
 2. Update `README.md`, the relevant skill, `docs/mcp-architecture.md`, and `docs/mcp-contract.json` together
    when the public contract changes.
-   Keep the current safety boundary (reading, boards and briefs, Meta ad drafts and feedback asked for at sign-in, only for the workspaces approved, account-scoped) explicit when changing auth or
+   Keep the current safety boundary (reading by default; boards and briefs, Meta ad drafts and feedback each ticked by the person on Mora's sign-in page; only for the workspaces approved; account-scoped) explicit when changing auth or
    capability documentation.
 3. The contract check runs daily from Mora's product repository against this repository's `master`.
    The Claude directory accepts no scripts here, so it lives there. Mora maintainers run it before a release.

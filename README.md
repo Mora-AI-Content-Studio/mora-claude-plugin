@@ -15,14 +15,16 @@ Find the ads brands are running now on Meta, Google, LinkedIn and TikTok, in wor
 - "What do the long-running ads for coffee subscription brands have in common?"
 - "Plan a campaign for our spring sale and save the brief to a new board in Mora."
 
+The third saves to your Mora workspace, so it needs **Create boards and save draft briefs and storyboards** ticked on Mora's sign-in page (see [Install](#install)); if it isn't, Claude's save asks for it and tries again once you tick it.
+
 Claude quotes what each ad says and how long it has run. The library holds no spend or results for any ad, so Claude reports how long an ad has run, not how well it did.
 
 ## What it needs
 
 - **For the ad library:** a free Mora account. Nothing else.
 - **For your brand and products:** a brand set up in a Mora workspace, and a Shopify store connected in Mora for the product list.
-- **For a saved brief:** the board permission on Mora's sign-in screen, for the workspaces you tick.
-- **For an editable Meta ad draft:** a board with an angle someone on your team kept in Mora, and an image a workspace owner or admin confirmed as your own (square or 4:5, JPEG or PNG). A board made from Claude starts with no angle, so its first save is the brief.
+- **For a saved board or brief:** tick **Create boards and save draft briefs and storyboards** on Mora's sign-in screen. It starts unticked. Without it, Claude's first save asks for it, and you tick it then.
+- **For an editable Meta ad draft:** tick **Save editable Meta ad drafts** for the workspace (it is chosen on its own; **Allow all** does not tick it), a board with an angle someone on your team kept in Mora, and an image a workspace owner or admin confirmed as your own (square or 4:5, JPEG or PNG). A board made from Claude starts with no angle, so its first save is the brief.
 
 Connecting uses no Mora credits. Mora has a free plan with no card ([pricing](https://www.mora-marketer.com/pricing)).
 
@@ -42,7 +44,7 @@ In Claude Code on its own:
 claude plugin install mora-mora-ai-content-studio@anthropic-plugin-directory
 ```
 
-Then open Mora's plugin page (**Customize** > **Plugins** > **Mora**) and select **Connect** under **Connectors**. Sign in or create a Mora account, tick the workspaces Claude may use, and select **Allow**. A new account can create its first workspace there.
+Then open Mora's plugin page (**Customize** > **Plugins** > **Mora**) and select **Connect** under **Connectors**. Sign in or create a Mora account (a new account can create its first workspace there). With several workspaces, tick the ones Claude may use and select **Continue**. On **Review access**, every saving line starts unticked: to save a campaign brief to a board, tick **Create boards and save draft briefs and storyboards**; for Meta ad drafts, also tick **Save editable Meta ad drafts**. **Also read ad reporting** is ticked by default; this plugin does not use it, so you may untick it. Then select **Allow**.
 
 ### Connector only
 
@@ -98,7 +100,7 @@ Prompt: `competitor_ads`.
 - `look_up_brand_ads` reads a named brand's current Meta, Google and LinkedIn ads into Mora's shared library when it holds none. It uses a daily allowance, and Claude asks first.
 - `create_board` makes a board, with an optional first brief. `save_board_draft` adds a brief to a board that exists. Each save is a new editable document.
 - `prepare_campaign_ad` saves one editable Meta single-image ad under a kept angle, and returns a link to the editor in Mora.
-- `send_mora_feedback` tells Mora's team that an answer looked wrong. Emails and phone numbers are removed first.
+- `send_mora_feedback` tells Mora's team that an answer looked wrong. Emails and phone numbers are removed first. It needs the **Report answers that look wrong** line on the sign-in page.
 
 ## Data
 
@@ -130,16 +132,19 @@ The same repository is also a Codex plugin, with the same skills and server.
 ```bash
 codex plugin marketplace add Mora-AI-Content-Studio/mora-claude-plugin
 codex plugin add mora@mora
-codex mcp login mora --scopes mora.read,mora.write.drafts,mora.write.ad_drafts,mora.write.feedback
+codex mcp login mora
 ```
+
+Mora's sign-in page offers every permission as its own line, whatever scopes the app asks for, so tick the saving lines there as above.
 
 ## If something goes wrong
 
 | What you see                                 | What to do                                                           |
 | -------------------------------------------- | -------------------------------------------------------------------- |
 | No Mora tools                                | Remove the connector, add it again and start a new chat              |
-| A save says it needs approval or a workspace | Reconnect Mora and tick the workspace and the saving permission      |
-| No products                                  | Connect your Shopify store in Mora, or tell Claude the product facts |
+| A save asks for a permission                 | Tick the line Mora's sign-in page shows and select **Allow**; Claude then tries again |
+| A save says the workspace is unavailable     | Reconnect Mora and tick that workspace                               |
+| No products                                  | Connect your Shopify store in Mora, or tell Claude the product facts. If the note says the catalogue is withheld, the connection covers only some of the account's workspaces |
 | No angle on the board                        | Keep an angle on the board in Mora, then ask for the draft again     |
 
 ## More

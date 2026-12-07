@@ -1,6 +1,6 @@
 ---
 name: mora-setup
-description: This skill should be used when someone asks how to connect Claude to Mora, why Mora's tools are missing, what the Mora plugin can do, or what to try first. It covers sign-in, the workspace and saving approvals, a first answer from the ad library, and what to do when the workspace has no brand, products or boards yet. It also says plainly what this plugin does not do, such as reading ad account results.
+description: This skill should be used when someone asks how to connect Claude to Mora AI, why Mora's ad library, brand or board tools are missing, what the Mora AI plugin can do, or what to try first. It covers sign-in, which lines to tick so Claude can save a board, a brief or a Meta ad draft, a first answer from the ad library, and what to do when the workspace has no brand, products or boards yet. It also says plainly what this plugin does not do, such as reading ad account results, which is the separate Mora for Paid Ads plugin.
 ---
 
 # Connect Mora
@@ -9,22 +9,36 @@ Mora turns ads that brands run now into a campaign of on-brand ad drafts for Met
 
 ## If Mora isn't connected yet
 
-When no Mora tools are available (`list_workspaces` is missing), say so in one line and give the step for their app:
+When `find_ads` is not available in the chat, this plugin's connector is not connected. (`list_workspaces` alone does not prove it: the separate Mora for Paid Ads plugin has that tool too.) Say so in one line and give the step for their app:
 
 - **Claude on the web, Desktop or Cowork:** open **Customize** > **Plugins** > **Mora** and select **Connect** under **Connectors**. Install the plugin from Claude's plugin directory first if it isn't there.
 - **Claude Code:** run `/mcp`, select the Mora server and authenticate.
 
-Mora's sign-in opens in the browser. Someone with no account creates one for free and picks **Create workspace and continue**, ticks the workspaces Claude may use and selects **Allow**. No API key or token is ever pasted.
-
 Never describe a brand's ads, products or voice from memory while Mora is disconnected. General help is fine when labelled as not from Mora.
 
-## What the approval covers
+## Walk the person through Mora's sign-in
 
-The sign-in asks once for reading, for saving boards and briefs, for saving editable Meta ad drafts, and for sending Mora's team a note when an answer looks wrong. Saving works only in the workspaces the person ticked. If a save answers with a permission or workspace error, tell the person to reconnect Mora and tick the workspace and the saving permission, then stop.
+Mora's sign-in opens in the browser. No API key or token is ever pasted.
+
+1. Sign in, or create a free account. A new account selects **Create workspace and continue**.
+2. **Choose workspaces:** with one workspace, Mora uses it without asking. With several, tick each brand Claude may use and select **Continue**. Claude cannot see a workspace left unticked.
+3. **Review access:** reading the brand, products, boards and the ad library is always included. Every saving line starts unticked, so tick what the person's job needs:
+   - To save a campaign plan or brief to a board (for example "Plan a campaign for our spring sale and save the brief to a new board in Mora"): tick **Create boards and save draft briefs and storyboards**.
+   - To save an editable Meta ad draft: also tick **Save editable Meta ad drafts**. It sits on its own below the other lines, **Allow all** does not tick it, and changing the workspace choice clears it.
+   - To let Claude tell Mora's team when an answer looks wrong: tick **Report answers that look wrong**.
+   - **Also read ad reporting** is ticked by default. This plugin does not read ad accounts, so the person may untick it.
+   - With a workspace marked **View only** selected, the saving lines are not offered: saving needs an owner, admin or editor.
+4. Select **Allow**.
+
+## When a save asks for permission
+
+If `create_board`, `save_board_draft`, `prepare_campaign_ad` or `send_mora_feedback` answers with a 403 that asks for a permission, that is not a failure. Mora's sign-in opens again: the person ticks the line named above for that job (it starts unticked again, and with several workspaces they tick the workspace too), selects **Allow**, and then Claude retries the same call once with the same inputs.
+
+If a save says the workspace or board is unavailable to this connection, the workspace was not ticked at sign-in. The person reconnects Mora (remove and connect again) and ticks it.
 
 ## First answer
 
-1. Call `list_workspaces`. With more than one, ask which brand to use and keep to it.
+1. Call `list_workspaces`. With more than one, ask which brand to use and keep to it. Every save needs its `workspace_id`.
 2. Answer something useful straight away from the ad library, which needs nothing set up: `find_ads` for a brand or niche the person named, or `summarize_ad_patterns` for what a category runs. If a named brand has no ads in the library, offer the lookup in ad-library-research, which uses a daily allowance and waits for the person's yes.
 3. Then say in one line each what the workspace holds:
    - `get_brand_profile`: thin or empty means brand setup isn't finished in Mora.
@@ -33,23 +47,23 @@ The sign-in asks once for reading, for saving boards and briefs, for saving edit
 4. Offer three next questions that fit:
    - Nothing set up: "What ads is [brand] running right now, and which have run longest?" or "What do the long-running ads for [niche] brands have in common?"
    - A brand in Mora: "Give me our brand brief." or "Write five Meta headlines for [product] in our voice."
-   - Ready to plan: "Plan a campaign for our spring sale and save the brief to a new board in Mora."
+   - Ready to plan: "Plan a campaign for our spring sale and save the brief to a new board in Mora." Say before it runs that saving needs the **Create boards and save draft briefs and storyboards** line.
 
 The other skills: ad-library-research, brand-brief, campaign-plan and paid-ad-copy. The server also offers the prompt `competitor_ads`.
 
 ## What this plugin does not do
 
-- It does not read ad account results, spend, delivery, audiences or tracking. Mora has a separate plugin for that, `mora-paid-ads`.
+- It does not read ad account results, spend, delivery, audiences or tracking. Mora has a separate plugin for that, Mora for Paid Ads (`mora-paid-ads`).
 - It does not make pictures or video, publish, schedule, change a campaign or spend money. Ads are made and published in Mora.
 - It does not read or post organic social posts.
-- It cannot add an angle to a board. A board made from Claude has no kept angle, so an editable ad draft waits until a person keeps one in Mora.
+- It cannot add an angle to a board. A board made from Claude has no kept angle, so an editable ad draft waits until a person keeps one on the board in Mora.
 
 ## Troubleshooting
 
 - **Tools missing:** follow "If Mora isn't connected yet". The address is `https://app.mora-marketer.com/api/mcp?profile=ads`.
 - **Everything empty:** the account may be new, or they signed in to a different Mora account. Ask which one.
 - **A tool error:** read the message back; it says what to do.
-- **An answer looks wrong:** with the person's agreement, call `send_mora_feedback` with what was expected and what came back.
+- **An answer looks wrong:** with the person's agreement, call `send_mora_feedback` with the tool name, what was expected and what came back. It needs the **Report answers that look wrong** line.
 - **Removing access:** remove the connector in Claude. For a full reset, email support@mora-marketer.com.
 
 Setup guide: https://www.mora-marketer.com/help/ai-assistants/connect-claude-to-mora

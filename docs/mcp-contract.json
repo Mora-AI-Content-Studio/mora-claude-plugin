@@ -8,7 +8,8 @@
     "flow": "authorization_code",
     "clientIdentification": "client_id_metadata_document",
     "pkce": "S256",
-    "scope": "mora.read mora.write.drafts mora.write.ad_drafts mora.write.feedback",
+    "scope": "mora.read",
+    "scopeNote": "The sign-in challenge asks for mora.read only. Mora's sign-in page offers every other permission as its own line whatever the client requests: mora.read.ads ticked, every write unticked. create_board and save_board_draft need mora.write.drafts, prepare_campaign_ad needs mora.write.ad_drafts for the workspace, and send_mora_feedback needs mora.write.feedback; a call without its scope answers 403 insufficient_scope.",
     "scopesSupported": [
       "mora.read",
       "mora.read.ads",

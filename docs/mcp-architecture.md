@@ -78,7 +78,7 @@ sequenceDiagram
     R-->>C: authorization server location
     C->>A: authorization_code request<br/>client_id = CIMD https:// URL, PKCE S256
     A->>A: fetch and validate the client's CIMD document<br/>(no /register endpoint)
-    A->>U: consent screen (reading, boards and briefs, Meta ad drafts, feedback)
+    A->>U: consent screen (reading included; each saving line unticked)
     U-->>A: approve, for the workspaces ticked
     A-->>C: opaque OAuth bearer token
     C->>M: POST JSON-RPC /api/mcp?profile=ads (Bearer token on every request)
@@ -86,8 +86,12 @@ sequenceDiagram
     M-->>C: result, scoped to the consenting account
 ```
 
-The `ads` profile asks for `mora.read`, `mora.write.drafts`, `mora.write.ad_drafts` and `mora.write.feedback` when
-the client connects, so no later step-up is needed. A client that cannot present a CIMD `client_id` (one that only
+The server's sign-in challenge asks for `mora.read` only. Mora's sign-in page offers every other permission as its
+own line whatever the client asked for: ad reporting ticked, each write unticked. So a person who wants Claude to save
+a board or brief ticks "Create boards and save draft briefs and storyboards", and for a Meta ad draft also "Save
+editable Meta ad drafts" for that workspace. A write tool called without its scope answers with a 403
+`insufficient_scope` naming it; the client opens the sign-in page again, the person ticks the line, and the client
+retries. A client that cannot present a CIMD `client_id` (one that only
 implements Dynamic Client Registration) fails before any tool is called.
 
 The client discovers the flow from:

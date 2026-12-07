@@ -7,11 +7,11 @@ description: This skill should be used when someone asks for ad copy for Meta, G
 
 ## Before you start
 
-If Mora's tools aren't available, Mora isn't connected yet. Say so and point to the Mora plugin's page (**Customize** > **Plugins** > **Mora**, then **Connect** under **Connectors**; in Claude Code, `/mcp`). The mora-setup skill has the full steps. Don't invent brand facts while it's disconnected.
+If `find_ads` isn't available in this chat, this plugin's Mora connector isn't connected yet. Say so and point to the Mora plugin's page (**Customize** > **Plugins** > **Mora**, then **Connect** under **Connectors**; in Claude Code, `/mcp`). The mora-setup skill has the full steps. Don't invent brand facts while it's disconnected.
 
 ## Gather
 
-1. On an account with several workspaces, call `list_workspaces` and use the one the person names.
+1. Call `list_workspaces`. On an account with several, use the one the person names. Keep its `workspace_id` for any save.
 2. Call `get_brand_profile`. Follow its voice; a `voice_canon` comes first.
 3. If the copy names a product, call `list_products` with a narrow `search`. If it is empty, read its `note` and ask the person for the product name, price and link. Never invent a product, price, discount or claim.
 4. For hooks, call `find_ads` and `summarize_ad_patterns` for the category or named competitors. Borrow structure, never wording. If the library has nothing relevant, say so and write from the brand alone.
@@ -37,9 +37,10 @@ Run `check_copy` on each variant before showing it and show each as **Pass**, **
 ## Save, when asked
 
 1. Show the exact text and the board. Ask once.
-2. **Several variants:** save them as one brief. On an existing board (from `list_projects`), call `save_board_draft` with `kind: brief`. With no board, call `create_board` with `brief_title` and `brief_markdown`. Share the `board_url`.
-3. **One editable Meta ad:** call `list_campaign_ads` on the board and read `angles`, and `list_campaign_draft_images` for the image. If the board has no kept angle, say a person adds one on the board in Mora first. If no image is listed, say a workspace owner or admin must confirm a square or 4:5 JPEG or PNG as the brand's own in Mora. With both, call `prepare_campaign_ad` with the chosen angle, image, headline, body, call to action and a new `request_key`, and share the `editor_url`. After a timeout, retry once with the same key and inputs.
-4. On a permission or workspace error, tell the person to reconnect Mora and tick the workspace and the saving permission. Don't retry.
+2. **Several variants:** save them as one brief. On an existing board (from `list_projects`), call `save_board_draft` with `board_id`, `kind: brief`, a `title` and the `markdown`. With no board, call `create_board` with `workspace_id`, a `name`, `brief_title` and `brief_markdown`. Share the `board_url`. This needs the **Create boards and save draft briefs and storyboards** line on Mora's sign-in page, which starts unticked.
+3. **One editable Meta ad:** call `list_campaign_ads` on the board and read `angles`, and `list_campaign_draft_images` with the `workspace_id` for the image. If the board has no kept angle (a board made from Claude has none), say a person keeps one on the board in Mora first, and stop there. If no image is listed, say a workspace owner or admin must confirm a square or 4:5 JPEG or PNG as the brand's own in Mora. With both, call `prepare_campaign_ad` with `workspace_id`, `board_id`, `angle_id`, `media_id`, `headline`, `body`, `cta` (a Meta call to action such as Learn more) and a new `request_key`, and share the `editor_url`. After a timeout, retry once with the same key and inputs. This needs the **Save editable Meta ad drafts** line for that workspace; **Allow all** does not tick it.
+4. **A 403 asking for permission** is not a failure: the line for that save was not ticked. Mora's sign-in opens again; the person ticks it (and, with several workspaces, the workspace) and selects **Allow**. Then retry the same call once with the same inputs.
+5. **The workspace or board is unavailable to this connection:** the workspace was not ticked at sign-in. The person reconnects Mora and ticks it. Don't retry until they have.
 
 Never say an ad was published or scheduled. The draft is a Meta single-image ad; Google and LinkedIn copy stays in the brief.
 

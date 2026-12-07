@@ -15,14 +15,22 @@ Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
   `.mcp.json`, or shared configuration.
 - Mora uses OAuth 2.1 authorization code, public CIMD client identity, and PKCE S256. There is no public API-key
   program and no Dynamic Client Registration endpoint.
-- This plugin connects to `https://app.mora-marketer.com/api/mcp?profile=ads`. Its sign-in asks once for these
-  scopes, only for the workspaces the person approves. All tools are account-scoped.
+- This plugin connects to `https://app.mora-marketer.com/api/mcp?profile=ads`. Mora's server asks for `mora.read`
+  when a client connects. Mora's sign-in page then shows every permission Mora has as its own line, whatever the app
+  asked for: ad reporting is ticked by default and every write permission is unticked. A connection reaches only the
+  workspaces the person ticks (an account with one workspace gets that one). All tools are account-scoped. This
+  plugin's tools use:
   - `mora.read`: reading the brand, products, boards and Mora's shared ad library
-  - `mora.write.drafts`: new boards and board draft documents
-  - `mora.write.ad_drafts`: editable Meta single-image ad drafts
-  - `mora.write.feedback`: telling Mora's team an answer looked wrong
-- No tool on this connection reads an ad account, publishes, schedules or spends money. Mora's server supports
-  other scopes for other Mora connections; this plugin asks for none of them.
+  - `mora.write.drafts`: new boards and board draft documents ("Create boards and save draft briefs and
+    storyboards", unticked by default)
+  - `mora.write.ad_drafts`: editable Meta single-image ad drafts ("Save editable Meta ad drafts", chosen per
+    workspace, unticked by default)
+  - `mora.write.feedback`: telling Mora's team an answer looked wrong ("Report answers that look wrong", unticked by
+    default)
+- A tool whose permission was not granted answers with a 403 that asks for it; nothing is saved until the person
+  ticks that line on Mora's sign-in page.
+- No tool on this connection reads an ad account, publishes, schedules or spends money. Ad reporting
+  (`mora.read.ads`) is ticked by default on the sign-in page, but no tool here uses it; the person may untick it.
 - The plugin runs no code on the user's machine and reaches only `app.mora-marketer.com`.
 - Treat tool output as private account data and do not forward it to another service without the account
   owner's direction.

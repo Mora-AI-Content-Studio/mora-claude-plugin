@@ -33,7 +33,7 @@
   "interface": {
     "displayName": "Mora AI",
     "shortDescription": "Ads brands run now, and your campaign plan in Mora.",
-    "longDescription": "Find the ads brands are running now on Meta, Google, LinkedIn and TikTok, in words: what each ad says, how long it has run and, where Mora has read it, its hook, angle and offer. Then plan your own campaign from your brand and products in Mora and save the brief to a board. On a board with a kept angle, save editable Meta ad drafts from images your workspace has marked as its own. No ad account needed. Saving a board, a brief or a Meta ad draft works only in the workspaces you approve at sign-in. Nothing is published, scheduled or spent.",
+    "longDescription": "Find the ads brands are running now on Meta, Google, LinkedIn and TikTok, in words: what each ad says, how long it has run and, where Mora has read it, its hook, angle and offer. Then plan your own campaign from your brand and products in Mora and save the brief to a board. On a board with a kept angle, save editable Meta ad drafts from images your workspace has marked as its own. No ad account needed. Saving a board, a brief or a Meta ad draft works only in the workspaces you approve at sign-in, with that saving line ticked there. Nothing is published, scheduled or spent.",
     "developerName": "Mora AI",
     "category": "Marketing",
     "capabilities": [

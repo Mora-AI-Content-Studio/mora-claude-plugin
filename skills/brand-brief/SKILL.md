@@ -7,7 +7,7 @@ description: This skill should be used when someone asks what their brand sells,
 
 ## Before you start
 
-If Mora's tools aren't available, Mora isn't connected yet. Say so and point to the Mora plugin's page (**Customize** > **Plugins** > **Mora**, then **Connect** under **Connectors**; in Claude Code, `/mcp`). The mora-setup skill has the full steps. Don't invent brand facts while it's disconnected.
+If `find_ads` isn't available in this chat, this plugin's Mora connector isn't connected yet. Say so and point to the Mora plugin's page (**Customize** > **Plugins** > **Mora**, then **Connect** under **Connectors**; in Claude Code, `/mcp`). The mora-setup skill has the full steps. Don't invent brand facts while it's disconnected.
 
 The brief is the deliverable: a short, factual summary the person can paste into an email, a doc or another prompt. Every fact in it comes from Mora.
 
