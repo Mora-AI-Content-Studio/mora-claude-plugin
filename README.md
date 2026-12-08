@@ -1,5 +1,7 @@
 # Mora AI - Ad Library
 
+[![Mora AI MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/io.github.Mora-AI-Content-Studio/mora/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Mora-AI-Content-Studio/mora)
+
 See what ads other brands run on Meta, Google and LinkedIn, then plan your own from what works.
 
 Claude searches Mora's library of other brands' ads and reads each one in words: its text, how long it ran and, where Mora has read it, its hook, angle and offer. Then it writes copy in your brand's voice from your products in Mora, plans a campaign and saves the brief to a board in Mora, where the pictures are made.
