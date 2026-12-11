@@ -1,4 +1,4 @@
-# Mora AI - Ad Library: tools and data
+# Mora: tools and data
 
 The detail behind the [README](../README.md): what each step needs, every skill, tool and agent, what is sent where, Codex, and fixes.
 
