@@ -6,6 +6,7 @@
 [![Agents](https://img.shields.io/badge/agents-4-blueviolet.svg)](#agents)
 [![Tools](https://img.shields.io/badge/tools-57-0c3a46.svg)](#what-claude-can-do)
 [![Setup guide](https://img.shields.io/badge/setup%20guide-help%20center-0c3a46.svg)](https://www.mora-marketer.com/help/ai-assistants/connect-claude-to-mora)
+[![Mora AI MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/io.github.Mora-AI-Content-Studio/mora/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Mora-AI-Content-Studio/mora)
 
 Ask Claude what your competitors are running, why your ads cost more this month, or for new hooks in your own voice. Mora gives Claude your real brand, the results from your Meta, Google and LinkedIn ad accounts, and a shared library of other brands' ads, so the answers come from facts instead of guesses.
 
