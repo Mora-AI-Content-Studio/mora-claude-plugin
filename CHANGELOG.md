@@ -2,6 +2,16 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.16.4 — 2026-12-14
+
+- Install from Mora AI's plugin marketplace, `Mora-AI-Content-Studio/mora-plugins` (`/plugin install mora@mora-ai`), which serves the newest version; Claude's directory is the second route. The setup skill gives both.
+- The README is shorter, in the shape of a skill repo: what to ask, install, the 16 skills with links, what Claude can change and what it sends. The tool list, every kind of saving, where data goes, the agents, client support, Codex and troubleshooting moved to `docs/tools-and-data.md`.
+- The Codex manifest's version matches the Claude manifest again.
+
+## 0.16.3 — 2026-12-11
+
+- Name, display name and author match the live 0.7.0 listing, so Claude's directory can accept the update.
+
 ## 0.16.2 — 2026-12-06
 
 - Fixes the refusal of 0.16.1: no text file names a bundled image's path any more. Only the manifest's icon field points at the icon.
