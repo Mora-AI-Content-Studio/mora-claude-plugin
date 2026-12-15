@@ -4,7 +4,7 @@ The reference behind the [README](../README.md): every tool the plugin's connect
 
 ## What Claude can do
 
-The plugin's connection (`/api/mcp?profile=directory`) lists 57 tools: Mora's full server except the tools that plan pictures and video. Most read; one ad-library lookup spends a daily allowance (`look_up_brand_ads`), and 10 need their own approval. Five save drafts or boards, two publish a LinkedIn post you approved in Mora, one schedules an Instagram or LinkedIn picture post you approve in Mora, one proposes a campaign change that waits for an owner's approval in Mora, and one sends feedback to Mora's team.
+The plugin's connection (`/api/mcp?profile=directory`) lists 60 tools: Mora's full server except the tools that plan pictures and video. Most read; one ad-library lookup spends a daily allowance (`look_up_brand_ads`), and 10 need their own approval. Five save drafts or boards, two publish a LinkedIn post you approved in Mora, one schedules an Instagram or LinkedIn picture post you approve in Mora, one proposes a campaign change that waits for an owner's approval in Mora, and one sends feedback to Mora's team.
 
 | Area | Tools |
 | --- | --- |
@@ -16,7 +16,7 @@ The plugin's connection (`/api/mcp?profile=directory`) lists 57 tools: Mora's fu
 | LinkedIn posts | `prepare_linkedin_post`, `prepare_linkedin_publication`, `submit_approved_linkedin_publication`, `get_linkedin_post_receipt` |
 | Picture posts and calendar | `check_social_post`, `prepare_social_post`, `get_social_post_approval`, `list_calendar_posts` |
 | Site checks | `check_site_tracking`, `check_landing_page` |
-| Paid results | `get_campaign_review`, `get_ad_fatigue`, `get_ad_breakdown_results`, `get_paid_change_log`, `get_ad_iteration_diagnosis`, `propose_campaign_change`, `get_paid_campaign_performance`, `get_workspace_insights`, `get_paid_delivery_status`, `get_paid_trend`, `get_paid_audience_delivery`, `get_creative_performance`, `get_google_search_terms`, `get_conversion_setup`, `audit_paid_account` |
+| Paid results | `get_campaign_review`, `get_ad_fatigue`, `get_ad_breakdown_results`, `get_paid_change_log`, `get_ad_iteration_diagnosis`, `propose_campaign_change`, `get_paid_campaign_performance`, `get_workspace_insights`, `get_paid_delivery_status`, `get_paid_trend`, `get_paid_audience_delivery`, `get_creative_performance`, `get_google_search_terms`, `get_conversion_setup`, `audit_paid_account`, `query_ad_insights`, `get_platform_suggestions`, `refresh_ad_account` |
 | LinkedIn Ads | `get_linkedin_conversion_tracking`, `get_linkedin_campaign_setup`, `list_linkedin_matched_audiences`, `estimate_linkedin_audience` |
 | Ad library | `find_ads`, `look_up_brand_ads`, `summarize_ad_patterns` |
 | Helpers | `get_skill`, `search_tools`, `describe`, `send_mora_feedback` |

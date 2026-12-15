@@ -37,6 +37,12 @@ full schema, instead of reading the full catalog up front:
 - Paid depth: `get_workspace_insights`, `get_paid_delivery_status`, `get_paid_trend`,
   `get_paid_audience_delivery`, `get_conversion_setup`, `get_creative_performance`, `get_google_search_terms`
   and `audit_paid_account`.
+- Asking the ad account itself (`mora.read.ads`): `query_ad_insights` answers what the stored reads can't (any date
+  range, breakdowns by placement or age, an attribution window) with one read-only call to Meta or Google;
+  `get_platform_suggestions` returns Meta's suggestions or Google's Recommendations for one campaign with Mora's read
+  and a next step (applying stays the person's press in Mora); `refresh_ad_account` reads a connected Meta, Google or
+  LinkedIn account again now so a new campaign shows up, at most one read at a time and about 10 minutes apart. None
+  of the three changes anything in the ad account.
 - One campaign in depth (`mora.read.ads`): `get_campaign_review` for the full review packet, `get_ad_fatigue`
   for each ad's fatigue band, `get_ad_breakdown_results` for what each Meta ad says beside its results,
   `get_paid_change_log` for budget and on/off changes made in or outside Mora, and `get_ad_iteration_diagnosis`

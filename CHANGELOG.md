@@ -2,6 +2,10 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.16.7 — 2026-12-15
+
+- Three tools the server already serves are now documented: `query_ad_insights` (a live read-only question to Meta or Google that stored reads can't answer), `get_platform_suggestions` (Meta's suggestions or Google's Recommendations for one campaign) and `refresh_ad_account` (read a connected ad account again now). All three need ad reporting consent and change nothing in an ad account. The connection lists 60 tools.
+
 ## 0.16.6 — 2026-12-14
 
 - Mora AI's marketplace comes first in the Claude app too (the directory review may take weeks); the directory stays as the second route. Matches Mora's site and help center.
