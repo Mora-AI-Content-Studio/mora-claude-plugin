@@ -1,7 +1,7 @@
 # Mora for Claude
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-0.16.5-green.svg)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.16.6-green.svg)](./CHANGELOG.md)
 [![Skills](https://img.shields.io/badge/skills-16-blueviolet.svg)](#skills)
 [![Mora AI MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/io.github.Mora-AI-Content-Studio/mora/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Mora-AI-Content-Studio/mora)
 
@@ -37,11 +37,10 @@ The first time Claude uses Mora, your browser opens Mora's sign-in. Tick the wor
 **Allow**. Claude Code doesn't update plugins from marketplaces outside Anthropic's own by itself: run
 `/plugin marketplace update mora-ai`, or turn on auto-update for `mora-ai` under `/plugin` > **Marketplaces**.
 
-**Claude on the web, Desktop and Cowork.**
-[Open Mora in Claude's plugin directory](https://claude.ai/customize/plugins/id/a747d7f7-be72-4606-94ca-3ffc6e9e8ffe%40anthropic-plugin-directory?via=directory),
-select **Add**, then **Connect** under **Connectors**. The directory reaches every current tool, but its skills are
-older until Claude reviews this version. For the newest skills, open **Customize** > **Plugins** > **Add** > **Add
-marketplace**, paste `Mora-AI-Content-Studio/mora-plugins` and add **Mora** instead. Keep one copy, not both.
+**Claude on the web, Desktop and Cowork.** Open **Customize** > **Plugins** > **Add** > **Add marketplace**, paste
+`Mora-AI-Content-Studio/mora-plugins`, add **Mora**, then select **Connect** under **Connectors**. Mora is also in
+[Claude's plugin directory](https://claude.ai/customize/plugins/id/a747d7f7-be72-4606-94ca-3ffc6e9e8ffe%40anthropic-plugin-directory?via=directory),
+which reaches the same tools with older skills until Claude reviews the new version. Keep one copy, not both.
 
 **Only the connector**, without the skills: add a custom connector named Mora with
 `https://app.mora-marketer.com/api/mcp`. Codex and other clients: [docs/tools-and-data.md](docs/tools-and-data.md).

@@ -2,6 +2,10 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.16.6 — 2026-12-14
+
+- Mora AI's marketplace comes first in the Claude app too (the directory review may take weeks); the directory stays as the second route. Matches Mora's site and help center.
+
 ## 0.16.5 — 2026-12-14
 
 - In the Claude app, the README and the setup skill give Claude's directory first (one click, every current tool) and Mora AI's marketplace for the newest skills, as Mora's site and help center do. Claude Code still installs from the marketplace.
