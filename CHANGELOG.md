@@ -2,9 +2,13 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.16.5 — 2026-12-14
+
+- In the Claude app, the README and the setup skill give Claude's directory first (one click, every current tool) and Mora AI's marketplace for the newest skills, as Mora's site and help center do. Claude Code still installs from the marketplace.
+
 ## 0.16.4 — 2026-12-14
 
-- Install from Mora AI's plugin marketplace, `Mora-AI-Content-Studio/mora-plugins` (`/plugin install mora@mora-ai`), which serves the newest version; Claude's directory is the second route. The setup skill gives both.
+- Install from Mora AI's plugin marketplace, `Mora-AI-Content-Studio/mora-plugins` (`/plugin install mora@mora-ai`), which serves the newest version. The setup skill gives it and the directory.
 - The README is shorter, in the shape of a skill repo: what to ask, install, the 16 skills with links, what Claude can change and what it sends. The tool list, every kind of saving, where data goes, the agents, client support, Codex and troubleshooting moved to `docs/tools-and-data.md`.
 - The Codex manifest's version matches the Claude manifest again.
 
