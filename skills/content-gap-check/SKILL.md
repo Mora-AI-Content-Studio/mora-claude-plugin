@@ -24,8 +24,10 @@ performance questions ("what's working") to content-performance-audit and brand 
 
 1. Call `list_projects` to get this account's content projects, each with its planned `slots`
    (`topic`, `cta`, `platform`, `scheduled_at`, `status`).
-2. Call `list_posts` (no status filter, or a generous limit) to get the account's actual posts
-   across all statuses.
+2. Call `list_posts` with each project's `campaign_id` to get the posts filed on it, then once with no
+   filter and a generous limit for posts filed on no board. A post marked `stale` names a date that has
+   passed: list it as needing a decision, whatever its status. For "what changed since last time", pass
+   `updated_since`.
 3. Compare, per project:
    - **Overdue** — a slot with `scheduled_at` in the past whose `status` is not a terminal
      completed state, and with no obviously matching post in `list_posts` (match loosely on

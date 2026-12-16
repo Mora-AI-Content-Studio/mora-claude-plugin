@@ -25,11 +25,19 @@ The first approval covers reading. Each of these asks again, only when needed: a
 
 ## Use it
 
-1. On an account with more than one workspace, call `list_workspaces` and use the one the person names.
-2. Before writing anything for the business, call `get_brand_profile` and follow its voice. Run `check_copy` on the draft and fix what it finds.
+1. On an account with more than one workspace, call `list_workspaces` and use the one the person names. Pass its exact name as `expect_workspace_name` on every save. A `WORKSPACE_MISMATCH` answer means the save would have landed in another brand and nothing was saved: confirm the workspace with the person, then retry.
+2. Before writing anything for the business, call `get_brand_profile` and follow its voice. Run `check_copy` on the words, and `check_social_post` on a Facebook, Instagram or LinkedIn post, which applies the rules Mora uses when it sends. Fix what either finds.
 3. Pick tools by task. `search_tools` ranks them for the request and `describe` gives one tool's full schema. [references/tools.md](references/tools.md) is the quick guide.
 
-Saving is always explicit: `save_board_draft` adds a text brief to a board, `prepare_campaign_ad` saves an editable Meta draft from a picture the workspace already owns, and posts go through an approval link in Mora. Never report a draft as published. This connection does not make pictures or video; ads are made in Mora's app.
+## Save so the person can find it
+
+Every save is explicit, and every save ends with the person knowing where to look:
+
+- A post: `prepare_linkedin_post` with the board's `board_id` (from `list_projects`) and a `planned_for` time puts the draft in that board's Posts block and on the calendar that day, still a draft.
+- A brief, a storyboard or a note: `save_board_draft` on the board.
+- An editable Meta ad: `prepare_campaign_ad`, from a picture the workspace already owns.
+
+Each result carries a `where` line and a link. The save is done when you have told the person that line and given the link. A person approves every post and ad in Mora and presses schedule there; report a draft as a draft. This connection makes no pictures or video; ads are made in Mora's app.
 
 ## Empty answers
 

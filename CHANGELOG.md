@@ -2,6 +2,14 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.16.8 — 2026-12-17
+
+- The setup skill says how to save so the person can find it: a LinkedIn draft goes on a board (`board_id`) and a calendar day (`planned_for`) and stays a draft, and every save ends by telling the person the result's `where` line and link.
+- On accounts with several workspaces, every save passes `expect_workspace_name`; a `WORKSPACE_MISMATCH` means nothing was saved.
+- `check_social_post` checks Facebook, Instagram and LinkedIn posts by the rules Mora uses when it sends, including text posts.
+- The content gap check reads posts per board (`campaign_id`), flags `stale` posts and can look at what changed (`updated_since`).
+- Needs Mora's server from 17 Dec 2026 or later; on an older server these arguments are refused.
+
 ## 0.16.7 — 2026-12-15
 
 - Three tools the server already serves are now documented: `query_ad_insights` (a live read-only question to Meta or Google that stored reads can't answer), `get_platform_suggestions` (Meta's suggestions or Google's Recommendations for one campaign) and `refresh_ad_account` (read a connected ad account again now). All three need ad reporting consent and change nothing in an ad account. The connection lists 60 tools.
