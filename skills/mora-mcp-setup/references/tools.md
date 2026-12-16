@@ -62,7 +62,7 @@ full schema, instead of reading the full catalog up front:
 
 ## Boards, drafts and posts
 
-- Campaign boards: `list_campaign_ads` and `get_campaign_ad` read the ads on a board. `create_board` makes an empty board, with an optional first draft brief, after draft-save approval.
+- Campaign boards: `list_campaign_ads` and `get_campaign_ad` read the ads on a board. `create_board` makes an empty board, with an optional first draft brief, after draft-save approval. `add_library_ads_to_board` puts ads picked from `find_ads` (their `libraryAdRef`) on a board, or on a new one, saving each to the workspace's Saved first; same approval.
 - Briefs: `get_board_brief` reads a board's brief. `save_board_draft` adds a text brief and `update_board_brief` revises one; read the current version first, because an out-of-date version is refused. `get_board_performance` reads the paid results linked to that board.
 - Meta drafts: `list_campaign_draft_images` lists pictures the workspace already owns. `prepare_campaign_ad` saves an editable Meta single-image draft with one of them, after ad-draft approval, and returns the Mora editor link. Keep the request key for retries.
 - LinkedIn text posts: `prepare_linkedin_post` saves a draft; pass `board_id` and `planned_for` to put it on a board and a calendar day. `update_post_draft` moves or rewords an existing draft (drafts only, with the `updated_at` from `list_posts`). To publish now, `prepare_linkedin_publication` returns an approval link; after the author approves the exact post in Mora, `submit_approved_linkedin_publication` sends only the approval ID. `get_linkedin_post_receipt` shows what happened. Never report a draft as published.

@@ -4,14 +4,14 @@ The reference behind the [README](../README.md): every tool the plugin's connect
 
 ## What Claude can do
 
-The plugin's connection (`/api/mcp?profile=directory`) lists 61 tools: Mora's full server except the tools that plan pictures and video. Most read; one ad-library lookup spends a daily allowance (`look_up_brand_ads`), and 11 need their own approval. Six save or edit drafts or boards, two publish a LinkedIn post you approved in Mora, one schedules an Instagram or LinkedIn picture post you approve in Mora, one proposes a campaign change that waits for an owner's approval in Mora, and one sends feedback to Mora's team.
+The plugin's connection (`/api/mcp?profile=directory`) lists 62 tools: Mora's full server except the tools that plan pictures and video. Most read; one ad-library lookup spends a daily allowance (`look_up_brand_ads`), and 12 need their own approval. Seven save or edit drafts or boards, two publish a LinkedIn post you approved in Mora, one schedules an Instagram or LinkedIn picture post you approve in Mora, one proposes a campaign change that waits for an owner's approval in Mora, and one sends feedback to Mora's team.
 
 | Area | Tools |
 | --- | --- |
 | Brand and workspaces | `get_brand_profile`, `list_workspaces`, `check_copy` |
 | Products and audiences | `list_products`, `list_audiences`, `list_content_angles` |
 | Posts and plans | `list_posts`, `list_projects`, `get_brief_workspace`, `list_brief_runs`, `get_post_performance`, `get_revenue_attribution` |
-| Campaign boards | `create_board`, `list_campaign_ads`, `get_campaign_ad`, `list_campaign_draft_images`, `prepare_campaign_ad` |
+| Campaign boards | `create_board`, `add_library_ads_to_board`, `list_campaign_ads`, `get_campaign_ad`, `list_campaign_draft_images`, `prepare_campaign_ad` |
 | Board documents | `get_board_brief`, `save_board_draft`, `update_board_brief`, `get_board_performance` |
 | LinkedIn posts | `prepare_linkedin_post`, `update_post_draft`, `prepare_linkedin_publication`, `submit_approved_linkedin_publication`, `get_linkedin_post_receipt` |
 | Picture posts and calendar | `check_social_post`, `prepare_social_post`, `get_social_post_approval`, `list_calendar_posts` |
@@ -36,6 +36,7 @@ Try asking: “Use my board brief and linked campaign results to suggest three a
 - To publish from Claude or Codex, grant `mora.publish.linkedin` for the selected workspace. Ask the assistant to prepare publication of an existing personal LinkedIn text draft. Open the Mora approval link, check the exact words, profile, public visibility and immediate timing, and approve. Return to the assistant to submit the approval ID. Use the delivery receipt to check the result. Future scheduling, media, and organization pages use the native editor.
 
 - `create_board` makes an empty campaign board in a workspace you chose, with an optional first draft brief. It uses `mora.write.drafts`.
+- `add_library_ads_to_board` puts ads you picked from `find_ads` on a board as inspiration, as **Add to board** on Discover does: each is saved to the workspace's Saved, then added to the board you named, or to a new board. It answers each ad as added, already on the board or not found, with the board link. A board holds up to 20 things it is made from. It uses `mora.write.drafts`.
 - `propose_campaign_change` proposes stopping a campaign Mora made, or switching one of its ads off, with the evidence. Nothing changes in the ad account until the owner or an admin approves it in Mora. It uses `mora.propose.ad_changes`.
 - `send_mora_feedback` tells Mora's team that an answer looked wrong. Emails and phone numbers are removed first. It uses `mora.write.feedback`.
 - `prepare_social_post` prepares one Instagram or LinkedIn picture post or carousel, from public picture links you give, for a set time. It is scheduled only when the person approves it in Mora. It uses `mora.publish.social`. `check_social_post` checks a Facebook, Instagram or LinkedIn post, text or pictures, by the rules Mora uses when it sends, and changes nothing.

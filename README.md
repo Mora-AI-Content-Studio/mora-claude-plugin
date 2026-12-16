@@ -57,7 +57,7 @@ it by name.
 | Skill                                                                    | Run in Claude Code                     | What it does                                                               |
 | ------------------------------------------------------------------------ | -------------------------------------- | -------------------------------------------------------------------------- |
 | [Setup](skills/mora-mcp-setup/SKILL.md)                                  | `/mora:mora-mcp-setup`                 | First connection, a first report and what to ask                           |
-| [Ad library research](skills/ad-library-research/SKILL.md)               | `/mora:ad-library-research`            | What a brand or niche runs now, and the hooks and offers it shares         |
+| [Ad library research](skills/ad-library-research/SKILL.md)               | `/mora:ad-library-research`            | What a brand or niche runs now, its hooks and offers, and a board of picks |
 | [Ad account check](skills/ad-account-check/SKILL.md)                     | `/mora:ad-account-check`               | Account health, tired ads and what carries a campaign                      |
 | [Daily check](skills/daily-check/SKILL.md)                               | `/mora:daily-check`                    | Yesterday against the week, stopped delivery, possible tracking breaks     |
 | [Budget pacing](skills/budget-pacing/SKILL.md)                           | `/mora:budget-pacing`                  | Month-to-date spend against budget, and the month-end forecast             |

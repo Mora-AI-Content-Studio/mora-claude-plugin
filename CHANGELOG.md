@@ -2,6 +2,12 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.16.9 — 2026-12-17
+
+- `add_library_ads_to_board` puts ads from Mora's ad library on a campaign board as inspiration, as **Add to board** on Discover does: each ad is saved to the workspace's Saved, then added to a board you name or a new one. It answers each ad as added, already on the board or not found, with the board link. It uses `mora.write.drafts`. The connection lists 62 tools.
+- The ad library research skill ends by offering to put the ads the person picked on a board.
+- Needs Mora's server from 17 Dec 2026 or later; on an older server the tool is not listed.
+
 ## 0.16.8 — 2026-12-17
 
 - The setup skill says how to save so the person can find it: a LinkedIn draft goes on a board (`board_id`) and a calendar day (`planned_for`) and stays a draft, and every save ends by telling the person the result's `where` line and link.

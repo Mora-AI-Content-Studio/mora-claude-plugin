@@ -73,6 +73,7 @@
     "prepare_social_post",
     "get_social_post_approval",
     "create_board",
+    "add_library_ads_to_board",
     "get_campaign_review",
     "get_ad_fatigue",
     "get_ad_breakdown_results",
@@ -113,10 +114,11 @@
       "submit_approved_linkedin_publication",
       "prepare_social_post",
       "create_board",
+      "add_library_ads_to_board",
       "propose_campaign_change",
       "send_mora_feedback"
     ],
-    "writesNote": "Board documents, official brief edits and LinkedIn draft preparation have separate permissions. Personal LinkedIn text publishing requires mora.publish.linkedin and per-post approval in Mora. Preparing a Meta single-image campaign ad requires mora.write.ad_drafts."
+    "writesNote": "Board documents, official brief edits and LinkedIn draft preparation have separate permissions. Personal LinkedIn text publishing requires mora.publish.linkedin and per-post approval in Mora. Preparing a Meta single-image campaign ad requires mora.write.ad_drafts. Putting library ads on a board (each saved to the workspace's Saved first) requires mora.write.drafts, like creating a board."
   },
   "limitations": {
     "writes": "Scoped draft, brief and exact-approved immediate personal LinkedIn text publishing operations and editable Meta campaign ad drafts",
