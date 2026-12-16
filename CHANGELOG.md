@@ -2,6 +2,13 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.16.10 — 2026-12-17
+
+- `prepare_linkedin_post` and `update_post_draft` take `image_urls`: public picture links Mora downloads and keeps its own copy of on the draft. A repeat save never replaces pictures already on a draft; `update_post_draft` replaces them, held to the `updated_at` Claude read, and new pictures clear an earlier approval.
+- `create_board` lists open boards in the same workspace from the last 30 days with the same name in `possible_duplicates`, so Claude can ask which one the person meant.
+- Asking `prepare_social_post` again for the same post returns its open approval instead of a second one.
+- Pictures on drafts need Mora's server from the 17 Dec 21:05 build or later; before it, a save with `image_urls` is refused.
+
 ## 0.16.9 — 2026-12-17
 
 - `add_library_ads_to_board` puts ads from Mora's ad library on a campaign board as inspiration, as **Add to board** on Discover does: each ad is saved to the workspace's Saved, then added to a board you name or a new one. It answers each ad as added, already on the board or not found, with the board link. It uses `mora.write.drafts`. The connection lists 62 tools.
