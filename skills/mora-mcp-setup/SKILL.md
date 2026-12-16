@@ -34,6 +34,7 @@ The first approval covers reading. Each of these asks again, only when needed: a
 Every save is explicit, and every save ends with the person knowing where to look:
 
 - A post: `prepare_linkedin_post` with the board's `board_id` (from `list_projects`) and a `planned_for` time puts the draft in that board's Posts block and on the calendar that day, still a draft.
+- A change to a draft that already exists (another day, another board, new words): `update_post_draft` with the `updated_at` from `list_posts`. Find the board with `list_projects` `search` or `post_id`.
 - A brief, a storyboard or a note: `save_board_draft` on the board.
 - An editable Meta ad: `prepare_campaign_ad`, from a picture the workspace already owns.
 

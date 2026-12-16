@@ -4,7 +4,7 @@ The reference behind the [README](../README.md): every tool the plugin's connect
 
 ## What Claude can do
 
-The plugin's connection (`/api/mcp?profile=directory`) lists 60 tools: Mora's full server except the tools that plan pictures and video. Most read; one ad-library lookup spends a daily allowance (`look_up_brand_ads`), and 10 need their own approval. Five save drafts or boards, two publish a LinkedIn post you approved in Mora, one schedules an Instagram or LinkedIn picture post you approve in Mora, one proposes a campaign change that waits for an owner's approval in Mora, and one sends feedback to Mora's team.
+The plugin's connection (`/api/mcp?profile=directory`) lists 61 tools: Mora's full server except the tools that plan pictures and video. Most read; one ad-library lookup spends a daily allowance (`look_up_brand_ads`), and 11 need their own approval. Six save or edit drafts or boards, two publish a LinkedIn post you approved in Mora, one schedules an Instagram or LinkedIn picture post you approve in Mora, one proposes a campaign change that waits for an owner's approval in Mora, and one sends feedback to Mora's team.
 
 | Area | Tools |
 | --- | --- |
@@ -13,7 +13,7 @@ The plugin's connection (`/api/mcp?profile=directory`) lists 60 tools: Mora's fu
 | Posts and plans | `list_posts`, `list_projects`, `get_brief_workspace`, `list_brief_runs`, `get_post_performance`, `get_revenue_attribution` |
 | Campaign boards | `create_board`, `list_campaign_ads`, `get_campaign_ad`, `list_campaign_draft_images`, `prepare_campaign_ad` |
 | Board documents | `get_board_brief`, `save_board_draft`, `update_board_brief`, `get_board_performance` |
-| LinkedIn posts | `prepare_linkedin_post`, `prepare_linkedin_publication`, `submit_approved_linkedin_publication`, `get_linkedin_post_receipt` |
+| LinkedIn posts | `prepare_linkedin_post`, `update_post_draft`, `prepare_linkedin_publication`, `submit_approved_linkedin_publication`, `get_linkedin_post_receipt` |
 | Picture posts and calendar | `check_social_post`, `prepare_social_post`, `get_social_post_approval`, `list_calendar_posts` |
 | Site checks | `check_site_tracking`, `check_landing_page` |
 | Paid results | `get_campaign_review`, `get_ad_fatigue`, `get_ad_breakdown_results`, `get_paid_change_log`, `get_ad_iteration_diagnosis`, `propose_campaign_change`, `get_paid_campaign_performance`, `get_workspace_insights`, `get_paid_delivery_status`, `get_paid_trend`, `get_paid_audience_delivery`, `get_creative_performance`, `get_google_search_terms`, `get_conversion_setup`, `audit_paid_account`, `query_ad_insights`, `get_platform_suggestions`, `refresh_ad_account` |
@@ -30,13 +30,15 @@ Try asking: “Use my board brief and linked campaign results to suggest three a
 - `prepare_campaign_ad` saves an editable Meta single-image ad under a kept angle on a planned campaign board. Choose the board, an angle already on it (each ad from `list_campaign_ads` carries its angle), and an eligible image, then open the returned editor link to edit the headline and primary text. The CTA is stored with the draft. It requires `mora.write.ad_drafts`. The receipt identifies a local draft. Provider delivery and campaign budget use their own workflows.
 - `save_board_draft` adds a text brief to a board you can edit.
 - `update_board_brief` revises a board document or makes it the working brief. An out-of-date version is refused. Changes to the approved product, offer, end date or never-say list go in the structured brief details.
-- `prepare_linkedin_post` saves your exact words as an unscheduled draft. You choose **Schedule** or **Post now** in Mora.
+- `prepare_linkedin_post` saves your exact words as a draft. With a board and a day it shows in that board's Posts block and on the calendar that day, still a draft. You choose **Schedule** or **Post now** in Mora.
+- `update_post_draft` moves a draft to another day or board, or changes its words. It edits drafts only, stops if someone changed the post since Claude read it, and clears an earlier approval when the words change. It uses `mora.write.post_drafts`.
+- `list_projects` finds any board by name (`search`), by id, or from a post (`post_id`), and pages past the newest ten with `offset`.
 - To publish from Claude or Codex, grant `mora.publish.linkedin` for the selected workspace. Ask the assistant to prepare publication of an existing personal LinkedIn text draft. Open the Mora approval link, check the exact words, profile, public visibility and immediate timing, and approve. Return to the assistant to submit the approval ID. Use the delivery receipt to check the result. Future scheduling, media, and organization pages use the native editor.
 
 - `create_board` makes an empty campaign board in a workspace you chose, with an optional first draft brief. It uses `mora.write.drafts`.
 - `propose_campaign_change` proposes stopping a campaign Mora made, or switching one of its ads off, with the evidence. Nothing changes in the ad account until the owner or an admin approves it in Mora. It uses `mora.propose.ad_changes`.
 - `send_mora_feedback` tells Mora's team that an answer looked wrong. Emails and phone numbers are removed first. It uses `mora.write.feedback`.
-- `prepare_social_post` prepares one Instagram or LinkedIn picture post or carousel, from public picture links you give, for a set time. It is scheduled only when the person approves it in Mora. It uses `mora.publish.social`. `check_social_post` checks a post against each network's rules and changes nothing.
+- `prepare_social_post` prepares one Instagram or LinkedIn picture post or carousel, from public picture links you give, for a set time. It is scheduled only when the person approves it in Mora. It uses `mora.publish.social`. `check_social_post` checks a Facebook, Instagram or LinkedIn post, text or pictures, by the rules Mora uses when it sends, and changes nothing.
 - `look_up_brand_ads` fetches a named brand's current ads into Mora's shared library when it holds none, at most three a day.
 
 This plugin does not make pictures or video. New ads are made in Mora's app. No tool spends money in an ad account.

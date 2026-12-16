@@ -10,7 +10,7 @@ The full list is what `search_tools` and `describe` return. This page is the qui
 | `get_brief_workspace` | Read one Brief's bounded, redacted workspace snapshot — objective, research state, products, personas, concepts, delivery intents, evidence decision, blockers — never provider, media, campaign, destination, or workflow internals. |
 | `list_products` | Name a real product from this account's Shopify catalogue instead of inventing one. An empty result means no catalogue is connected — do not name a specific product in that case. |
 | `get_revenue_attribution` | See which channel real Shopify orders actually credit, first-touch (opened the journey) and last-touch (closed the order) — Mora's own revenue truth, not engagement counts or GA traffic. An empty result means no attributed revenue on record — do not invent a channel or a number. |
-| `list_projects` | See what content is already planned before proposing more. |
+| `list_projects` | See what is already planned; find a board by name (`search`) or from a post (`post_id`). |
 | `list_audiences` | See the account's defined audiences, desired outcomes, and exact pain language. |
 | `list_content_angles` | See the account's angle bank, ranked by reach, urgency, and durability. |
 | `list_brief_runs` | See brief-order runs and the research findings recorded in each step. |
@@ -65,7 +65,7 @@ full schema, instead of reading the full catalog up front:
 - Campaign boards: `list_campaign_ads` and `get_campaign_ad` read the ads on a board. `create_board` makes an empty board, with an optional first draft brief, after draft-save approval.
 - Briefs: `get_board_brief` reads a board's brief. `save_board_draft` adds a text brief and `update_board_brief` revises one; read the current version first, because an out-of-date version is refused. `get_board_performance` reads the paid results linked to that board.
 - Meta drafts: `list_campaign_draft_images` lists pictures the workspace already owns. `prepare_campaign_ad` saves an editable Meta single-image draft with one of them, after ad-draft approval, and returns the Mora editor link. Keep the request key for retries.
-- LinkedIn text posts: `prepare_linkedin_post` saves an unscheduled draft. To publish now, `prepare_linkedin_publication` returns an approval link; after the author approves the exact post in Mora, `submit_approved_linkedin_publication` sends only the approval ID. `get_linkedin_post_receipt` shows what happened. Never report a draft as published.
+- LinkedIn text posts: `prepare_linkedin_post` saves a draft; pass `board_id` and `planned_for` to put it on a board and a calendar day. `update_post_draft` moves or rewords an existing draft (drafts only, with the `updated_at` from `list_posts`). To publish now, `prepare_linkedin_publication` returns an approval link; after the author approves the exact post in Mora, `submit_approved_linkedin_publication` sends only the approval ID. `get_linkedin_post_receipt` shows what happened. Never report a draft as published.
 - Site checks: `check_site_tracking` sees whether Meta, Google and LinkedIn tags are on a page, and `check_landing_page` whether the page keeps an ad's promise.
 
 ## Resource and source

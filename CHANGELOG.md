@@ -8,6 +8,7 @@ Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 - On accounts with several workspaces, every save passes `expect_workspace_name`; a `WORKSPACE_MISMATCH` means nothing was saved.
 - `check_social_post` checks Facebook, Instagram and LinkedIn posts by the rules Mora uses when it sends, including text posts.
 - The content gap check reads posts per board (`campaign_id`), flags `stale` posts and can look at what changed (`updated_since`).
+- `update_post_draft` moves or rewords a draft already on a board, and `list_projects` finds any board by name or from a post. The connection lists 61 tools.
 - Needs Mora's server from 17 Dec 2026 or later; on an older server these arguments are refused.
 
 ## 0.16.7 — 2026-12-15
