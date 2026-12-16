@@ -58,7 +58,7 @@ The plugin itself is Markdown and JSON. It runs no code on your computer. Everyt
 | A proposed campaign change | Mora, for the account owner to approve | Nothing changes in the ad account until they approve it |
 | A web address you or your ad points to | Mora fetches that one public page (`check_site_tracking`, `check_landing_page`) | When Claude checks tracking or a landing page |
 | Targeting terms (locations, job titles, employers) | LinkedIn, through Mora (`estimate_linkedin_audience`) | When Claude sizes a LinkedIn audience |
-| Picture links for a post | Mora fetches each picture from the link (`check_social_post`, `prepare_social_post`) | When Claude checks or prepares a picture post |
+| Picture links for a post | Mora fetches each picture from the link (`check_social_post`, `prepare_social_post`, `prepare_linkedin_post`, `update_post_draft`) and keeps its own copy | When Claude checks or prepares a picture post, or puts pictures on a draft |
 | A brand name | Mora reads that brand's public ads from the Meta, Google and LinkedIn ad libraries (`look_up_brand_ads`) | Only for a brand you named that Mora's library lacks, at most three a day |
 | A note that an answer looked wrong | Mora's team (`send_mora_feedback`), with emails and phone numbers removed | Only when Claude reports a wrong answer |
 
