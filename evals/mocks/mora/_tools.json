@@ -311,10 +311,33 @@
     },
     {
       "name": "list_projects",
-      "description": "This account's campaigns and Briefs, including scheduled slots and any evidence-backed decision attached to a Brief. Use to see what is already planned and what proof or limitation supports it before proposing more.\n\nWhen to use: Seeing what is already planned, and what proof supports it, before proposing more.\nNOT for: one Brief in depth or paid campaign delivery.",
+      "description": "New here? get_skill name=mora-start says how to start and what order to work in. This workspace's boards (campaigns and Briefs), newest first, each with its link, how many posts are filed on it, its scheduled slots and any evidence-backed decision. Find one board by name (search), by board_id, or from a post (post_id); page with offset when has_more is true. Use to see what is already planned before proposing more.\n\nWhen to use: Seeing what is already planned, and what proof supports it, before proposing more.\nNOT for: one Brief in depth (get_brief_workspace) or paid campaign delivery (get_paid_campaign_performance).\n\nWhen to use: Seeing what is already planned, and what proof supports it, before proposing more.\nNOT for: one Brief in depth (get_brief_workspace) or paid campaign delivery (get_paid_campaign_performance).",
       "inputSchema": {
         "type": "object",
         "properties": {
+          "search": {
+            "type": "string",
+            "description": "Words in the board name, e.g. \"December\". Case does not matter."
+          },
+          "board_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Return this one board."
+          },
+          "post_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Return the board this post is filed on."
+          },
+          "include_archived": {
+            "type": "boolean",
+            "description": "Also list archived boards. Default false."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Skip this many boards (paging). Default 0."
+          },
           "limit": {
             "type": "integer",
             "minimum": 1,
@@ -329,6 +352,10 @@
           "workspace_name": {
             "type": "string",
             "description": "Scope this call to one workspace (brand kit) by name (case-insensitive substring match) — from list_workspaces. Ignored when workspace_id is also given."
+          },
+          "expect_workspace_name": {
+            "type": "string",
+            "description": "Optional safety check: the exact name of the workspace you mean, from list_workspaces. If this call would act in a workspace with another name, nothing runs and WORKSPACE_MISMATCH names the real one."
           }
         },
         "additionalProperties": false
@@ -692,6 +719,148 @@
           "tool_name",
           "expected",
           "received"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_posts",
+      "description": "List this workspace's social posts, newest first. Use to see what has been drafted, is waiting for approval, scheduled or published before writing anything new. Each post carries its revision_number, and stale (with the date) when its words name a date that has passed: ask before reusing it.\n\nWhen to use: Checking what has already been drafted, scheduled or published before writing something new.\nNOT for: how a post performed (get_post_performance) or paid ads (get_paid_campaign_performance).\n\nWhen to use: Checking what has already been drafted, scheduled or published before writing something new.\nNOT for: how a post performed (get_post_performance) or paid ads (get_paid_campaign_performance).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "pending_review",
+              "scheduled",
+              "published",
+              "failed"
+            ],
+            "description": "Filter by lifecycle status. pending_review = waiting for a teammate or the owner to approve. Omit for all."
+          },
+          "campaign_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Only posts filed on this campaign (from list_projects)."
+          },
+          "updated_since": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Only posts changed at or after this time (ISO 8601), e.g. what changed since your last look."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Default 20."
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Scope this call to one workspace (brand kit) by id — from list_workspaces. Omit to use the account's active/default workspace. Wins over workspace_name when both are given."
+          },
+          "workspace_name": {
+            "type": "string",
+            "description": "Scope this call to one workspace (brand kit) by name (case-insensitive substring match) — from list_workspaces. Ignored when workspace_id is also given."
+          },
+          "expect_workspace_name": {
+            "type": "string",
+            "description": "Optional safety check: the exact name of the workspace you mean, from list_workspaces. If this call would act in a workspace with another name, nothing runs and WORKSPACE_MISMATCH names the real one."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "prepare_linkedin_post",
+      "description": "Save the exact text supplied by the user as a LinkedIn draft in Mora. Pass board_id to file it on that board (it shows in the board's Posts block) and planned_for to put it on the calendar on that day as a draft. Neither schedules or publishes: the draft goes out only after a person approves and schedules it in Mora. Returns where it shows (board_url, the calendar day) and the editor link.\n\nWhen to use: The person wants their approved wording saved as a LinkedIn draft for review and publishing in Mora.\nNOT for: confirming delivery (get_linkedin_post_receipt) or sending a post.\n\nWhen to use: The person wants their approved wording saved as a LinkedIn draft for review and publishing in Mora.\nNOT for: confirming delivery (get_linkedin_post_receipt) or sending a post.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace the user selected, by ID from list_workspaces."
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3000,
+            "description": "The complete post text supplied by the user. Preserve it as written."
+          },
+          "board_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Optional. The board to file the draft on, from list_projects or create_board; it must be in the same workspace. The draft shows in that board's Posts block."
+          },
+          "planned_for": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Optional. When the post is planned to go out, ISO 8601 with a time zone offset, e.g. 2027-01-01T08:00:00-06:00. The draft shows on the calendar that day; it is NOT scheduled and never goes out without a person approving and scheduling it."
+          },
+          "expect_workspace_name": {
+            "type": "string",
+            "description": "Optional safety check: the exact name of the workspace you mean, from list_workspaces. If this call would act in a workspace with another name, nothing runs and WORKSPACE_MISMATCH names the real one."
+          }
+        },
+        "required": [
+          "workspace_id",
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_post_draft",
+      "description": "Change a draft post that already exists: its words (text), the board it is filed on (board_id, or null to take it off), or its planned day (planned_for, or null to clear it). Pass expected_updated_at from list_posts: if anyone edited the post since, nothing changes and you get what it says now. Edits only drafts. A post waiting for approval, scheduled or sent is the person's to change in Mora, and this never schedules. New words clear an earlier approval. Returns where the draft shows now.\n\nWhen to use: A draft already exists and the person wants it moved to another day or board, or its words changed. Read updated_at from list_posts first.\nNOT for: a post waiting for approval, scheduled or sent (the person changes those in Mora), making a new draft (prepare_linkedin_post) or scheduling.\n\nWhen to use: A draft already exists and the person wants it moved to another day or board, or its words changed. Read updated_at from list_posts first.\nNOT for: a post waiting for approval, scheduled or sent (the person changes those in Mora), making a new draft (prepare_linkedin_post) or scheduling.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace, from list_workspaces."
+          },
+          "post_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The draft, from list_posts."
+          },
+          "expected_updated_at": {
+            "type": "string",
+            "description": "The updated_at list_posts returned for this post. The edit applies only if it still matches."
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3000,
+            "description": "New words for the post. Leave out to keep them."
+          },
+          "board_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "File the draft on this board (same workspace), or null to take it off its board."
+          },
+          "planned_for": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "New planned time, ISO 8601 with a time zone offset, or null to clear it. The draft stays a draft on that calendar day; it is never scheduled."
+          },
+          "expect_workspace_name": {
+            "type": "string",
+            "description": "Optional safety check: the exact name of the workspace you mean, from list_workspaces. If this call would act in a workspace with another name, nothing runs and WORKSPACE_MISMATCH names the real one."
+          }
+        },
+        "required": [
+          "workspace_id",
+          "post_id",
+          "expected_updated_at"
         ],
         "additionalProperties": false
       }
