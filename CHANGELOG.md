@@ -2,6 +2,12 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.16.11 — 2026-12-17
+
+- With no Shopify store, `list_products` returns `website_offerings`: the products and prices Mora read on the workspace's website. The brand brief, ad copy and campaign plan skills use them, named exactly as written, instead of saying there is no product to name.
+- `get_brand_profile` gives one font pair and palette: the brand kit's current ones, the same Mora uses to make ads.
+- Needs Mora's server from the 17 Dec 11:05 build or later; before it, a workspace without a store still returns an empty list.
+
 ## 0.16.10 — 2026-12-17
 
 - `prepare_linkedin_post` and `update_post_draft` take `image_urls`: public picture links Mora downloads and keeps its own copy of on the draft. A repeat save never replaces pictures already on a draft; `update_post_draft` replaces them, held to the `updated_at` Claude read, and new pictures clear an earlier approval.

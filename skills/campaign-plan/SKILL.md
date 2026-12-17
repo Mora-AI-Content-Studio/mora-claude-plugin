@@ -62,7 +62,8 @@ executed. Route those requests to `paid-ad-copy`, `content-performance-audit`, o
    assuming measurement is in place. State each check as verified (cite the field), verified-not-ready,
    or unconfirmed — never silently skip this because the plan is otherwise ready.
 7. Call `list_products` only when the campaign needs catalogue facts. Use returned product names, prices,
-   and descriptions exactly; an empty result means no connected catalogue context is available.
+   and descriptions exactly, or `website_offerings` when the workspace has no store; empty both ways means no
+   product facts are on record.
 8. Ask for the campaign objective, time horizon, primary platform, offer, and CTA when they are not
    supplied. State any assumptions that remain after the question.
 9. Produce a plan with a specific objective, audience, angle sequence, content inventory, cadence, CTA

@@ -47,9 +47,10 @@ brand profile means brand setup hasn't been completed in Mora, not that the busi
 identity; say that directly and suggest completing it in Mora rather than guessing on the user's
 behalf.
 
-If `list_products` returns zero products, its own response says an empty list means no
-catalogue is connected, not that the business sells nothing — carry that distinction into the
-brief verbatim. Never name a specific product that didn't come back from the tool, even if the
+If `list_products` returns no Shopify products, use its `website_offerings` (the products and
+prices Mora read on the workspace's website) for the catalogue section, with names and prices
+exactly as written, and say they come from the website. If both are empty, nothing is on record,
+which is not the same as the business selling nothing — carry that distinction into the brief. Never name a specific product that didn't come back from the tool, even if the
 business name makes a product obvious to guess. If the user needs product facts and the
 catalogue is empty, say so and ask them directly rather than filling the section with a
 plausible-sounding placeholder.

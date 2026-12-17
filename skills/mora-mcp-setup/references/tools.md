@@ -8,7 +8,7 @@ The full list is what `search_tools` and `describe` return. This page is the qui
 | `get_post_performance` | See which past posts actually got engagement, so new copy is grounded in what worked rather than a guess. |
 | `get_brand_profile` | Learn what this business is, what it sells, who it sells to, and how it sounds. Call this first. |
 | `get_brief_workspace` | Read one Brief's bounded, redacted workspace snapshot — objective, research state, products, personas, concepts, delivery intents, evidence decision, blockers — never provider, media, campaign, destination, or workflow internals. |
-| `list_products` | Name a real product from this account's Shopify catalogue instead of inventing one. An empty result means no catalogue is connected — do not name a specific product in that case. |
+| `list_products` | Name a real product instead of inventing one: the workspace's Shopify catalogue, or, with no store, `website_offerings` (the products and prices Mora read on its website, named exactly as written). Empty both ways means nothing is on record — do not name a specific product then. |
 | `get_revenue_attribution` | See which channel real Shopify orders actually credit, first-touch (opened the journey) and last-touch (closed the order) — Mora's own revenue truth, not engagement counts or GA traffic. An empty result means no attributed revenue on record — do not invent a channel or a number. |
 | `list_projects` | See what is already planned; find a board by name (`search`) or from a post (`post_id`). |
 | `list_audiences` | See the account's defined audiences, desired outcomes, and exact pain language. |

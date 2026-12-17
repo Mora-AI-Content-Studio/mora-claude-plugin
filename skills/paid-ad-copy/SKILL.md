@@ -42,8 +42,9 @@ voice, and performance claims with the account's own evidence.
 1. Call `get_brand_profile` first. Treat its business description, audience, voice, and
    offerings as the factual baseline.
 2. If the request names a product, call `list_products` with a narrow search. Otherwise call
-   `list_products` without a search only when catalogue context is needed. If the result is
-   empty, say that no connected catalogue facts are available and do not invent a product.
+   `list_products` without a search only when catalogue context is needed. With no store it returns
+   `website_offerings` from the workspace's website; use those names and prices exactly as written.
+   If both are empty, say that no product facts are on record and do not invent a product.
 3. Call `list_audiences` when the user has not supplied a target audience or asks for audience
    angles. Use the returned pain language as evidence, not as permission to exaggerate.
 4. Call `list_content_angles` when the user asks for hooks or concepts. Call
