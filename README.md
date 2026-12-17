@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![Version](https://img.shields.io/badge/version-0.16.7-green.svg)](./CHANGELOG.md)
-[![Skills](https://img.shields.io/badge/skills-16-blueviolet.svg)](#skills)
+[![Skills](https://img.shields.io/badge/skills-17-blueviolet.svg)](#skills)
 [![Mora AI MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/io.github.Mora-AI-Content-Studio/mora/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Mora-AI-Content-Studio/mora)
 
 Mora gives Claude your real brand, your posts, the results from your Meta, Google and LinkedIn ad accounts, and a
@@ -71,6 +71,7 @@ it by name.
 | [Brand brief](skills/brand-brief/SKILL.md)                               | `/mora:brand-brief`                    | A brand and catalogue summary to share                                     |
 | [Paid ad copy](skills/paid-ad-copy/SKILL.md)                             | `/mora:paid-ad-copy`                   | Copy, hook variants and a test plan, checked against your brand            |
 | [Campaign plan](skills/campaign-plan/SKILL.md)                           | `/mora:campaign-plan`                  | A plan from what you already have, saved to a board when you ask           |
+| [Plan a paid test](skills/plan-a-paid-test/SKILL.md)                     | `/mora:plan-a-paid-test`               | How many ads a budget carries, when to judge the cost, when to stop an ad  |
 | [LinkedIn B2B plan](skills/linkedin-b2b-campaign-plan/SKILL.md)          | `/mora:linkedin-b2b-campaign-plan`     | Audience, sizing, format and measurement                                   |
 
 In Cowork and Claude Code the plugin also adds four read-only agents for long jobs. The full list of Mora's tools, what

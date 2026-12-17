@@ -2,6 +2,12 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.16.12 — 2026-12-17
+
+- A new skill, plan-a-paid-test, sizes a paid test before money is spent: how many ads and ad sets a daily budget carries, the date the budget has bought about 40 results and a cost can be judged, the stop rule in dollars, and whether to send people to a form or a website. It shows its sums and labels the multiples as practitioner defaults, not the platforms' rules.
+- For a board not yet spending it calls `list_campaign_ads` with `target_cost_per_result` and quotes the `test_size` it returns, sized on the board's Meta ads.
+- `test_size` needs Mora's server from the 17 Dec 21:05 build or later; before it, the skill works the sums by hand.
+
 ## 0.16.11 — 2026-12-17
 
 - With no Shopify store, `list_products` returns `website_offerings`: the products and prices Mora read on the workspace's website. The brand brief, ad copy and campaign plan skills use them, named exactly as written, instead of saying there is no product to name.
