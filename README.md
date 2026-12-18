@@ -45,7 +45,13 @@ which reaches the same tools with older skills until Claude reviews the new vers
 **Only the connector**, without the skills: add a custom connector named Mora with
 `https://app.mora-marketer.com/api/mcp`. Codex: [docs/tools-and-data.md](docs/tools-and-data.md#codex).
 
-**Cursor, GitHub Copilot, Gemini CLI and other agents.** Install the skills with the
+**Cursor.** This repository is also a Cursor plugin, with the connector, skills and agents. In Cursor, open
+**Customize**, choose **From GitHub Repository** and paste `https://github.com/mora-marketer/mora-claude-plugin`,
+then install **mora**. Cursor signs in to the connector with the client ID in `mcp.json`
+(`https://www.mora-marketer.com/oauth/cursor-client.json`, which Mora's server reads). To add only the connector, use
+**Add Mora to Cursor** on [mora-marketer.com/developers/mcp](https://www.mora-marketer.com/developers/mcp#install).
+
+**GitHub Copilot, Gemini CLI and other agents.** Install the skills with the
 [skills installer](https://github.com/vercel-labs/skills), then add the connector above as a remote MCP server named
 `mora` in your agent:
 
