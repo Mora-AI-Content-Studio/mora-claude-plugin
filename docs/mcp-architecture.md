@@ -7,7 +7,7 @@ The runtime is hosted by Mora at:
 https://app.mora-marketer.com/api/mcp
 ```
 
-Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
+Repository: https://github.com/mora-marketer/mora-claude-plugin
 
 ## How the pieces fit
 

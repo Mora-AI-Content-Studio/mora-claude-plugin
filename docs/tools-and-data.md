@@ -91,7 +91,7 @@ In Cowork and Claude Code, the plugin adds four read-only agents that Claude can
 The same repository is also a Codex plugin, with the same skills and server. `--ref main` installs the newest version; without it Codex reads `master`, which stays on 0.16.3 while Claude's directory reviews it.
 
 ```bash
-codex plugin marketplace add Mora-AI-Content-Studio/mora-claude-plugin --ref main
+codex plugin marketplace add mora-marketer/mora-claude-plugin --ref main
 codex plugin add mora@mora
 codex mcp login mora --scopes mora.read
 ```

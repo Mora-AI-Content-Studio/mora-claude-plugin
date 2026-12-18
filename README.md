@@ -29,7 +29,7 @@ Claude answers with your own numbers, one platform and one currency at a time, a
 **Claude Code.** Add Mora AI's plugin marketplace, then install Mora:
 
 ```
-/plugin marketplace add Mora-AI-Content-Studio/mora-plugins
+/plugin marketplace add mora-marketer/plugins
 /plugin install mora@mora-ai
 ```
 
@@ -38,7 +38,7 @@ The first time Claude uses Mora, your browser opens Mora's sign-in. Tick the wor
 `/plugin marketplace update mora-ai`, or turn on auto-update for `mora-ai` under `/plugin` > **Marketplaces**.
 
 **Claude on the web, Desktop and Cowork.** Open **Customize** > **Plugins** > **Add** > **Add marketplace**, paste
-`Mora-AI-Content-Studio/mora-plugins`, add **Mora**, then select **Connect** under **Connectors**. Mora is also in
+`mora-marketer/plugins`, add **Mora**, then select **Connect** under **Connectors**. Mora is also in
 [Claude's plugin directory](https://claude.ai/customize/plugins/id/a747d7f7-be72-4606-94ca-3ffc6e9e8ffe%40anthropic-plugin-directory?via=directory),
 which reaches the same tools with older skills until Claude reviews the new version. Keep one copy, not both.
 
@@ -50,15 +50,15 @@ which reaches the same tools with older skills until Claude reviews the new vers
 `mora` in your agent:
 
 ```bash
-npx skills add https://github.com/Mora-AI-Content-Studio/mora-claude-plugin/tree/main
+npx skills add https://github.com/mora-marketer/mora-claude-plugin/tree/main
 ```
 
 Add `--skill weekly-briefing` (or any name in the table below) for one skill, and `-a cursor` to choose the agent.
-Every Mora AI plugin and its install lines: [mora-plugins](https://github.com/Mora-AI-Content-Studio/mora-plugins).
+Every Mora AI plugin and its install lines: [mora-marketer/plugins](https://github.com/mora-marketer/plugins).
 
-The same marketplace has [Mora AI for Paid Ads](https://github.com/Mora-AI-Content-Studio/mora-paid-ads-claude-plugin)
+The same marketplace has [Mora AI for Paid Ads](https://github.com/mora-marketer/mora-paid-ads-claude-plugin)
 (only the paid reports; Mora already includes them, so pick one) and
-[Open Ad Audit](https://github.com/Mora-AI-Content-Studio/open-ad-audit) (a free audit of any brand's ads, no account).
+[Open Ad Audit](https://github.com/mora-marketer/open-ad-audit) (a free audit of any brand's ads, no account).
 
 ## Skills
 
@@ -108,5 +108,5 @@ https://www.mora-marketer.com/legal/privacy-policy
 [Architecture](docs/mcp-architecture.md) · [Typed results](docs/mcp-typed-results.md) ·
 [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
-This repository (https://github.com/Mora-AI-Content-Studio/mora-claude-plugin) holds the connector settings and skills. The server runs inside Mora and is not published here.
+This repository (https://github.com/mora-marketer/mora-claude-plugin) holds the connector settings and skills. The server runs inside Mora and is not published here.
 Support: support@mora-marketer.com.

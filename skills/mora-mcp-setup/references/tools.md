@@ -70,4 +70,4 @@ full schema, instead of reading the full catalog up front:
 
 ## Resource and source
 
-Attach the `mora://brand/voice` resource once at the start of a session to keep the brand's voice in context; how a client attaches a resource varies, so use its own MCP resource menu. The connector lives at https://app.mora-marketer.com/api/mcp?profile=directory, and this plugin's source is https://github.com/Mora-AI-Content-Studio/mora-claude-plugin.
+Attach the `mora://brand/voice` resource once at the start of a session to keep the brand's voice in context; how a client attaches a resource varies, so use its own MCP resource menu. The connector lives at https://app.mora-marketer.com/api/mcp?profile=directory, and this plugin's source is https://github.com/mora-marketer/mora-claude-plugin.
