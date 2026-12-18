@@ -2,7 +2,15 @@
 
 Repository: https://github.com/mora-marketer/mora-claude-plugin
 
-## Unreleased
+## 0.16.13 — 2026-12-18
+
+- The plugin connects to `https://app.mora-marketer.com/api/mcp/directory`, the address of the Mora AI - Ads and Posts
+  connector in Claude's connector directory, in `.mcp.json`, the Codex manifest and Cursor's `mcp.json`. Someone with
+  both the connector and the plugin now has one connection and signs in once. The tools are the same 62. A copy
+  installed before this version asks you to sign in to Mora once more.
+- The description no longer says "read-only by default". It says what waits for your approval in Mora: drafts,
+  scheduled Instagram and LinkedIn posts and a proposal to stop a campaign.
+
 
 - `main` is the default branch, and `master` is moved level with it. Claude's directory serves a reviewed commit, not
   `master`, so the 0.16.3 freeze kept GitHub visitors, `npx skills`, Codex and Cursor's import on an old version.

@@ -4,7 +4,7 @@ The reference behind the [README](../README.md): every tool the plugin's connect
 
 ## What Claude can do
 
-The plugin's connection (`/api/mcp?profile=directory`) lists 62 tools: Mora's full server except the tools that plan pictures and video. Most read; one ad-library lookup spends a daily allowance (`look_up_brand_ads`), and 12 need their own approval. Seven save or edit drafts or boards, two publish a LinkedIn post you approved in Mora, one schedules an Instagram or LinkedIn picture post you approve in Mora, one proposes a campaign change that waits for an owner's approval in Mora, and one sends feedback to Mora's team.
+The plugin's connection (`/api/mcp/directory`, the same address as the Mora AI - Ads and Posts connector in Claude's directory) lists 62 tools: Mora's full server except the tools that plan pictures and video. Most read; one ad-library lookup spends a daily allowance (`look_up_brand_ads`), and 12 need their own approval. Seven save or edit drafts or boards, two publish a LinkedIn post you approved in Mora, one schedules an Instagram or LinkedIn picture post you approve in Mora, one proposes a campaign change that waits for an owner's approval in Mora, and one sends feedback to Mora's team.
 
 | Area | Tools |
 | --- | --- |

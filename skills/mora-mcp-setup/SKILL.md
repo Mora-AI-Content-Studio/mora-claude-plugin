@@ -50,7 +50,7 @@ The server offers `ad_account_check`, `search_terms_review`, `competitor_ads`, `
 
 ## Troubleshooting
 
-- **Tools missing:** follow "If Mora isn't connected yet". The address is `https://app.mora-marketer.com/api/mcp?profile=directory`.
+- **Tools missing:** follow "If Mora isn't connected yet". The address is `https://app.mora-marketer.com/api/mcp/directory` (the address of Mora AI - Ads and Posts in Claude's connector directory).
 - **Everything empty:** the account may be new, or they signed in to a different Mora account. Ask which one they meant.
 - **A tool error:** read the message back; it says what to do, such as signing in again.
 - **Removing access:** remove the connector in Claude. For a full reset, email support@mora-marketer.com.

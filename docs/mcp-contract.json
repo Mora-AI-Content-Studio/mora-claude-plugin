@@ -150,5 +150,5 @@
     }
   },
   "profile": "directory",
-  "profileNote": "The plugin connects to /api/mcp?profile=directory, which lists the default tools except the three that price or plan making ads. Ads are made in Mora's app."
+  "profileNote": "The plugin connects to /api/mcp/directory, the address of the Mora AI - Ads and Posts connector in Claude's directory (?profile=directory serves the same list), which lists the default tools except the three that price or plan making ads. Ads are made in Mora's app."
 }

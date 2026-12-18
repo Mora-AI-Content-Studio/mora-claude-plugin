@@ -1,7 +1,7 @@
 # Mora for Claude
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-0.16.12-green.svg)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.16.13-green.svg)](./CHANGELOG.md)
 [![Skills](https://img.shields.io/badge/skills-16-blueviolet.svg)](#skills)
 [![Mora AI MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/io.github.Mora-AI-Content-Studio/mora/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Mora-AI-Content-Studio/mora)
 
@@ -42,7 +42,9 @@ The first time Claude uses Mora, your browser opens Mora's sign-in. Tick the wor
 [Claude's plugin directory](https://claude.ai/customize/plugins/id/a747d7f7-be72-4606-94ca-3ffc6e9e8ffe%40anthropic-plugin-directory?via=directory),
 which reaches the same tools with older skills until Claude reviews the new version. Keep one copy, not both.
 
-**Only the connector**, without the skills: add a custom connector named Mora with
+**Only the connector**, without the skills: in Claude, add
+[Mora AI - Ads and Posts](https://claude.ai/directory/mora-ai-ads-and-posts) from the connector directory. It is the
+same connection this plugin uses, so having both signs you in once. Elsewhere, add a custom connector named Mora with
 `https://app.mora-marketer.com/api/mcp`. Codex: [docs/tools-and-data.md](docs/tools-and-data.md#codex).
 
 **Cursor.** This repository is also a Cursor plugin, with the connector, skills and agents. In Cursor, open
