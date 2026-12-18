@@ -2,6 +2,13 @@
 
 Repository: https://github.com/mora-marketer/mora-claude-plugin
 
+## Unreleased
+
+- `docs/mcp-architecture.md` gives the directory profile's 62 tools (50 reads, 12 that need their own approval) as
+  `docs/mcp-contract.json` lists them, and the full server's 65 tools and nine write scopes as its server card lists
+  them on 18 Dec 2026. `mora.write.knowledge` is not on the server card, so the guide no longer names it. The guide
+  links the Meta Ads, Google Ads and LinkedIn pages on mora-marketer.com.
+
 ## 0.16.12 — 2026-12-17
 
 - Eight skills (`ad-account-check`, `campaign-plan`, `content-performance-audit`, `daily-check`, `linkedin-b2b-campaign-plan`, `paid-ad-copy`, `tracking-and-landing-check`, `weekly-briefing`) had a description that strict YAML readers refused, so the skills installer and some agents skipped them. Each description is now quoted; the words are unchanged.

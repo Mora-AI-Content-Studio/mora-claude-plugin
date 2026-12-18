@@ -36,17 +36,26 @@ readiness. An account can hold more than one workspace (brand kit); `list_worksp
 question about one client's marketing is never answered with another's data. It is designed to reduce
 confident guesses about a business.
 
-Immediate personal LinkedIn text publishing uses an expiring approval bound to the exact post and destination. Shared ad-library tools return stored descriptions and links. They do not return the underlying media. The plugin's directory profile lists 57 tools: 47 reads and 10 that each need their own approval (see the README). This connection does not make pictures or video.
+Immediate personal LinkedIn text publishing uses an expiring approval bound to the exact post and destination. Shared ad-library tools return stored descriptions and links. They do not return the underlying media. The plugin's directory profile lists 62 tools: 50 reads and 12 that each need their own approval (`docs/mcp-contract.json`). This connection does not make pictures or video.
 Additional tools for reporting, copy checks and tool discovery include `find_ads`, `summarize_ad_patterns`, `get_workspace_insights`, `get_paid_delivery_status`, `get_paid_trend`, `get_paid_audience_delivery`, `get_conversion_setup`, `get_creative_performance`, `get_google_search_terms`, `audit_paid_account`, `check_copy`, `get_skill`, `search_tools`, `describe`.
 
-`/api/mcp?profile=compact` lists the same tools with lighter descriptions. There are four scopes. `mora.read` is
+`/api/mcp?profile=compact` lists the same tools with lighter descriptions. The full server lists 65 tools on its
+server card (`https://app.mora-marketer.com/.well-known/mcp/server-card.json`, 18 Dec 2026). Each tool that writes
+asks for its own consent scope: `mora.write.drafts`, `mora.write.briefs`, `mora.write.ad_drafts`,
+`mora.write.post_drafts`, `mora.write.video_plans`, `mora.publish.linkedin`, `mora.publish.social`,
+`mora.propose.ad_changes` and `mora.write.feedback`. Nothing in an ad account changes before a person approves it in
+Mora. `mora.read` is
 what a connection requests by default. `mora.read.ads` gates the ad-platform tools, including the five —
 `get_paid_campaign_performance`, `estimate_linkedin_audience`, `get_linkedin_campaign_setup`,
 `list_linkedin_matched_audiences`, and `get_linkedin_conversion_tracking` — and is obtained by step-up:
 calling any of them without it returns `403 insufficient_scope` with `scope="mora.read mora.read.ads"`,
 and the client re-authorizes so the account owner can approve ad reporting on its own consent line. A
-`mora.read` grant never receives ad data. Draft saves and knowledge-library writes use separate
-`mora.write.drafts` and `mora.write.knowledge` consent.
+`mora.read` grant never receives ad data.
+
+What an assistant can ask and do for each ad platform, and how Mora differs from the platform's own MCP server, is on
+[Meta Ads](https://www.mora-marketer.com/developers/mcp/meta-ads),
+[Google Ads](https://www.mora-marketer.com/developers/mcp/google-ads) and
+[LinkedIn](https://www.mora-marketer.com/developers/mcp/linkedin).
 
 ## Sign-in and request flow
 
