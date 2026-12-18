@@ -115,7 +115,7 @@ The official MCP Registry record is active at:
 https://registry.modelcontextprotocol.io/v0.1/servers/com.mora-marketer%2Fmora/versions/latest
 ```
 
-Namespace: `com.mora-marketer/mora`, verified by the mora-marketer.com domain. The current version is `1.1.0`, and `server.json` in this repository matches it.
+Namespace: `com.mora-marketer/mora`, verified by the mora-marketer.com domain. The current version is `1.1.1`, and `server.json` in this repository matches it.
 
 An older record, `io.github.Mora-AI-Content-Studio/mora` (1.0.3), is still listed. It was published under the GitHub org's previous name, which was renamed to `mora-marketer` on 17 December 2026, so it can no longer be updated. Use `com.mora-marketer/mora`.
 
