@@ -4,6 +4,8 @@ Repository: https://github.com/mora-marketer/mora-claude-plugin
 
 ## Unreleased
 
+- `main` is the default branch, and `master` is moved level with it. Claude's directory serves a reviewed commit, not
+  `master`, so the 0.16.3 freeze kept GitHub visitors, `npx skills`, Codex and Cursor's import on an old version.
 - `docs/mcp-architecture.md` gives the directory profile's 62 tools (50 reads, 12 that need their own approval) as
   `docs/mcp-contract.json` lists them, and the full server's 65 tools and nine write scopes as its server card lists
   them on 18 Dec 2026. `mora.write.knowledge` is not on the server card, so the guide no longer names it. The guide
