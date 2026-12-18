@@ -1,6 +1,6 @@
 ---
 name: linkedin-b2b-campaign-plan
-description: Plan a LinkedIn Ads campaign for a B2B offer: who to target, how big the audience is, which format fits, and whether conversion tracking is ready, from the account's real LinkedIn data in Mora. Use for "plan a LinkedIn ads campaign", "how big is this audience on LinkedIn", or "is my Insight Tag set up". It never creates or launches a campaign.
+description: "Plan a LinkedIn Ads campaign for a B2B offer: who to target, how big the audience is, which format fits, and whether conversion tracking is ready, from the account's real LinkedIn data in Mora. Use for \"plan a LinkedIn ads campaign\", \"how big is this audience on LinkedIn\", or \"is my Insight Tag set up\". It never creates or launches a campaign."
 argument-hint: "[offer and audience]"
 ---
 

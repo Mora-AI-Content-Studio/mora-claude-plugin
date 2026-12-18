@@ -1,6 +1,6 @@
 ---
 name: campaign-plan
-description: Plan the next campaign or ad test from a brand's real results in Mora: angles with evidence, a control and a variant, and the metric to watch. Use for "plan our next campaign", "what should we test next", or a launch plan for a new product.
+description: "Plan the next campaign or ad test from a brand's real results in Mora: angles with evidence, a control and a variant, and the metric to watch. Use for \"plan our next campaign\", \"what should we test next\", or a launch plan for a new product."
 argument-hint: "[product or goal]"
 ---
 

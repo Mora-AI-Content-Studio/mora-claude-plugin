@@ -1,6 +1,6 @@
 ---
 name: daily-check
-description: A morning check of a brand's Meta, Google and LinkedIn ad accounts in Mora: yesterday against the 7-day average, spend that stopped converting, delivery that stopped, and accounts that need reconnecting. Safe to run as a scheduled morning task. Use for "daily check", "morning check", or "anything wrong with my ads today". Not for a full audit (ad-account-check).
+description: "A morning check of a brand's Meta, Google and LinkedIn ad accounts in Mora: yesterday against the 7-day average, spend that stopped converting, delivery that stopped, and accounts that need reconnecting. Safe to run as a scheduled morning task. Use for \"daily check\", \"morning check\", or \"anything wrong with my ads today\". Not for a full audit (ad-account-check)."
 argument-hint: "[platform or workspace]"
 ---
 

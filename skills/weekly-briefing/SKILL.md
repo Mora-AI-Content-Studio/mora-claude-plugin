@@ -1,6 +1,6 @@
 ---
 name: weekly-briefing
-description: A weekly briefing on a brand's marketing in Mora: the one thing to fix this week, what's working, and what to ignore, across Meta, Google and LinkedIn ads and organic posts, against the week before. Use for "weekly briefing", "what should I focus on this week", or "marketing summary for Monday". Not for a deep dive into one campaign (ad-account-check).
+description: "A weekly briefing on a brand's marketing in Mora: the one thing to fix this week, what's working, and what to ignore, across Meta, Google and LinkedIn ads and organic posts, against the week before. Use for \"weekly briefing\", \"what should I focus on this week\", or \"marketing summary for Monday\". Not for a deep dive into one campaign (ad-account-check)."
 argument-hint: "[focus]"
 ---
 

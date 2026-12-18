@@ -1,6 +1,6 @@
 ---
 name: ad-account-check
-description: Find what is wasting spend or wearing out in a brand's Meta, Google and LinkedIn ad accounts, from Mora: account health, tired ads, weak creatives and tracking gaps. Use for "audit my ad account", "which ads are tired", "why did my CPA go up on this campaign", or "is this campaign worth keeping". Not for a quick "how are we doing" across paid and organic (marketing-performance-overview), Google search terms in depth (search-terms-review), or tracking and landing pages (tracking-and-landing-check).
+description: "Find what is wasting spend or wearing out in a brand's Meta, Google and LinkedIn ad accounts, from Mora: account health, tired ads, weak creatives and tracking gaps. Use for \"audit my ad account\", \"which ads are tired\", \"why did my CPA go up on this campaign\", or \"is this campaign worth keeping\". Not for a quick \"how are we doing\" across paid and organic (marketing-performance-overview), Google search terms in depth (search-terms-review), or tracking and landing pages (tracking-and-landing-check)."
 argument-hint: "[campaign or platform]"
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: paid-ad-copy
-description: Write ad copy for Meta, Google or LinkedIn from a brand's real voice, products and results in Mora: headlines, primary text, hook variants and a test plan. Saves an editable Meta draft only when asked. Use for "write ad copy", "headlines for our sale", or "new hooks for this product". Not for a whole campaign plan (campaign-plan) or other brands' ads (ad-library-research).
+description: "Write ad copy for Meta, Google or LinkedIn from a brand's real voice, products and results in Mora: headlines, primary text, hook variants and a test plan. Saves an editable Meta draft only when asked. Use for \"write ad copy\", \"headlines for our sale\", or \"new hooks for this product\". Not for a whole campaign plan (campaign-plan) or other brands' ads (ad-library-research)."
 argument-hint: "[product] [platform]"
 ---
 

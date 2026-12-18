@@ -2,6 +2,11 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
 
+## 0.16.12 — 2026-12-17
+
+- Eight skills (`ad-account-check`, `campaign-plan`, `content-performance-audit`, `daily-check`, `linkedin-b2b-campaign-plan`, `paid-ad-copy`, `tracking-and-landing-check`, `weekly-briefing`) had a description that strict YAML readers refused, so the skills installer and some agents skipped them. Each description is now quoted; the words are unchanged.
+- The README adds the `npx skills add` line for Cursor, GitHub Copilot, Gemini CLI and other agents.
+
 ## 0.16.11 — 2026-12-17
 
 - With no Shopify store, `list_products` returns `website_offerings`: the products and prices Mora read on the workspace's website. The brand brief, ad copy and campaign plan skills use them, named exactly as written, instead of saying there is no product to name.

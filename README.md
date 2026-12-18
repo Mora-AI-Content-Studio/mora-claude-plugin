@@ -1,7 +1,7 @@
 # Mora for Claude
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-0.16.7-green.svg)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.16.12-green.svg)](./CHANGELOG.md)
 [![Skills](https://img.shields.io/badge/skills-16-blueviolet.svg)](#skills)
 [![Mora AI MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/io.github.Mora-AI-Content-Studio/mora/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Mora-AI-Content-Studio/mora)
 
@@ -43,7 +43,18 @@ The first time Claude uses Mora, your browser opens Mora's sign-in. Tick the wor
 which reaches the same tools with older skills until Claude reviews the new version. Keep one copy, not both.
 
 **Only the connector**, without the skills: add a custom connector named Mora with
-`https://app.mora-marketer.com/api/mcp`. Codex and other clients: [docs/tools-and-data.md](docs/tools-and-data.md).
+`https://app.mora-marketer.com/api/mcp`. Codex: [docs/tools-and-data.md](docs/tools-and-data.md#codex).
+
+**Cursor, GitHub Copilot, Gemini CLI and other agents.** Install the skills with the
+[skills installer](https://github.com/vercel-labs/skills), then add the connector above as a remote MCP server named
+`mora` in your agent:
+
+```bash
+npx skills add https://github.com/Mora-AI-Content-Studio/mora-claude-plugin/tree/main
+```
+
+Add `--skill weekly-briefing` (or any name in the table below) for one skill, and `-a cursor` to choose the agent.
+Every Mora AI plugin and its install lines: [mora-plugins](https://github.com/Mora-AI-Content-Studio/mora-plugins).
 
 The same marketplace has [Mora AI for Paid Ads](https://github.com/Mora-AI-Content-Studio/mora-paid-ads-claude-plugin)
 (only the paid reports; Mora already includes them, so pick one) and
