@@ -112,11 +112,11 @@ Never silently turn `empty_input` or `error` into a positive performance claim. 
 The official MCP Registry record is active at:
 
 ```
-https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Mora-AI-Content-Studio%2Fmora/versions/latest
+https://registry.modelcontextprotocol.io/v0.1/servers/com.mora-marketer%2Fmora/versions/latest
 ```
 
-Namespace: `io.github.Mora-AI-Content-Studio/mora`.
+Namespace: `com.mora-marketer/mora`, verified by the mora-marketer.com domain. The current version is `1.1.0`, and `server.json` in this repository matches it.
 
-Verification method: GitHub publisher authentication for the `Mora-AI-Content-Studio` organization. The current official registry version is `1.0.3`.
+An older record, `io.github.Mora-AI-Content-Studio/mora` (1.0.3), is still listed. It was published under the GitHub org's previous name, which was renamed to `mora-marketer` on 17 December 2026, so it can no longer be updated. Use `com.mora-marketer/mora`.
 
 GitHub's VS Code registry endpoint (`https://api.mcp.github.com`) had no Mora listing at the time of this release and exposes no public self-service submission route. Do not describe it as a published listing until GitHub provides an onboarding path or the endpoint returns the Mora record.

@@ -1,15 +1,15 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.Mora-AI-Content-Studio/mora",
+  "name": "com.mora-marketer/mora",
+  "description": "Plan, write and check Meta, Google and LinkedIn ads from your brand, an ad library and your results.",
   "title": "Mora AI",
-  "description": "Your real brand, posts and ad results from Mora, inside your agent.",
-  "version": "1.0.3",
-  "websiteUrl": "https://www.mora-marketer.com",
   "repository": {
     "url": "https://github.com/mora-marketer/mora-claude-plugin",
     "source": "github",
     "id": "1323505315"
   },
+  "version": "1.1.0",
+  "websiteUrl": "https://www.mora-marketer.com/developers/mcp",
   "remotes": [
     {
       "type": "streamable-http",
