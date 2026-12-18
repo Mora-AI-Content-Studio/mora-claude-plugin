@@ -1,0 +1,17 @@
+{
+  "name": "mora",
+  "owner": {
+    "name": "Mora AI",
+    "email": "hello@mora-marketer.com"
+  },
+  "metadata": {
+    "description": "Mora's plugin for Cursor: the Mora MCP server, its skills and its agents."
+  },
+  "plugins": [
+    {
+      "name": "mora",
+      "source": "./",
+      "description": "Meta, Google and LinkedIn ad results, your brand and a library of other brands' ads, from your Mora account."
+    }
+  ]
+}

@@ -8,6 +8,10 @@ Repository: https://github.com/mora-marketer/mora-claude-plugin
   `docs/mcp-contract.json` lists them, and the full server's 65 tools and nine write scopes as its server card lists
   them on 18 Dec 2026. `mora.write.knowledge` is not on the server card, so the guide no longer names it. The guide
   links the Meta Ads, Google Ads and LinkedIn pages on mora-marketer.com.
+- Cursor plugin: `.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json` and `mcp.json` (the connector in
+  `.mcp.json` with Cursor's client ID), so Cursor can install the connector, the skills and the agents from this repository through
+  **Customize** > **From GitHub Repository**. Cursor signs in with a fixed client ID,
+  `https://www.mora-marketer.com/oauth/cursor-client.json`, the Client ID Metadata Document Mora's server reads.
 
 ## 0.16.12 — 2026-12-17
 
