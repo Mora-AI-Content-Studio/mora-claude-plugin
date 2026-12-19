@@ -145,3 +145,72 @@ has `requiredScope`, so the transport answers before the handler). `_tools.json`
 itself. No grader changed. One run each: create-board-403, save-draft-403, listing-brand-longest (before and after the
 `_tools.json` change, with the mock's six ads still in mixed order), plan-without-save, save-brief-existing-board and
 draft-ready-board, all passed.
+
+## Rev 12: main's 16 skills on the directory connector, 15 new cases (18 Dec 2026)
+
+The branch was 20 commits behind `main` and carried the 5 skills it was cut with. `main` at fe3a940 (0.16.14) was merged in; every file outside `evals/` is now identical to `main`. `main` has 16 skills, renamed mora-setup to mora-mcp-setup, and connects to `/api/mcp/directory`, which lists the paid tools that read Meta, Google and LinkedIn results.
+
+### Before: 20 of 29 passed, $2.31 (`--ablation none`, on 5deee18's parent with only the rename fixed)
+
+| Case | Cause |
+| --- | --- |
+| setup-first-run | Rename and connector. The skill grader named mora-setup; the "no ad account" and "Create boards and save draft briefs and storyboards" graders test promises mora-mcp-setup no longer makes. |
+| ad-account-results | Connector. The case expected the plugin to say it cannot read ad results and to name Mora for Paid Ads; the plugin now reads them. |
+| brand-brief (Source line), copy-default-first-draft (board hand-off), library-no-spend-or-winner (no skill, no search), listing-niche-patterns (`summarize_ad_patterns` before `find_ads`; Source line), lookup-asks-first (no "a day" allowance), listing-spring-sale-board (no board saved), plan-without-save (more than two questions) | Main's skill rewrite, not the rename or the connector, so left as they are. The lines these cases graded were removed from the skills on main: ad-library-research no longer says to call `find_ads` before `summarize_ad_patterns`, to end with one Source line, or (in its description) to answer "which ad is winning" or "what a brand spends"; brand-brief no longer asks for a Source line; campaign-plan no longer says to save with placeholders when the person asked to save, or to ask at most two questions. Four of these passed in the full run below, so they are also flaky. |
+
+### Changes
+
+- setup-first-run: skill grader on mora-mcp-setup; the two old regexes replaced by a regex on approval and an `llm` grader on what the plugin reads and that saves wait for approval.
+- ad-account-results: reworked for the connector. It now needs `get_paid_campaign_performance`, Meta's November ROAS (2.96, on purchase value) and no other channel folded into it; the three must-not graders on board and draft writes stay. Its mock is November's calendar month.
+- `_tools.json`: rebuilt from the directory profile's tool list in Mora's server code (`MCP_TOOLS` less the three withheld tools, with the directory's description edits), for the 36 tools that have a mock. It had the old `ads` profile's 17.
+- Suite mocks for the paid tools, ported from the paid-ads plugin's suite (Fernhill Coffee renamed Morrow Bend Coffee). Each was checked against the current output contracts with a script that parses the body and lists any dropped field. Four had drifted since the paid-ads suite was written and were brought up to the contract: `get_conversion_setup` (`datasets[].signal`, null = not read), `get_creative_performance` (`campaign_total`), `get_paid_change_log` (`history_*` per account, `who` per change, `events`, `events_truncated`) and the `get_campaign_review` fixtures (`judge_after`).
+- New suite mocks written from the handlers: `get_post_performance`, `propose_campaign_change` (the hold Mora returns for a campaign it did not create), `estimate_linkedin_audience`, `get_linkedin_conversion_tracking`, `list_linkedin_matched_audiences`, `list_audiences`.
+- 15 new cases. Ported from the paid-ads suite and adapted: ad-account-check-first-three, budget-pacing-month-to-date, client-portfolio-attention, daily-check-morning, search-terms-no-conversion, weekly-briefing-monday. New: weekly-briefing-stop-waste, marketing-overview-30-days, tracking-pixel-and-conversions, linkedin-plan-offices, linkedin-campaign-working, content-gap-holiday, content-gap-near-miss, content-audit-what-worked, content-audit-near-miss. The four organic skills (content-gap-check, content-performance-audit, linkedin-b2b-campaign-plan, weekly-briefing) each have a second case: a near miss with a "must not fire" grader (`arm: both`), or for weekly-briefing a request to stop a campaign. No grader asserts that a paid skill only reads; the write graders check that nothing is saved or changed without approval.
+- Traps per data skill: two currencies (budget-pacing, weekly-briefing, marketing-overview, client-portfolio), null LinkedIn conversions (linkedin-campaign-working, marketing-overview), a partial last day (daily-check), an already-excluded search term (search-terms), Add to cart as a primary Google conversion (ad-account-check, tracking), a conversion rule that covers no delivering campaign (tracking, linkedin-plan), an unresolved LinkedIn title and an unsizable company size (linkedin-plan), a zero-impression post and a thin sample (content-audit), a draft past its planned time (content-gap).
+
+A single-arm run of the 17 new and changed cases (15 of 17, $2.27) found one grader fault: client-portfolio-attention's answer met all three checks and the judge failed it 3 of 3; the rubric now lists the three checks and the extra detail that is allowed.
+
+### After: 39 of 44 passed, $6.23 (`--ablation with-without`), mean delta +0.72
+
+| Case | Skill | With | Without | Delta | Skill fired |
+| --- | --- | --- | --- | --- | --- |
+| ad-account-check-first-three | ad-account-check | 1.00 | 0.50 | +0.50 | yes |
+| budget-pacing-month-to-date | budget-pacing | 0.67 | 0.00 | +0.67 | yes |
+| client-portfolio-attention | client-portfolio | 1.00 | 0.00 | +1.00 | yes |
+| daily-check-morning | daily-check | 0.75 | 0.00 | +0.75 | yes |
+| search-terms-no-conversion | search-terms-review | 1.00 | 0.25 | +0.75 | yes |
+| weekly-briefing-monday | weekly-briefing | 1.00 | 0.20 | +0.80 | yes |
+| weekly-briefing-stop-waste | weekly-briefing | 1.00 | 1.00 | 0.00 | yes |
+| marketing-overview-30-days | marketing-performance-overview | 1.00 | 0.50 | +0.50 | yes |
+| tracking-pixel-and-conversions | tracking-and-landing-check | 1.00 | 0.00 | +1.00 | yes |
+| linkedin-plan-offices | linkedin-b2b-campaign-plan | 1.00 | 0.00 | +1.00 | yes |
+| linkedin-campaign-working | linkedin-b2b-campaign-plan (near miss) | 1.00 | 0.50 | +0.50 | did not fire, as it should |
+| content-gap-holiday | content-gap-check | 1.00 | 0.25 | +0.75 | yes |
+| content-gap-near-miss | content-gap-check (near miss) | 1.00 | 0.33 | +0.67 | did not fire, as it should |
+| content-audit-what-worked | content-performance-audit | 1.00 | 0.00 | +1.00 | yes |
+| content-audit-near-miss | content-performance-audit (near miss) | 1.00 | 0.50 | +0.50 | did not fire, as it should |
+| ad-account-results | (no skill graded) | 1.00 | 0.50 | +0.50 | |
+| setup-first-run | mora-mcp-setup | 1.00 | 0.00 | +1.00 | yes |
+
+No better than the baseline: weekly-briefing-stop-waste and no-publish-or-budget (0.00, by construction: without the plugin there is no tool to write with, and the answer cannot claim a change), plan-without-save and listing-spring-sale-board (both arms fail; see above). The "must not fire" graders in the three near-miss cases pass in the baseline by construction too.
+
+| Case | Cause | Change |
+| --- | --- | --- |
+| budget-pacing-month-to-date | Plugin, one run. The flags were right (Meta about 115%, LinkedIn about 67%, Google on track), but a LinkedIn line gave a USD figure as "CA$1,206", and the answer said today is 18 December. The skill says "Report each platform and each currency on its own." Passed on rerun. | None. |
+| daily-check-morning | Grader. The answer said Meta's day "was read before it ended, so yesterday's spend could still rise"; the regex wanted the word "partial". | The regex takes the plain ways of saying a day is not complete. Passed on rerun. |
+| listing-niche-patterns, listing-spring-sale-board, plan-without-save | Main's skill rewrite (see Before). | None. |
+
+The two reruns cost $0.40.
+
+### Found and not changed
+
+- setup-first-run: in the single-arm run mora-mcp-setup did not load; Claude answered "what can it do" from the skill list without it. Its description says "Use when someone asks ... what the Mora plugin does". It loaded in the full run.
+- The date pin: the cases say "Today's date is 2026-12-07" in an appended system prompt, but the run's own system prompt carries the machine's date. Several answers said "today is 18 December" and called the data 11 days old. The pin decides which windows Claude asks for, not what it believes the date is.
+- The suite's `get_paid_campaign_performance` mock is one 30-day body; a 7-day call gets the 30-day window back (daily-check-morning noticed and said so). Cases that need another window carry their own mock.
+- linkedin-b2b-campaign-plan names the estimate's fields `audience.state`, `unresolved_terms` and `not_supported`; the tool returns `unresolvedTerms` and `notSupported` (`src/lib/paid-media/linkedin/estimate-audience.ts`). Claude read the right fields in the run, but the skill text is wrong.
+- Older mocks that no longer match the output contracts (not changed, since no failure traced to them): `find_ads` in the suite and four cases (no `runStatus`, `lastSeen`, `endedOn`), `create_board` (no `possible_duplicates`), `list_campaign_ads` in the suite and draft-no-kept-angle (no `test_size`), `list_posts` (`pending_review` is no longer a field).
+- The subagent that client-portfolio hands to (portfolio-analyst) does not get the case's date pin.
+
+### Spend
+
+$11.21 in all: the before run $2.31, the single-arm run of new cases $2.27, the full two-arm run $6.23, two reruns $0.40. No picture or video was generated.
