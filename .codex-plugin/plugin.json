@@ -1,44 +1,38 @@
 {
   "name": "mora",
-  "version": "0.17.0",
-  "description": "Search ads other brands run, plan a campaign from your brand in Mora, and save the brief and editable Meta ad drafts to a board. No ad account needed.",
+  "version": "0.16.13",
+  "description": "Plan Meta, Google and LinkedIn ads from your Mora brand, ad library and campaign results, then save editable drafts to review in Mora.",
   "author": {
     "name": "Mora AI",
     "email": "hello@mora-marketer.com",
     "url": "https://www.mora-marketer.com"
   },
   "homepage": "https://www.mora-marketer.com/developers/mcp",
-  "repository": "https://github.com/Mora-AI-Content-Studio/mora-claude-plugin",
+  "repository": "https://github.com/mora-marketer/mora-claude-plugin",
   "license": "MIT",
   "keywords": [
     "mora",
-    "ad-library",
-    "competitor-ads",
-    "ad-copy",
-    "brand-voice",
-    "campaign-planning",
-    "ad-drafts",
+    "paid-ads",
     "meta-ads",
     "google-ads",
     "linkedin-ads",
-    "tiktok-ads",
-    "facebook-ads",
-    "instagram-ads",
-    "meta-ad-library",
-    "ad-inspiration",
-    "creative-research"
+    "ad-copy",
+    "campaign-planning",
+    "brand-voice",
+    "marketing",
+    "ecommerce"
   ],
   "skills": "./skills/",
   "mcpServers": {
     "mora": {
       "type": "http",
-      "url": "https://app.mora-marketer.com/api/mcp?profile=ads"
+      "url": "https://app.mora-marketer.com/api/mcp/directory"
     }
   },
   "interface": {
     "displayName": "Mora AI",
-    "shortDescription": "Ads other brands run, and your campaign plan in Mora.",
-    "longDescription": "Search Mora's library of ads other brands run on Meta, Google and LinkedIn, and read each one in words: its text, how long it ran and, where Mora has read it, its hook, angle and offer. Then write copy in your brand's voice from your products in Mora, plan a campaign and save the brief to a board in Mora, where the pictures are made. No ad account needed. Saving a board, a brief or a Meta ad draft works only in the workspaces you approve at sign-in, with that saving line ticked there. Nothing is published, scheduled or spent.",
+    "shortDescription": "Your real brand, posts and ad results, inside your agent.",
+    "longDescription": "Mora connects an agent to your own Mora account so it can use your brand, catalogue, audiences, posts and results. It reads by default. Board editors can separately authorize editable Meta single-image ad drafts. Saving a board draft, editing a brief and preparing an unscheduled LinkedIn draft each need their own approval. Personal LinkedIn text publishing requires a separate permission and human approval of each post in Mora.",
     "developerName": "Mora AI",
     "category": "Marketing",
     "capabilities": [
@@ -48,9 +42,9 @@
     ],
     "websiteURL": "https://www.mora-marketer.com/developers/mcp",
     "defaultPrompt": [
-      "What has AG1 run on Meta, and which ads ran the longest?",
-      "What do the long-running ads for coffee subscription brands have in common?",
-      "Plan a campaign for our spring sale and save the brief to a new board in Mora."
+      "Ground this draft in my Mora AI brand voice and catalogue.",
+      "Audit what my Mora AI content has actually learned.",
+      "Write paid-ad copy from my real brand and performance data."
     ],
     "brandColor": "#0C3A46"
   }

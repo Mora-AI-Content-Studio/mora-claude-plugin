@@ -6,7 +6,7 @@ This repository contains public connector configuration and workflow documentati
 and OAuth implementation are private Mora application code. Do not submit secrets, private runtime code,
 database identifiers, or customer data here.
 
-Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
+Repository: https://github.com/mora-marketer/mora-claude-plugin
 
 ## Safe use
 
@@ -15,22 +15,19 @@ Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
   `.mcp.json`, or shared configuration.
 - Mora uses OAuth 2.1 authorization code, public CIMD client identity, and PKCE S256. There is no public API-key
   program and no Dynamic Client Registration endpoint.
-- This plugin connects to `https://app.mora-marketer.com/api/mcp?profile=ads`. Mora's server asks for `mora.read`
-  when a client connects. Mora's sign-in page then shows every permission Mora has as its own line, whatever the app
-  asked for: ad reporting is ticked by default and every write permission is unticked. A connection reaches only the
-  workspaces the person ticks (an account with one workspace gets that one). All tools are account-scoped. This
-  plugin's tools use:
-  - `mora.read`: reading the brand, products, boards and Mora's shared ad library
-  - `mora.write.drafts`: new boards and board draft documents ("Create boards and save draft briefs and
-    storyboards", unticked by default)
-  - `mora.write.ad_drafts`: editable Meta single-image ad drafts ("Save editable Meta ad drafts", chosen per
-    workspace, unticked by default)
-  - `mora.write.feedback`: telling Mora's team an answer looked wrong ("Report answers that look wrong", unticked by
-    default)
-- A tool whose permission was not granted answers with a 403 that asks for it; nothing is saved until the person
-  ticks that line on Mora's sign-in page.
-- No tool on this connection reads an ad account, publishes, schedules or spends money. Ad reporting
-  (`mora.read.ads`) is ticked by default on the sign-in page, but no tool here uses it; the person may untick it.
+- Connections default to `mora.read`. Each of these is asked for separately, only when a tool needs it, and only for
+  the workspaces the person approves. All tools are account-scoped.
+  - `mora.read.ads`: ad-account reporting
+  - `mora.write.drafts`: board draft documents and new boards
+  - `mora.write.briefs`: editing a board's working brief
+  - `mora.write.post_drafts`: unscheduled LinkedIn text drafts
+  - `mora.write.ad_drafts`: editable Meta single-image ad drafts
+  - `mora.publish.linkedin`: publishing one personal LinkedIn text post the person approved in Mora
+  - `mora.publish.social`: scheduling one Instagram or LinkedIn picture post the person approved in Mora
+  - `mora.propose.ad_changes`: proposing a campaign change that an owner approves in Mora
+  - `mora.write.feedback`: telling Mora's team an answer looked wrong
+- Mora's server also supports `mora.write.knowledge` and `mora.write.reach` for other Mora connections; no tool in
+  this plugin asks for them.
 - The plugin runs no code on the user's machine and reaches only `app.mora-marketer.com`.
 - Treat tool output as private account data and do not forward it to another service without the account
   owner's direction.

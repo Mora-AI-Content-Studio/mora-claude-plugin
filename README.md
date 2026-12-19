@@ -1,154 +1,120 @@
 # Mora for Claude
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-0.17.0-green.svg)](./CHANGELOG.md)
-[![Skills](https://img.shields.io/badge/skills-5-blueviolet.svg)](#skills)
-[![Agents](https://img.shields.io/badge/agents-2-blueviolet.svg)](#agents)
-[![Tools](https://img.shields.io/badge/tools-14-0c3a46.svg)](#what-claude-can-do)
-[![Setup guide](https://img.shields.io/badge/setup%20guide-help%20center-0c3a46.svg)](https://www.mora-marketer.com/help/ai-assistants/connect-claude-to-mora)
+[![Version](https://img.shields.io/badge/version-0.16.13-green.svg)](./CHANGELOG.md)
+[![Skills](https://img.shields.io/badge/skills-16-blueviolet.svg)](#skills)
+[![Mora AI MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/io.github.Mora-AI-Content-Studio/mora/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Mora-AI-Content-Studio/mora)
 
-Search Mora's library of ads other brands run on Meta, Google and LinkedIn, and read each one in words: its text, how long it ran and, where Mora has read it, its hook, angle and offer. Then write copy in your brand's voice from your products in Mora, plan a campaign and save the brief to a board in Mora, where the pictures are made. No ad account needed.
+Mora gives Claude your real brand, your posts, the results from your Meta, Google and LinkedIn ad accounts, and a
+shared library of other brands' ads, so answers come from facts instead of guesses. Claude can also draft ads and posts
+and schedule Instagram and LinkedIn posts, each one only after you approve it in Mora.
+
+You sign in with a Mora account (the free plan works, no card). No API key. MIT licensed.
 
 ## What you can ask
 
-- "What has AG1 run on Meta, and which ads ran the longest?"
-- "What do the long-running ads for coffee subscription brands have in common?"
-- "Plan a campaign for our spring sale and save the brief to a new board in Mora."
+| Ask                                                                           | Skill                                                            |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| "Why did our Meta cost per purchase go up this month?"                        | [Ad account check](skills/ad-account-check/SKILL.md)             |
+| "Which Google search terms cost us money without converting?"                 | [Search terms review](skills/search-terms-review/SKILL.md)       |
+| "What are Glossier and Rhode running right now, and what do their ads share?" | [Ad library research](skills/ad-library-research/SKILL.md)       |
+| "Which posts did best last month, and what should we post next?"              | [Content performance](skills/content-performance-audit/SKILL.md) |
+| "Write five Meta headlines for our spring sale in our voice."                 | [Paid ad copy](skills/paid-ad-copy/SKILL.md)                     |
+| "Which of my clients need attention this week?"                               | [Client portfolio](skills/client-portfolio/SKILL.md)             |
 
-The third saves to your Mora workspace, so it needs **Create boards and save draft briefs and storyboards** ticked on Mora's sign-in page (see [Install](#install)); if it isn't, Claude's save asks for it and tries again once you tick it.
-
-Claude quotes what each ad says, how long it ran and whether Mora last saw it running. The library holds no spend or results for any ad, so Claude reports how long an ad ran, not how well it did.
-
-## What it needs
-
-- **For the ad library:** a free Mora account. Nothing else.
-- **For your brand and products:** a brand set up in a Mora workspace, and a Shopify store connected in Mora for the product list.
-- **For a saved board or brief:** tick **Create boards and save draft briefs and storyboards** on Mora's sign-in screen. It starts unticked. Without it, Claude's first save is refused with the line named; you reconnect Mora and tick it then. A Viewer of the workspace is not offered it.
-- **For an editable Meta ad draft:** tick **Save editable Meta ad drafts** for the workspace (it is chosen on its own; **Allow all** does not tick it), a board with an angle someone on your team kept in Mora, and an image a workspace owner or admin confirmed as your own (square or 4:5, JPEG or PNG). A board made from Claude starts with no angle, so its first save is the brief.
-
-Connecting uses no Mora credits. Mora has a free plan with no card ([pricing](https://www.mora-marketer.com/pricing)).
-
-## What it never does
-
-It never reads or changes an ad account, makes pictures or video, publishes or schedules anything, or spends money. Ads are made and published in Mora. For reading your Meta, Google and LinkedIn ad account results, Mora has a separate plugin, `mora-paid-ads`.
+Claude answers with your own numbers, one platform and one currency at a time, and says what it couldn't measure.
 
 ## Install
 
-### From Claude's plugin directory
+**Claude Code.** Add Mora AI's plugin marketplace, then install Mora:
 
-**[Open Mora in the directory](https://claude.ai/customize/plugins/id/a747d7f7-be72-4606-94ca-3ffc6e9e8ffe%40anthropic-plugin-directory?via=directory)** and select **Install**. The plugin adds Mora's connector and its five skills to Claude on the web, Desktop and Cowork, plus two agents in Cowork and Claude Code.
+```
+/plugin marketplace add mora-marketer/plugins
+/plugin install mora@mora-ai
+```
 
-In Claude Code on its own:
+The first time Claude uses Mora, your browser opens Mora's sign-in. Tick the workspaces Claude may read and select
+**Allow**. Claude Code doesn't update plugins from marketplaces outside Anthropic's own by itself: run
+`/plugin marketplace update mora-ai`, or turn on auto-update for `mora-ai` under `/plugin` > **Marketplaces**.
+
+**Claude on the web, Desktop and Cowork.** Open **Customize** > **Plugins** > **Add** > **Add marketplace**, paste
+`mora-marketer/plugins`, add **Mora**, then select **Connect** under **Connectors**. Mora is also in
+[Claude's plugin directory](https://claude.ai/customize/plugins/id/a747d7f7-be72-4606-94ca-3ffc6e9e8ffe%40anthropic-plugin-directory?via=directory),
+which reaches the same tools with older skills until Claude reviews the new version. Keep one copy, not both.
+
+**Only the connector**, without the skills: in Claude, add
+[Mora AI - Ads and Posts](https://claude.ai/directory/mora-ai-ads-and-posts) from the connector directory. It is the
+same connection this plugin uses, so having both signs you in once. Elsewhere, add a custom connector named Mora with
+`https://app.mora-marketer.com/api/mcp`. Codex: [docs/tools-and-data.md](docs/tools-and-data.md#codex).
+
+**Cursor.** This repository is also a Cursor plugin, with the connector, skills and agents. In Cursor, open
+**Customize**, choose **From GitHub Repository** and paste `https://github.com/mora-marketer/mora-claude-plugin`,
+then install **mora**. Cursor signs in to the connector with the client ID in `mcp.json`
+(`https://www.mora-marketer.com/oauth/cursor-client.json`, which Mora's server reads). To add only the connector, use
+**Add Mora to Cursor** on [mora-marketer.com/developers/mcp](https://www.mora-marketer.com/developers/mcp#install).
+
+**GitHub Copilot, Gemini CLI and other agents.** Install the skills with the
+[skills installer](https://github.com/vercel-labs/skills), then add the connector above as a remote MCP server named
+`mora` in your agent:
 
 ```bash
-claude plugin install mora-mora-ai-content-studio@anthropic-plugin-directory
+npx skills add https://github.com/mora-marketer/mora-claude-plugin/tree/main
 ```
 
-Then open Mora's plugin page (**Customize** > **Plugins** > **Mora**) and select **Connect** under **Connectors**. Sign in or create a Mora account (a new account can create its first workspace there). With several workspaces, tick the ones Claude may use and select **Continue**. On **Review access**, every saving line starts unticked: to save a campaign brief to a board, tick **Create boards and save draft briefs and storyboards**; for Meta ad drafts, also tick **Save editable Meta ad drafts**. **Also read ad reporting** is ticked by default; this plugin does not use it, so you may untick it. Then select **Allow**.
+Add `--skill weekly-briefing` (or any name in the table below) for one skill, and `-a cursor` to choose the agent.
+Every Mora AI plugin and its install lines: [mora-marketer/plugins](https://github.com/mora-marketer/plugins).
 
-### Connector only
-
-**[Add Mora to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Mora&connectorUrl=https%3A%2F%2Fapp.mora-marketer.com%2Fapi%2Fmcp%3Fprofile%3Dads)** fills in the name and address. By hand: **Customize** > **Connectors** > **Add custom connector**, name it Mora and paste:
-
-```text
-https://app.mora-marketer.com/api/mcp?profile=ads
-```
-
-On Team and Enterprise plans an owner adds the connector first.
-
-### Claude Code, from this repository
-
-In Claude Code 2.1.275 or later, one step:
-
-```
-/plugin install mora --marketplace Mora-AI-Content-Studio/mora-claude-plugin
-```
-
-On older versions:
-
-```bash
-claude plugin marketplace add https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
-claude plugin install mora
-```
-
-Install from the directory or from this repository, not both: each adds a server named `mora`.
+The same marketplace has [Mora AI for Paid Ads](https://github.com/mora-marketer/mora-paid-ads-claude-plugin)
+(only the paid reports; Mora already includes them, so pick one) and
+[Open Ad Audit](https://github.com/mora-marketer/open-ad-audit) (a free audit of any brand's ads, no account).
 
 ## Skills
 
-| Skill                                                      | Run in Claude Code          | What it does                                                                   |
-| ---------------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------ |
-| [Setup](skills/mora-setup/SKILL.md)                        | `/mora:mora-setup`          | Connecting, a first answer, and what to try next                               |
-| [Ad library research](skills/ad-library-research/SKILL.md) | `/mora:ad-library-research` | What a brand or niche runs, and the hooks, angles and offers its ads share |
-| [Brand brief](skills/brand-brief/SKILL.md)                 | `/mora:brand-brief`         | What the brand sells, who it is for and how it sounds                          |
-| [Campaign plan](skills/campaign-plan/SKILL.md)             | `/mora:campaign-plan`       | A plan from the brand, products and library, saved as a brief on a board       |
-| [Paid ad copy](skills/paid-ad-copy/SKILL.md)               | `/mora:paid-ad-copy`        | Meta, Google and LinkedIn copy in the brand's voice, checked before you see it |
+Each skill is a workflow Claude follows with Mora's tools. Open one to read exactly what it does; in Claude Code, run
+it by name.
 
-## What Claude can do
+| Skill                                                                    | Run in Claude Code                     | What it does                                                               |
+| ------------------------------------------------------------------------ | -------------------------------------- | -------------------------------------------------------------------------- |
+| [Setup](skills/mora-mcp-setup/SKILL.md)                                  | `/mora:mora-mcp-setup`                 | First connection, a first report and what to ask                           |
+| [Ad library research](skills/ad-library-research/SKILL.md)               | `/mora:ad-library-research`            | What a brand or niche runs now, its hooks and offers, and a board of picks |
+| [Ad account check](skills/ad-account-check/SKILL.md)                     | `/mora:ad-account-check`               | Account health, tired ads and what carries a campaign                      |
+| [Daily check](skills/daily-check/SKILL.md)                               | `/mora:daily-check`                    | Yesterday against the week, stopped delivery, possible tracking breaks     |
+| [Budget pacing](skills/budget-pacing/SKILL.md)                           | `/mora:budget-pacing`                  | Month-to-date spend against budget, and the month-end forecast             |
+| [Weekly briefing](skills/weekly-briefing/SKILL.md)                       | `/mora:weekly-briefing`                | The one thing to fix this week, what's working, what to ignore             |
+| [Client portfolio](skills/client-portfolio/SKILL.md)                     | `/mora:client-portfolio`               | One row per client workspace, with the ones that need attention            |
+| [Search terms review](skills/search-terms-review/SKILL.md)               | `/mora:search-terms-review`            | Google search terms, and the ones worth a look as negatives                |
+| [Tracking and landing check](skills/tracking-and-landing-check/SKILL.md) | `/mora:tracking-and-landing-check`     | Pixels and tags, conversion setup, and whether a landing page backs the ad |
+| [Marketing overview](skills/marketing-performance-overview/SKILL.md)     | `/mora:marketing-performance-overview` | Organic and paid, per channel, never blended                               |
+| [Content performance](skills/content-performance-audit/SKILL.md)         | `/mora:content-performance-audit`      | Which posts worked and what to post next                                   |
+| [Content gaps](skills/content-gap-check/SKILL.md)                        | `/mora:content-gap-check`              | What was planned against what went out                                     |
+| [Brand brief](skills/brand-brief/SKILL.md)                               | `/mora:brand-brief`                    | A brand and catalogue summary to share                                     |
+| [Paid ad copy](skills/paid-ad-copy/SKILL.md)                             | `/mora:paid-ad-copy`                   | Copy, hook variants and a test plan, checked against your brand            |
+| [Campaign plan](skills/campaign-plan/SKILL.md)                           | `/mora:campaign-plan`                  | A plan from what you already have, saved to a board when you ask           |
+| [LinkedIn B2B plan](skills/linkedin-b2b-campaign-plan/SKILL.md)          | `/mora:linkedin-b2b-campaign-plan`     | Audience, sizing, format and measurement                                   |
 
-The plugin's connection lists 14 tools. A tool outside this list cannot be called through it.
+In Cowork and Claude Code the plugin also adds four read-only agents for long jobs. The full list of Mora's tools, what
+each kind of saving does, and the agents: [docs/tools-and-data.md](docs/tools-and-data.md).
 
-| Area                | Tools                                                                    |
-| ------------------- | ------------------------------------------------------------------------ |
-| Workspace and brand | `list_workspaces`, `get_brand_profile`, `list_products`, `check_copy`    |
-| Ad library          | `find_ads`, `look_up_brand_ads`, `summarize_ad_patterns`                 |
-| Boards              | `list_projects`, `create_board`, `save_board_draft`, `list_campaign_ads` |
-| Meta ad drafts      | `list_campaign_draft_images`, `prepare_campaign_ad`                      |
-| Feedback            | `send_mora_feedback`                                                     |
+## What Claude can change
 
-Prompt: `competitor_ads`.
+Claude only reads until you say otherwise. Saving a brief or an editable Meta ad draft, preparing a LinkedIn post,
+scheduling an Instagram or LinkedIn picture post, and proposing to stop a campaign Mora made each need their own
+approval in Mora. Claude never spends money, changes a budget or targeting, or turns a campaign on or off. It doesn't
+make pictures or video; those are made in Mora's app. Connecting uses no Mora credits.
 
-- `look_up_brand_ads` reads a named brand's current Meta, Google and LinkedIn ads into Mora's shared library when it holds none. It uses a daily allowance, and Claude asks first.
-- `create_board` makes a board, with an optional first brief. `save_board_draft` adds a brief to a board that exists. Each save is a new editable document.
-- `prepare_campaign_ad` saves one editable Meta single-image ad under a kept angle, and returns a link to the editor in Mora.
-- `send_mora_feedback` tells Mora's team that an answer looked wrong. Emails and phone numbers are removed first. It needs the **Report answers that look wrong** line on the sign-in page.
+## What it sends
 
-## Data
-
-The plugin itself is Markdown and JSON. It runs no code on your computer. Everything goes through Mora's server at `app.mora-marketer.com`, signed in with your Mora account over OAuth, and only for the workspaces you approve.
-
-| What                                          | Where it goes                                                                                            | When                                              |
-| --------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| Tool calls (workspace, search words, filters) | Mora's server                                                                                            | Each time Claude calls a Mora tool                |
-| Draft copy to check                           | Mora's server (`check_copy`)                                                                             | When Claude checks a draft against your brand     |
-| Boards, briefs and Meta ad drafts             | Your Mora workspace                                                                                      | Only when you ask Claude to save                  |
-| A brand name                                  | Mora reads that brand's public ads from the Meta, Google and LinkedIn ad libraries (`look_up_brand_ads`) | Only for a brand you named that the library lacks |
-| A note that an answer looked wrong            | Mora's team (`send_mora_feedback`)                                                                       | Only when Claude reports a wrong answer           |
-
-Mora's privacy policy: https://www.mora-marketer.com/legal/privacy-policy
-
-## Agents
-
-In Cowork and Claude Code, the plugin adds two agents. Neither can run commands or edit files, and both are told to only read; they are not blocked from Mora's saving tools, so a save still happens only from the main conversation, when the person asks.
-
-| Agent                   | What it does                                                                                       |
-| ----------------------- | -------------------------------------------------------------------------------------------------- |
-| `ad-library-researcher` | Sweeps Mora's ad library for a brand or niche and returns the hooks, offers and formats it shares  |
-| `copy-checker`          | Checks draft ad copy against your brand's banned words, products and prices, and flags any figure that needs approved proof |
-
-## Codex
-
-The same repository is also a Codex plugin, with the same skills and server.
-
-```bash
-codex plugin marketplace add Mora-AI-Content-Studio/mora-claude-plugin
-codex plugin add mora@mora
-codex mcp login mora --scopes mora.read
-```
-
-Mora's sign-in page offers every permission as its own line, whatever scopes the app asks for, so tick the saving lines there as above. Asking for more scopes on the command line ticks nothing.
-
-## If something goes wrong
-
-| What you see                                 | What to do                                                           |
-| -------------------------------------------- | -------------------------------------------------------------------- |
-| No Mora tools                                | Remove the connector, add it again and start a new chat              |
-| A save asks for a permission                 | Reconnect Mora, tick that line and any other saving line you still want on Mora's sign-in page, and select **Allow**; Claude then tries again. A Viewer is not offered the saving lines |
-| A save says the workspace is unavailable     | Reconnect Mora and tick that workspace                               |
-| No products                                  | Connect your Shopify store in Mora, or tell Claude the product facts. If the note says the catalogue is withheld, the connection covers only some of the account's workspaces |
-| No angle on the board                        | Keep an angle on the board in Mora, then ask for the draft again     |
+The plugin is Markdown and JSON and runs no code on your computer. Claude sends each request to Mora's server at
+`app.mora-marketer.com`, signed in over OAuth, for the workspaces you approve. Every place data goes is listed in
+[docs/tools-and-data.md](docs/tools-and-data.md#data). Mora's privacy policy:
+https://www.mora-marketer.com/legal/privacy-policy
 
 ## More
 
-[Setup guide](https://www.mora-marketer.com/help/ai-assistants/connect-claude-to-mora) · [Connection page](https://www.mora-marketer.com/developers/mcp) · [Architecture](docs/mcp-architecture.md) · [Contract](docs/mcp-contract.json) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+[Setup guide](https://www.mora-marketer.com/help/ai-assistants/connect-claude-to-mora) ·
+[Connection page](https://www.mora-marketer.com/developers/mcp) · [Tools and data](docs/tools-and-data.md) ·
+[Architecture](docs/mcp-architecture.md) · [Typed results](docs/mcp-typed-results.md) ·
+[Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
-This repository (https://github.com/Mora-AI-Content-Studio/mora-claude-plugin) holds the connector settings and skills. The server runs inside Mora and is not published here. MIT licensed.
+This repository (https://github.com/mora-marketer/mora-claude-plugin) holds the connector settings and skills. The server runs inside Mora and is not published here.
+Support: support@mora-marketer.com.

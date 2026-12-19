@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "mora": {
+      "type": "http",
+      "url": "https://app.mora-marketer.com/api/mcp/directory",
+      "auth": {
+        "CLIENT_ID": "https://www.mora-marketer.com/oauth/cursor-client.json",
+        "scopes": [
+          "mora.read",
+          "mora.read.ads"
+        ]
+      }
+    }
+  }
+}

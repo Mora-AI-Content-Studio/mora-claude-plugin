@@ -1,15 +1,82 @@
 # Changelog
 
-Repository: https://github.com/Mora-AI-Content-Studio/mora-claude-plugin
+Repository: https://github.com/mora-marketer/mora-claude-plugin
 
-## 0.17.0 (2026-12-07)
+## 0.16.13 — 2026-12-18
 
-- The plugin has one job: ads other brands run, and your own campaign planned from them. It connects to `https://app.mora-marketer.com/api/mcp?profile=ads`, which lists 14 tools: the ad library, the brand and products, boards and briefs, editable Meta ad drafts, the copy check and feedback. No ad account is needed.
-- Five skills: ad-library-research, brand-brief, campaign-plan, paid-ad-copy and mora-setup (renamed from mora-mcp-setup). Each says what to do when Mora isn't connected and, where it applies, when the library has no ads for a brand or the workspace has no products.
-- campaign-plan and paid-ad-copy plan from the brand, its products and the ad library, and end by saving a brief to a board. They save an editable Meta draft only where the board has a kept angle and an image the workspace confirmed as its own.
-- Removed the skills and agents that read ad accounts, results, organic posts or LinkedIn posting, and the guide to tools this connection doesn't list. Reading ad account results moves to Mora's separate plugin, `mora-paid-ads`.
-- Two agents remain: ad-library-researcher and copy-checker.
-- The listing description, keywords, README, contract summary and Codex manifest describe the new tool list. Mora's sign-in page offers each saving permission unticked; the setup skill and README say which line to tick for each job, and a save that lacks one answers with a 403 that names it. The person reconnects Mora and ticks it, then Claude retries. A request to save is the yes; otherwise Claude offers once. The Codex login passes only `mora.read`: asking for the write scopes there ticked nothing on that page.
+- The plugin connects to `https://app.mora-marketer.com/api/mcp/directory`, the address of the Mora AI - Ads and Posts
+  connector in Claude's connector directory, in `.mcp.json`, the Codex manifest and Cursor's `mcp.json`. Someone with
+  both the connector and the plugin now has one connection and signs in once. The tools are the same 62. A copy
+  installed before this version asks you to sign in to Mora once more.
+- The description no longer says "read-only by default". It says what waits for your approval in Mora: drafts,
+  scheduled Instagram and LinkedIn posts and a proposal to stop a campaign.
+
+
+- `main` is the default branch, and `master` is moved level with it. Claude's directory serves a reviewed commit, not
+  `master`, so the 0.16.3 freeze kept GitHub visitors, `npx skills`, Codex and Cursor's import on an old version.
+- `docs/mcp-architecture.md` gives the directory profile's 62 tools (50 reads, 12 that need their own approval) as
+  `docs/mcp-contract.json` lists them, and the full server's 65 tools and nine write scopes as its server card lists
+  them on 18 Dec 2026. `mora.write.knowledge` is not on the server card, so the guide no longer names it. The guide
+  links the Meta Ads, Google Ads and LinkedIn pages on mora-marketer.com.
+- Cursor plugin: `.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json` and `mcp.json` (the connector in
+  `.mcp.json` with Cursor's client ID), so Cursor can install the connector, the skills and the agents from this repository through
+  **Customize** > **From GitHub Repository**. Cursor signs in with a fixed client ID,
+  `https://www.mora-marketer.com/oauth/cursor-client.json`, the Client ID Metadata Document Mora's server reads.
+
+## 0.16.12 — 2026-12-17
+
+- Eight skills (`ad-account-check`, `campaign-plan`, `content-performance-audit`, `daily-check`, `linkedin-b2b-campaign-plan`, `paid-ad-copy`, `tracking-and-landing-check`, `weekly-briefing`) had a description that strict YAML readers refused, so the skills installer and some agents skipped them. Each description is now quoted; the words are unchanged.
+- The README adds the `npx skills add` line for Cursor, GitHub Copilot, Gemini CLI and other agents.
+
+## 0.16.11 — 2026-12-17
+
+- With no Shopify store, `list_products` returns `website_offerings`: the products and prices Mora read on the workspace's website. The brand brief, ad copy and campaign plan skills use them, named exactly as written, instead of saying there is no product to name.
+- `get_brand_profile` gives one font pair and palette: the brand kit's current ones, the same Mora uses to make ads.
+- Needs Mora's server from the 17 Dec 11:05 build or later; before it, a workspace without a store still returns an empty list.
+
+## 0.16.10 — 2026-12-17
+
+- `prepare_linkedin_post` and `update_post_draft` take `image_urls`: public picture links Mora downloads and keeps its own copy of on the draft. A repeat save never replaces pictures already on a draft; `update_post_draft` replaces them, held to the `updated_at` Claude read, and new pictures clear an earlier approval.
+- `create_board` lists open boards in the same workspace from the last 30 days with the same name in `possible_duplicates`, so Claude can ask which one the person meant.
+- Asking `prepare_social_post` again for the same post returns its open approval instead of a second one.
+- Pictures on drafts need Mora's server from the 17 Dec 21:05 build or later; before it, a save with `image_urls` is refused.
+
+## 0.16.9 — 2026-12-17
+
+- `add_library_ads_to_board` puts ads from Mora's ad library on a campaign board as inspiration, as **Add to board** on Discover does: each ad is saved to the workspace's Saved, then added to a board you name or a new one. It answers each ad as added, already on the board or not found, with the board link. It uses `mora.write.drafts`. The connection lists 62 tools.
+- The ad library research skill ends by offering to put the ads the person picked on a board.
+- Needs Mora's server from 17 Dec 2026 or later; on an older server the tool is not listed.
+
+## 0.16.8 — 2026-12-17
+
+- The setup skill says how to save so the person can find it: a LinkedIn draft goes on a board (`board_id`) and a calendar day (`planned_for`) and stays a draft, and every save ends by telling the person the result's `where` line and link.
+- On accounts with several workspaces, every save passes `expect_workspace_name`; a `WORKSPACE_MISMATCH` means nothing was saved.
+- `check_social_post` checks Facebook, Instagram and LinkedIn posts by the rules Mora uses when it sends, including text posts.
+- The content gap check reads posts per board (`campaign_id`), flags `stale` posts and can look at what changed (`updated_since`).
+- `update_post_draft` moves or rewords a draft already on a board, and `list_projects` finds any board by name or from a post. The connection lists 61 tools.
+- Needs Mora's server from 17 Dec 2026 or later; on an older server these arguments are refused.
+
+## 0.16.7 — 2026-12-15
+
+- Three tools the server already serves are now documented: `query_ad_insights` (a live read-only question to Meta or Google that stored reads can't answer), `get_platform_suggestions` (Meta's suggestions or Google's Recommendations for one campaign) and `refresh_ad_account` (read a connected ad account again now). All three need ad reporting consent and change nothing in an ad account. The connection lists 60 tools.
+
+## 0.16.6 — 2026-12-14
+
+- Mora AI's marketplace comes first in the Claude app too (the directory review may take weeks); the directory stays as the second route. Matches Mora's site and help center.
+
+## 0.16.5 — 2026-12-14
+
+- In the Claude app, the README and the setup skill give Claude's directory first (one click, every current tool) and Mora AI's marketplace for the newest skills, as Mora's site and help center do. Claude Code still installs from the marketplace.
+
+## 0.16.4 — 2026-12-14
+
+- Install from Mora AI's plugin marketplace, `mora-marketer/plugins` (`/plugin install mora@mora-ai`), which serves the newest version. The setup skill gives it and the directory.
+- The README is shorter, in the shape of a skill repo: what to ask, install, the 16 skills with links, what Claude can change and what it sends. The tool list, every kind of saving, where data goes, the agents, client support, Codex and troubleshooting moved to `docs/tools-and-data.md`.
+- The Codex manifest's version matches the Claude manifest again.
+
+## 0.16.3 — 2026-12-11
+
+- Name, display name and author match the live 0.7.0 listing, so Claude's directory can accept the update.
 
 ## 0.16.2 — 2026-12-06
 
