@@ -20,7 +20,7 @@ Call `get_conversion_setup` (needs `mora.read.ads`). Report per platform:
 
 - **LinkedIn:** Insight Tag status and each conversion rule, enabled or not. A live tag with no rules counts nothing.
 - **Meta:** each Pixel and when it last fired (receiving, quiet for 7+ days, never). Conversions API health isn't tracked; say so if asked.
-- **Google:** each conversion action and whether it is primary. A secondary action doesn't feed bidding or the Conversions column.
+- **Google:** each conversion action and whether it is primary. A secondary action doesn't feed bidding or the Conversions column. A primary action for an early step (add to cart, page view, begin checkout) is counted as a conversion beside purchases, so Google's conversions and ROAS read high and bidding chases that step: say so plainly and never call the setup fine while one is primary.
 
 For LinkedIn Ads campaigns, `get_linkedin_conversion_tracking` shows which campaigns each rule covers.
 

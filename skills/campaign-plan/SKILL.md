@@ -10,7 +10,7 @@ argument-hint: "[product or goal]"
 
 If Mora's tools aren't available, Mora isn't connected yet. Say so, and point to the Mora plugin's page (**Customize** > **Plugins** > **Mora**), where **Connect** sits under **Connectors** (in Claude Code, `/mcp`). The mora-mcp-setup skill has the full steps. Don't invent brand facts or numbers while it's disconnected.
 
-Draft a campaign from the selected workspace’s brand, evidence and offer. When the user asks to save it, put the brief on their chosen existing board and return the saved document link or board link.
+Draft a campaign from the selected workspace’s brand, evidence and offer. When the user asks to save it, put the brief on the board they name, or make a new board with `create_board` when they ask for a new one or name one that doesn't exist, and return the saved document link or board link.
 
 ## When to use this
 
@@ -64,10 +64,12 @@ executed. Route those requests to `paid-ad-copy`, `content-performance-audit`, o
 7. Call `list_products` only when the campaign needs catalogue facts. Use returned product names, prices,
    and descriptions exactly, or `website_offerings` when the workspace has no store; empty both ways means no
    product facts are on record.
-8. Ask for the campaign objective, time horizon, primary platform, offer, and CTA when they are not
-   supplied. State any assumptions that remain after the question.
+8. Don't hold the plan for inputs. When the objective, time horizon, primary platform, offer or CTA is not
+   supplied, write the plan with a stated default or a named placeholder, and ask at most two questions
+   (offer and dates) in one message at the end. List every default under **Open inputs**. When the person
+   asked for the plan to be saved, save it with the placeholders; the questions go under **Open inputs**.
 9. Produce a plan with a specific objective, audience, angle sequence, content inventory, cadence, CTA
-   logic, evidence used, and open decisions. Separate recommended organic posts from paid-ad variants; the
+   logic, evidence used, and **Open inputs** (each default or placeholder used and what the person decides). Separate recommended organic posts from paid-ad variants; the
    public connection can draft copy but cannot create or manage campaigns.
 10. Close with **one concrete next step** the user can act on immediately, tied to what the tools actually
     returned (e.g. the single gap to fill before the plan is buildable, or the first slot to fill given
@@ -87,11 +89,21 @@ Before saving any brief or ad copy, run `check_copy` on the words and fix what i
 
 ## Saving
 
-1. Show the exact text, the board it goes to, and the approval it needs.
-2. Ask once: save it, or not now.
+1. A request to save is the yes: save without asking again. Otherwise show the exact text, the board it goes
+   to and the approval it needs, and offer once to save it.
+2. A new board: when the person asks for one, or names a board `list_projects` doesn't return, call
+   `create_board` first. If a board with a similar name exists, give the new one a distinct name and mention
+   the other. Never ask which existing board when they asked for a new one.
 3. Call the saving tool once.
 4. Report only what the result shows: the saved document or draft, and its link in Mora. Never say it was published or scheduled.
 5. If the result says an approval is missing, name that approval and stop. Don't retry.
+
+## Only saving
+
+When the person gives the brief's content and asks only to save it, skip the plan: call `list_workspaces` and
+`list_projects` to find the workspace and board (or `create_board` for a new one), save their words as a short
+Markdown brief with nothing added, and share the link. Their own brief is saved as written; any copy Claude
+writes still goes through `check_copy`. Offer a full plan afterwards.
 
 ## Review existing ads
 

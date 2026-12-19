@@ -2,6 +2,20 @@
 
 Repository: https://github.com/mora-marketer/mora-claude-plugin
 
+## 0.16.15 — 2026-12-18
+
+Fixes found by the plugin's evals:
+
+- campaign-plan makes a new board with `create_board` when asked for one, instead of asking which existing board.
+  It writes the plan with stated defaults and asks at most two questions at the end, and a request to save is the
+  yes. Saving a brief someone wrote themselves skips the plan.
+- ad-library-research reads ads with `find_ads` before counting patterns, says whether an ad runs only from its
+  run status, and ends with a Source line.
+- tracking-and-landing-check says a primary add-to-cart (or other early-step) Google conversion makes conversions
+  and ROAS read high.
+- linkedin-b2b-campaign-plan and the tool reference name the audience estimate's fields as it returns them:
+  `unresolvedTerms` and `notSupported`.
+
 ## 0.16.14 — 2026-12-18
 
 - `prepare_social_post` now prepares Facebook Page picture posts and carousels for a set time, as it does for Instagram

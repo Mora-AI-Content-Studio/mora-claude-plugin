@@ -72,10 +72,10 @@ campaign doing right now", use `marketing-performance-overview`.
    job functions, seniorities, industries, titles, or employers apply. Read `audience.state` before
    quoting a number: `measured` gives a real `total`, `below_floor` means LinkedIn has a real
    audience too small to report a specific count (state that, don't invent one), and
-   `unmeasurable` means the estimate itself failed structurally. Report any `unresolved_terms`
+   `unmeasurable` means the estimate itself failed structurally. Report any `unresolvedTerms`
    (a facet term that matched nothing on LinkedIn) back to the user rather than silently dropping
    it, and say plainly that company size and Matched Audiences aren't supported by this tool yet
-   (`not_supported`) if either comes up.
+   (`notSupported`) if either comes up.
 5. If retargeting or an existing contact/account list is part of the plan, call
    `list_linkedin_matched_audiences` to see this account's real synced segments and their member
    counts. This is **delivery-platform** audience data — retargeting/uploaded lists, keyed by
@@ -112,12 +112,12 @@ campaign doing right now", use `marketing-performance-overview`.
   confirms this, say so and ask which facet the user would loosen first, in order of how
   load-bearing it is to the message — don't silently drop a facet on their behalf.
 - **Company size and Matched Audiences are not sizeable through this tool yet.** `estimate_linkedin_audience`
-  reports them in `not_supported` rather than silently ignoring them — if the user wants either as a
+  reports them in `notSupported` rather than silently ignoring them — if the user wants either as a
   facet, say plainly that this connection can't size it and the real number will only be visible in
   the actual build surface (LinkedIn Campaign Manager or Mora's in-app wizard).
 - **Job title precision is real but the facet may not resolve.** `estimate_linkedin_audience`'s
   `resolved` object shows exactly which of the user's free-text terms LinkedIn actually matched to a
-  real targeting URN, and `unresolved_terms` shows which didn't — report both rather than assuming
+  real targeting URN, and `unresolvedTerms` shows which didn't — report both rather than assuming
   every term the user typed resolved to something real.
 
 ## Format choice
