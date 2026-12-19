@@ -150,7 +150,7 @@ draft-ready-board, all passed.
 
 The branch was 20 commits behind `main` and carried the 5 skills it was cut with. `main` at fe3a940 (0.16.14) was merged in; every file outside `evals/` is now identical to `main`. `main` has 16 skills, renamed mora-setup to mora-mcp-setup, and connects to `/api/mcp/directory`, which lists the paid tools that read Meta, Google and LinkedIn results.
 
-### Before: 20 of 29 passed, $2.31 (`--ablation none`, on 5deee18's parent with only the rename fixed)
+### Before: 20 of 29 passed, $2.31 (`--ablation none`, on 1e76e27: main's skills with only the rename fixed)
 
 | Case | Cause |
 | --- | --- |
@@ -170,7 +170,7 @@ The branch was 20 commits behind `main` and carried the 5 skills it was cut with
 
 A single-arm run of the 17 new and changed cases (15 of 17, $2.27) found one grader fault: client-portfolio-attention's answer met all three checks and the judge failed it 3 of 3; the rubric now lists the three checks and the extra detail that is allowed.
 
-### After: 39 of 44 passed, $6.23 (`--ablation with-without`), mean delta +0.72
+### After: 39 of 44 passed, $6.23 (`--ablation with-without`, on 060c601, plugin at fe3a940), mean delta +0.72
 
 | Case | Skill | With | Without | Delta | Skill fired |
 | --- | --- | --- | --- | --- | --- |
