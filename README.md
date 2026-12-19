@@ -1,13 +1,13 @@
 # Mora for Claude
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-0.16.13-green.svg)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.16.14-green.svg)](./CHANGELOG.md)
 [![Skills](https://img.shields.io/badge/skills-16-blueviolet.svg)](#skills)
 [![Mora AI MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/io.github.Mora-AI-Content-Studio/mora/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Mora-AI-Content-Studio/mora)
 
 Mora gives Claude your real brand, your posts, the results from your Meta, Google and LinkedIn ad accounts, and a
 shared library of other brands' ads, so answers come from facts instead of guesses. Claude can also draft ads and posts
-and schedule Instagram and LinkedIn posts, each one only after you approve it in Mora.
+and schedule Instagram, Facebook Page and LinkedIn picture posts, each one only after you approve it in Mora.
 
 You sign in with a Mora account (the free plan works, no card). No API key. MIT licensed.
 
@@ -98,7 +98,7 @@ each kind of saving does, and the agents: [docs/tools-and-data.md](docs/tools-an
 ## What Claude can change
 
 Claude only reads until you say otherwise. Saving a brief or an editable Meta ad draft, preparing a LinkedIn post,
-scheduling an Instagram or LinkedIn picture post, and proposing to stop a campaign Mora made each need their own
+scheduling an Instagram, Facebook Page or LinkedIn picture post, and proposing to stop a campaign Mora made each need their own
 approval in Mora. Claude never spends money, changes a budget or targeting, or turns a campaign on or off. It doesn't
 make pictures or video; those are made in Mora's app. Connecting uses no Mora credits.
 

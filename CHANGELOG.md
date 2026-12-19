@@ -2,6 +2,13 @@
 
 Repository: https://github.com/mora-marketer/mora-claude-plugin
 
+## 0.16.14 — 2026-12-18
+
+- `prepare_social_post` now prepares Facebook Page picture posts and carousels for a set time, as it does for Instagram
+  and LinkedIn. A Facebook Page post is scheduled only when you approve the exact pictures, words, Page and time in
+  Mora. It never posts to a personal Facebook profile. Words-only Facebook posts, video, X and TikTok are not covered.
+  The manifests, README and guides say so.
+
 ## 0.16.13 — 2026-12-18
 
 - The plugin connects to `https://app.mora-marketer.com/api/mcp/directory`, the address of the Mora AI - Ads and Posts

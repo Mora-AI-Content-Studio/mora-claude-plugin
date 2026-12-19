@@ -50,7 +50,7 @@ full schema, instead of reading the full catalog up front:
 - Proposing a change: `propose_campaign_change` proposes stopping a campaign Mora made or switching one of its
   ads off, with cited evidence. It needs `mora.propose.ad_changes` (owner or admin). Nothing changes in the ad
   account until the owner or an admin approves it in Mora; never report it as done.
-- Picture posts: `check_social_post` checks an Instagram or LinkedIn picture post or carousel against the network's
+- Picture posts: `check_social_post` checks an Instagram, Facebook Page or LinkedIn picture post or carousel against the network's
   rules and changes nothing. `prepare_social_post` (needs `mora.publish.social`) prepares one for a set time from pictures
   already in Mora and returns the approval link; it is scheduled only when the person approves it in Mora. Check it with
   `get_social_post_approval`. `list_calendar_posts` lists what is scheduled or published in a date range.
