@@ -12,5 +12,6 @@
   },
   "note": "No finished ads on this board yet. A person makes them in Mora, from the board.",
   "angles": [],
-  "ads": []
+  "ads": [],
+  "test_size": null
 }

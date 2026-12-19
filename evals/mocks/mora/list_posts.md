@@ -21,7 +21,6 @@
       "created_at": "2026-12-10T09:12:40+00:00",
       "updated_at": "2026-12-15T16:02:11.482913+00:00",
       "campaign_id": "c3e9b1f4-7a2d-4f6c-8e05-9b1a2d3c4e57",
-      "pending_review": false,
       "revision_number": null,
       "planned_time_passed": true
     },
@@ -37,7 +36,6 @@
       "created_at": "2026-12-09T11:00:00+00:00",
       "updated_at": "2026-12-09T11:30:00+00:00",
       "campaign_id": "c3e9b1f4-7a2d-4f6c-8e05-9b1a2d3c4e57",
-      "pending_review": false,
       "revision_number": null
     },
     {
@@ -52,7 +50,6 @@
       "created_at": "2026-12-01T10:00:00+00:00",
       "updated_at": "2026-12-02T15:00:00+00:00",
       "campaign_id": null,
-      "pending_review": false,
       "revision_number": null
     }
   ]
