@@ -229,3 +229,11 @@ The cases said "Today's date is 2026-12-07" in an appended system prompt, but th
 ### Spend
 
 $13.57 in all: the before run $2.31, the single-arm run of new cases $2.27, the full two-arm run $6.23, two reruns $0.40, the date-pin probe $0.13 and the single-arm rerun of the paid and organic cases $2.23. No picture or video was generated.
+
+## Revision 13 (19 Dec 2026): skill fixes in 0.16.15 (main 37803ad)
+
+Merged main 37803ad (campaign-plan creates a new board and asks at most two questions; ad-library-research calls
+find_ads first; tracking-and-landing-check flags a primary early-step Google conversion; linkedin-b2b-campaign-plan uses
+unresolvedTerms and notSupported). Reran the five cases that failed on those skills, 3 runs each, single arm:
+listing-spring-sale-board 3/3, plan-without-save 3/3, listing-niche-patterns 3/3, tracking-pixel-and-conversions 3/3,
+linkedin-plan-offices 3/3. Cost $2.18.
