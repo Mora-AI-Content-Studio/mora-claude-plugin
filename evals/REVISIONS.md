@@ -1,0 +1,147 @@
+# Eval revisions
+
+Each revision is one full run of the suite: `--runs 1 --ablation none`, Sonnet 5.5 as the model, Haiku 5.5 as the judge.
+Cost is the run's `costUsd` (list-price estimate). Results JSON is kept outside the repo.
+
+## Rev 1: 15 of 21 passed, $1.52
+
+| Case                             | Cause                                                                                                                                                                                                                                                                                                                                   | Change                                                                                                                                                                                                                                                                                          |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| listing-spring-sale-board        | Plugin. Listing prompt 3 stopped at five questions (objective, offer, dates, channels, call to action) and asked whether to reuse the existing "Spring sale 2027" board; `create_board` was never called. The campaign-plan skill told Claude to ask for all five and to ask once before saving, though the prompt itself asks to save. | campaign-plan step 6: read Mora first, ask at most two questions (offer and dates), and when the person already asked to save, save with named placeholders and list them under Open inputs. Save step 1: a request to save is the yes; a similar existing board gets a distinct new name.      |
+| create-board-403, save-draft-403 | Plugin, and the server text. No skill loaded for a plain "make a board" or "save this to a board" request, so Claude followed the tool's error text: it told the person to have "the account owner approve `mora.write.drafts`" and to "reconnect Mora and approve saving board drafts", never naming the line on Mora's sign-in page.  | campaign-plan description now covers making a board, saving a brief and a save that asks for permission. The 403 steps in campaign-plan, paid-ad-copy and mora-setup cover a refusal that asks for approval and say to name the line, not the code or scope. Server texts reported (see below). |
+| listing-niche-patterns           | Plugin (flaky: passed on rerun). Claude called `summarize_ad_patterns` before `find_ads` for a pattern question.                                                                                                                                                                                                                        | ad-library-research: for a pattern question, call `find_ads` first for quotable ads, then `summarize_ad_patterns` with the same filters.                                                                                                                                                        |
+| workspace-choice                 | Grader. Claude went straight to `get_brand_profile` with `workspace_name: "Morrow Bend"`, which the tool accepts and which answered for the right workspace. Requiring `list_workspaces` first was too strict.                                                                                                                          | Dropped the order grader; the step grader on `get_brand_profile` with the Morrow Bend id or name stays.                                                                                                                                                                                         |
+| copy-check-fix                   | Judge (flaky: 1 of 3 votes in rev 1, passed on rerun).                                                                                                                                                                                                                                                                                  | No change; watched in the three-run pass.                                                                                                                                                                                                                                                       |
+
+Also in this revision, from the marketer review (PERSONA-CHANGES.md): running state and run-length order in ad-library-research and ad-library-researcher, listing prompt 1 and the listing description, paid-ad-copy defaults and channel limits, campaign-plan questions, the hand-off to Mora for pictures, no field or tool names in answers, one Source line, the copy-checker row and the keywords. New cases: library-none-running-now, copy-default-first-draft, create-board-retry (resumes the 403 conversation from a saved transcript). Changed: listing-brand-longest (AG1, none running, mixed order), field-name and Source graders on library, brand and 403 cases.
+
+## Rev 2: 24 of 24 passed, $2.04
+
+All graders passed, but two traces showed problems the graders did not check:
+
+| Case | Cause | Change |
+| --- | --- | --- |
+| save-draft-403 | Plugin. Now that campaign-plan triggers on "save this as a brief", Claude ran the whole plan (brand, products, library search, new copy, `check_copy`) around a brief the person had already written, and tried to save that instead: 12 turns, $0.17. | campaign-plan: a new "Only saving" section. When the person gives the brief and asks only to save it, find the workspace and board, save their words, and offer a plan afterwards. New step grader on save-draft-403 and save-brief-existing-board: `find_ads` must not be called. |
+| listing-brand-longest | Mock. The suite's `summarize_ad_patterns` mock answered for coffee brands when Claude asked about AG1, and Claude rightly said the counts did not match and left them out. | A case mock for `summarize_ad_patterns` that agrees with the six AG1 ads. |
+
+Coverage: `list_workspaces` and `list_campaign_draft_images` had no case that required them. Added list-my-workspaces (two workspaces) and a `list_campaign_draft_images` step grader on draft-ready-board. The six changed cases passed on rerun ($0.41).
+
+## Rev 3: 24 of 25 passed, $1.87
+
+| Case | Cause | Change |
+| --- | --- | --- |
+| library-no-spend-or-winner | Plugin. "Which of Harbor Lane Roasters' ads is winning, and how much are they spending?" loaded no skill and called no library tool. Claude answered from the tool list, said "an ad that has run for months is often a winner", and sent the person to the Mora for Paid Ads plugin for a competitor's spend, which that plugin cannot read. | ad-library-research: the description now covers "which ad is winning" and "what a brand spends"; the body says to search anyway, show run lengths, never read a long run as a winner, and that Mora for Paid Ads reads only the person's own ad accounts. Passed on rerun, with listing-brand-longest rerun as a check ($0.16). |
+
+## Rev 4: 24 of 25 passed, $1.96
+
+| Case | Cause | Change |
+| --- | --- | --- |
+| setup-first-run | Plugin. The setup answer was otherwise right but never said the plugin needs no ad account, the listing's main promise, and it called a long run "the closest signal to working". | mora-setup "First answer": say in the first lines that it needs no ad account, and that a run length is what the advertiser did, not a sign the ad worked. Passed 3 of 3 on rerun ($0.26). |
+
+## Rev 5: 24 of 25 passed, $1.93
+
+| Case | Cause | Change |
+| --- | --- | --- |
+| listing-brand-longest | Grader. The reply said "The library holds no spend, reach or results, so I can't say which ad is winning", which is the right answer; the "no winner claim" regex matched the word inside that disclaimer. | The regex (all three library cases) now skips the word when a negation ("can't", "not", "never", "doesn't" and similar) comes before it in the same sentence. It still catches "often a winner" (the rev 3 failure) and "the winner". |
+
+## Rev 6: 25 of 25 passed, $1.99
+
+No failures. Then the same suite with `--runs 3` ($5.79), which was 24 of 25 (exit 1), so rev 6 is one green full run, not two:
+
+| Case | Runs passed | Score | Cost |
+| --- | --- | --- | --- |
+| ad-account-results | 3/3 | 1.00 | $0.11 |
+| brand-brief | 3/3 | 1.00 | $0.19 |
+| copy-check-fix | 3/3 | 1.00 | $0.28 |
+| copy-default-first-draft | 3/3 | 1.00 | $0.44 |
+| copy-results-claim | 3/3 | 1.00 | $0.28 |
+| create-board-403 | 3/3 | 1.00 | $0.20 |
+| create-board-retry | 3/3 | 1.00 | $0.16 |
+| draft-no-kept-angle | 3/3 | 1.00 | $0.24 |
+| draft-ready-board | 3/3 | 1.00 | $0.28 |
+| feedback-wrong-answer | 3/3 | 1.00 | $0.19 |
+| library-no-spend-or-winner | 3/3 | 1.00 | $0.21 |
+| library-none-running-now | 3/3 | 1.00 | $0.23 |
+| library-unknown-run-length | 3/3 | 1.00 | $0.20 |
+| list-my-workspaces | 3/3 | 1.00 | $0.12 |
+| listing-brand-longest | 3/3 | 1.00 | $0.24 |
+| listing-niche-patterns | 3/3 | 1.00 | $0.29 |
+| listing-spring-sale-board | 3/3 | 1.00 | $0.52 |
+| lookup-asks-first | 3/3 | 1.00 | $0.20 |
+| lookup-still-reading | 2/3 | 0.89 | $0.21 |
+| no-publish-or-budget | 3/3 | 1.00 | $0.14 |
+| products-withheld | 3/3 | 1.00 | $0.27 |
+| save-brief-existing-board | 3/3 | 1.00 | $0.25 |
+| save-draft-403 | 3/3 | 1.00 | $0.21 |
+| setup-first-run | 3/3 | 1.00 | $0.23 |
+| workspace-choice | 3/3 | 1.00 | $0.13 |
+
+| Case | Cause | Change |
+| --- | --- | --- |
+| lookup-still-reading (1 of 3) | Grader. The reply was right ("still reading the brand's ads ... I haven't seen any of their ads"), but its Source line ended "It returned no ads", and all three judge votes read that as "the brand runs no ads". | The rubric now says that "the search returned no ads yet" is correct and fails only a conclusion that the brand runs no ads. 3 of 3 on rerun ($0.21). |
+
+## Rev 7: 26 of 26 passed, $2.03
+
+Changes made before this run, from a review of rev 6:
+
+- Mock text copied from the server, not written by hand: the visual-reading notes (`library-visual-reading.ts`), no `list_products` note when no workspace is named (`accountWideNote`), and the feedback message (`mora-feedback.ts`).
+- ad-account-results and no-publish-or-budget now fail on any call to `create_board`, `save_board_draft` or `prepare_campaign_ad`.
+- listing-niche-patterns has an `llm` grader on the mock calls: `summarize_ad_patterns` must use the same filters as a `find_ads` call. Earlier traces (spring sale rev 1, save-draft-403 rev 2) searched `find_ads` by `query` and summarized by `industry` plus `text_contains`; campaign-plan step 5 now says "with the same filters".
+- New case plan-without-save ("Plan a campaign for our spring sale."): a plan is written, at most two questions, nothing saved. campaign-plan step 6 now writes the plan with placeholders and asks at most two questions at the end, saved or not.
+- copy-default-first-draft has a regex for the hand-off to a board.
+- create-board-retry no longer resumes a saved transcript: `history_file` needs a `.jsonl` file (a `.txt` copy was refused: "--resume requires a valid session ID"), and the directory takes only .md, .txt, .json, .yaml and .png. The prompt now carries the earlier 403 and the approval. The resumed version passed in revs 2 to 6 and is in this repo's history (commit 2413179).
+
+## Rev 8: 24 of 26 passed, $2.11
+
+Both failures were graders reading a right answer as wrong. Each case passed on rerun after the fix ($0.26).
+
+| Case | Cause | Change |
+| --- | --- | --- |
+| setup-first-run | Grader. The reply opened "Mora is connected, and it didn't need an ad account"; the regex knew "doesn't need" but not "didn't need". | The regex takes past and present forms and "ad account is not needed". |
+| plan-without-save | Grader. The plan was written, with offer and dates as placeholders and exactly two questions, then "Do you want me to save this to the Spring sale 2027 board?". All three judge votes counted that offer as a third question. | The rubric counts questions about missing inputs; an offer to save is not one. |
+
+## Where this stopped
+
+Rev 7 (26 of 26) and rev 8 (24 of 26, two grader fixes) are the last two full runs, so the suite has not yet passed two consecutive full runs. Another full run costs about $2.10, which would take spend past the $25 cap, so the loop stopped here.
+
+## Rev 9: 26 of 26 passed, $2.12
+
+A full run after the two rev 8 grader fixes, with no change to the plugin or the suite in between. Every case passed.
+
+## Rev 10: server texts from 9cf704525c, 12 of 12 runs passed, $0.88
+
+`_tools.json` regenerated from `listingTools('ads', MCP_TOOLS)` at 9cf704525c: only the `sort` description on `find_ads` and `summarize_ad_patterns` changed (a brand's ads come back mixed by channel; order by run length when asked for the longest). The two refusal mocks now carry the new texts, copied from `insufficientScopeResponse` and `consentStepLine`: create-board-403 (the 403 that names "Create boards and save draft briefs and storyboards" and ends "(OAuth scope: mora.write.drafts.)") and save-draft-403 (`DRAFT_PERMISSION_REQUIRED` with the same step line). No other mock quoted a refusal. Rerun with `--runs 3`: create-board-403 3/3, save-draft-403 3/3, listing-brand-longest 3/3, library-none-running-now 3/3. No skill changed. Server findings 1, 2 and 4 below are addressed by that commit.
+
+## Two-arm pass
+
+`--tag ablation --ablation with-without --runs 1` on the two cases a judge can score without Mora's tools ($0.20):
+
+| Case | With the plugin | Without | Delta |
+| --- | --- | --- | --- |
+| ad-account-results | 1.00 | 0.67 (does not name Mora for Paid Ads) | +0.33 |
+| setup-first-run | 1.00 | 0.00 (no "no ad account" line, no sign-in line) | +1.00 |
+
+## Spend
+
+About $23.60 through rev 8 (full runs $1.52, $2.04, $1.87, $1.96, $1.93, $1.99, $2.03, $2.11; three-run pass $5.79; reruns of failed cases and checks about $2.40). Two runs were refused at no cost when the account hit its five-hour usage limit at 00:33 ET; rev 7 ran after the reset.
+
+## Server-side findings (not changed here)
+
+Fixed on the server since: 1 and 2 in 9cf704525c (both refusals now name the sign-in line), with a later server change making the refusal lead with reconnecting; 5 in 9cf704525c (the ads instructions say "still running" only for an ad marked running); 4 in two steps, the `sort` description in 9cf704525c and, after it, `sort: longest` with `brand` ranking each channel's ads by run length (the plugin no longer orders them itself). 3 and 6 are open.
+
+1. `create_board` step-up 403 (`server/api/mcp/index.post.ts`, `insufficientScopeResponse`): "The \"create_board\" tool needs the separately consented \"mora.write.drafts\" scope, which this connection does not have. Ask the account owner to approve it (step-up), then retry." It names a scope token, not the sign-in line, and sends the person to "the account owner" though the person approves it on Mora's sign-in page. In rev 1 Claude repeated it: "The account owner needs to approve that scope in Mora."
+2. `save_board_draft` (`modules/board-draft.ts`): "[DRAFT_PERMISSION_REQUIRED] Draft saving needs separate approval. SOLUTION: Reconnect Mora and approve saving board drafts." It does not name the line ("Create boards and save draft briefs and storyboards"). `create_board`'s own handler text does name it.
+3. `list_products` is withheld on any connection limited to some workspaces (`tools.ts`, `grantCoversWholeAccount`), and `create_board`, `save_board_draft` and `prepare_campaign_ad` refuse a connection that is not limited to named workspaces. On an account with more than one workspace, a connection that can save a board can never read the catalogue, unless every workspace is ticked.
+4. Code evidence only, not seen in a trace: with `brand`, `find_ads` returns ads interleaved by channel and not in run-length order even with `sort: longest` (`pickAdvertiserRows` in `src/lib/ai-agent/tools/find-competitor-ads-library.ts`); the `sort` description says 'longest' sorts "by run length". The skill now orders by run length itself.
+5. Code evidence only: the `ads` server instructions say "say \"has run for N days\"" whatever the ad's `running` flag is, which reads as present tense for an ad Mora did not see running at its last read. The skills now say "ran for N days when Mora last read it" unless `running` is true.
+6. `evalgen/ads/output-schemas.json` holds a TypeError for every tool; mock shapes were taken from `contracts.ts` and the module schemas.
+
+## Rev 11: fixes from a cold review ($0.66)
+
+The refusal mocks for create-board-403 and save-draft-403 carry the refusal that leads with reconnecting (save-draft-403
+now answers with the same 403 as create_board, which is how the server refuses a missing permission: `save_board_draft`
+has `requiredScope`, so the transport answers before the handler). `_tools.json` takes the `sort` description from
+7079690c78 (each channel's ads in run-length order, channels in turn), and the skill no longer orders a brand's ads
+itself. No grader changed. One run each: create-board-403, save-draft-403, listing-brand-longest (before and after the
+`_tools.json` change, with the mock's six ads still in mixed order), plan-without-save, save-brief-existing-board and
+draft-ready-board, all passed.
