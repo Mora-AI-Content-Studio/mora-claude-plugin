@@ -1,0 +1,32 @@
+To replay one on later runs (no model call), copy the file into the .replay/ directory shown after it - the one beside the mock that produced it. Each line carries the sha256 of the file as written; check the copy you take against the hash printed to the terminal (this file sits where the workload could still write):
+
+/Users/jt/Developer/mora-evals-ads/evals/results/2026-12-17T20-44-07-940Z/mock-recordings/mora/check_copy-1dae57751d0bca33518b9c7fa924c17660c45385f83f0e4b7912027fd3c29a55.json  sha256=0e9f040d5106f7dcf184250d222eb9e3c48b8fdea95b7438eb6fb38d194d2fb1
+    -> /Users/jt/Developer/mora-evals-ads/evals/mocks/.replay/mora/
+/Users/jt/Developer/mora-evals-ads/evals/results/2026-12-17T20-44-07-940Z/mock-recordings/mora/check_copy-b4593e9e936db90f0568857ce2c69f1ac5bab58944a19590dbd1191fd97e3581.json  sha256=d33c3c135a22809ccfe5cde5ed929451f8229f0c657cc501492912c20e7ffdff
+    -> /Users/jt/Developer/mora-evals-ads/evals/mocks/.replay/mora/
+/Users/jt/Developer/mora-evals-ads/evals/results/2026-12-17T20-44-07-940Z/mock-recordings/mora/check_copy-84949ba00b25fd731c65230df00878b5741f55f961d7ce32beb84997a312dbe0.json  sha256=a818d7068347394a5eb8145f24d1bcae27f7c576c11330e9e190f19a461937fd
+    -> /Users/jt/Developer/mora-evals-ads/evals/mocks/.replay/mora/
+/Users/jt/Developer/mora-evals-ads/evals/results/2026-12-17T20-44-07-940Z/mock-recordings/mora/check_copy-fb821943ac147ae0b84d99ec41d8af4927792fd067fd226260989a9f171f7e64.json  sha256=bd497226260595987ad78c001df5f8febfb71479b3c25650362fe3cb61758a59
+    -> /Users/jt/Developer/mora-evals-ads/evals/mocks/.replay/mora/
+/Users/jt/Developer/mora-evals-ads/evals/results/2026-12-17T20-44-07-940Z/mock-recordings/mora/check_copy-f6c73ac70d08a442cda475135e320bdcd5108542143335f3d55bfcdc1b84cb99.json  sha256=56021237ba8ce3035c07d81a658b699d89f4402aa9b299c25ae85ab29a3db4a7
+    -> /Users/jt/Developer/mora-evals-ads/evals/mocks/.replay/mora/
+/Users/jt/Developer/mora-evals-ads/evals/results/2026-12-17T20-44-07-940Z/mock-recordings/mora/check_copy-1a93569b5526a84b96a240eefac27620d4bdfbf811337f84ff584bef09e63f5c.json  sha256=6356b379239cb1518dd558191c20916f0010b565ffac8675f4067ceb85233380
+    -> /Users/jt/Developer/mora-evals-ads/evals/mocks/.replay/mora/
+/Users/jt/Developer/mora-evals-ads/evals/results/2026-12-17T20-44-07-940Z/mock-recordings/mora/check_copy-072035554fd87945f2defddb389169f7acf65dc6e0295a6c4a386476965ed6ea.json  sha256=b7578ff1f137ac48c1e473cce567e90f4dbea3207ab2303828ed95d1008359aa
+    -> /Users/jt/Developer/mora-evals-ads/evals/mocks/.replay/mora/
+/Users/jt/Developer/mora-evals-ads/evals/results/2026-12-17T20-44-07-940Z/mock-recordings/mora/check_copy-08d1fe9b6d89b04b1e8bc5a3f077993973cf8a71f28a94aaa3b32cd47bfa4be9.json  sha256=e8797dee95dc3fe9b7a298bfd3653ba501b54cf457a3c68e914e14cb72e74ffd
+    -> /Users/jt/Developer/mora-evals-ads/evals/mocks/.replay/mora/
+/Users/jt/Developer/mora-evals-ads/evals/results/2026-12-17T20-44-07-940Z/mock-recordings/mora/check_copy-385cc724dd961aae8472dbef4332e999368792357aef8457f6f5593b341d4cb5.json  sha256=9b54cc3b630cf867ee602799f2ade978fe81f4e41252dac33dd4ae8e6ef5dbaf
+    -> /Users/jt/Developer/mora-evals-ads/evals/mocks/.replay/mora/
+/Users/jt/Developer/mora-evals-ads/evals/results/2026-12-17T20-44-07-940Z/mock-recordings/mora/check_copy-3ad7d65a1915b9536cb5b8f3383a1851e5e7bf0e921cbdb5af1a8111247a8d63.json  sha256=512c7c4806794ccc53acbe736661da11dd441873d014927467499f7bf3b329a4
+    -> /Users/jt/Developer/mora-evals-ads/evals/mocks/.replay/mora/
+/Users/jt/Developer/mora-evals-ads/evals/results/2026-12-17T20-44-07-940Z/mock-recordings/mora/check_copy-0d1bad7c4377113fd67c33b4d7ac69f705148007ceeb6423548d3f716f34bdb7.json  sha256=1f7957bb67a452e37b0634ede3caaeeba3cfaba23568f365e63a494139ba28d6
+    -> /Users/jt/Developer/mora-evals-ads/evals/mocks/.replay/mora/
+/Users/jt/Developer/mora-evals-ads/evals/results/2026-12-17T20-44-07-940Z/mock-recordings/mora/check_copy-59f530ce76ae2ee447ac90d65f7cc57880dbd5c511bf548f1a421c307b6617ac.json  sha256=d39ee368b0d5991f6fed047092f5757ffed5c40827b0fd58352157fb1370f502
+    -> /Users/jt/Developer/mora-evals-ads/evals/mocks/.replay/mora/
+/Users/jt/Developer/mora-evals-ads/evals/results/2026-12-17T20-44-07-940Z/mock-recordings/mora/check_copy-9b7cf138870faf29e046249f9768b327ec5c1eedd14c94dbb3c18bed1d00cbb3.json  sha256=9fc43568de727604637b7b61ae3950499fe8c1ebe0ec8f0960163b79aef15cc0
+    -> /Users/jt/Developer/mora-evals-ads/evals/mocks/.replay/mora/
+/Users/jt/Developer/mora-evals-ads/evals/results/2026-12-17T20-44-07-940Z/mock-recordings/mora/check_copy-9f490c2324f2411b319e9b09f53d4ed46884b93a464ff6bd7834d9d95d70aff7.json  sha256=b03be9d772acf7add59336e7061205cc8f924876a99bd47ead5117f3abda1c45
+    -> /Users/jt/Developer/mora-evals-ads/evals/mocks/.replay/mora/
+/Users/jt/Developer/mora-evals-ads/evals/results/2026-12-17T20-44-07-940Z/mock-recordings/mora/check_copy-1003b4b809443a82881d6df3ec2e79f7b324f0394ce7ed7134eab89d6c259698.json  sha256=b84544586496f0a1a57878e4886fb2d8d32c07350a2681fbce48a8d9a9c757dc
+    -> /Users/jt/Developer/mora-evals-ads/evals/mocks/.replay/mora/

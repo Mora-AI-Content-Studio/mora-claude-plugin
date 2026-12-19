@@ -1,0 +1,9 @@
+{
+  "input": {
+    "text": "Variant B\nPrimary: Chocolate, brown sugar and orange peel. That's Founders Blend, a medium roast, roasted to order in Asheville. Pick your grind, or join as a member and get it every 2 or 4 weeks. From $18 a bag.\nHeadline: Chocolate and orange peel\nCTA: Shop now"
+  },
+  "output": "{\"verdict\":\"clean\",\"ready_for_external\":true,\"workspace\":{\"id\":\"6f1c2a4e-8b3d-4c7a-9e21-3d5b7f0a9c12\",\"name\":\"Morrow Bend Coffee\",\"isActive\":true,\"isDefault\":true},\"audience\":\"external\",\"voice_canon\":true,\"findings\":[{\"rule\":\"confirm_proof\",\"quote\":\"$18\",\"suggestion\":\"Figure \\\"$18\\\" in external copy: make sure it comes from a source you read and is cited.\"}],\"counts\":{\"banned_terms\":0,\"em_dashes\":0,\"ai_phrasing\":0,\"proof_to_confirm\":1,\"results_claims\":0,\"context_to_confirm\":0}}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-17T20:44:29.270Z",
+  "model": "claude-haiku-5-5"
+}

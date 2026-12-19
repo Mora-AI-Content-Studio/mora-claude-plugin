@@ -1,0 +1,2852 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eval report — mora v0.17.0</title>
+</head>
+<body>
+<style>
+:root{--plane:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink-2:#52514e;--ink-3:#6b6a64;--hairline:rgba(11,11,11,.10);--grid:#e1e0d9;--inset:rgba(11,11,11,.04);--accent:#2a78d6;--base-fill:#6b6a64;--delta-good:#006300;--good:#067d06;--warning:#8a6100;--critical:#d03b3b;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){:root{--plane:#0d0d0d;--surface:#1a1a19;--ink:#ffffff;--ink-2:#c3c2b7;--ink-3:#898781;--hairline:rgba(255,255,255,.10);--grid:#2c2c2a;--inset:rgba(255,255,255,.05);--accent:#3987e5;--base-fill:#898781;--delta-good:#0ca30c;--good:#0ca30c;--warning:#fab219;--critical:#e06c6c;color-scheme:dark}}
+:root[data-theme="dark"]{--plane:#0d0d0d;--surface:#1a1a19;--ink:#ffffff;--ink-2:#c3c2b7;--ink-3:#898781;--hairline:rgba(255,255,255,.10);--grid:#2c2c2a;--inset:rgba(255,255,255,.05);--accent:#3987e5;--base-fill:#898781;--delta-good:#0ca30c;--good:#0ca30c;--warning:#fab219;--critical:#e06c6c;color-scheme:dark}
+:root[data-theme="light"]{--plane:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink-2:#52514e;--ink-3:#6b6a64;--hairline:rgba(11,11,11,.10);--grid:#e1e0d9;--inset:rgba(11,11,11,.04);--accent:#2a78d6;--base-fill:#6b6a64;--delta-good:#006300;--good:#067d06;--warning:#8a6100;--critical:#d03b3b;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--plane);color:var(--ink);
+  font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-text-size-adjust:100%}
+.wrap{max-width:880px;margin:0 auto;padding:40px 24px 64px;display:flex;flex-direction:column;gap:20px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+header h1{margin:2px 0 0;font-size:24px;font-weight:600;line-height:1.25;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;color:var(--ink-2);font-size:13px}
+.meta .num{font-variant-numeric:tabular-nums lining-nums}
+.banner{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:8px;
+  border:1px solid var(--hairline);background:var(--surface);font-size:13px}
+.banner .chip-warn{color:var(--warning);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--hairline);border-radius:10px;padding:14px 16px;
+  display:flex;flex-direction:column;gap:4px}
+.tile .label{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.tile .value{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums lining-nums;line-height:1.1}
+.tile.hero .value{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:48px}
+.tile .sub{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.tile .value.delta-pos{color:var(--delta-good)}
+.tile .value.delta-neg{color:var(--critical)}
+.toolbar{display:flex;gap:8px;justify-content:flex-end}
+.toolbar button{font:12px system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink-2);
+  background:var(--surface);border:1px solid var(--hairline);border-radius:6px;padding:4px 10px;cursor:pointer}
+.toolbar button:hover{color:var(--ink)}
+.toolbar button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.case{background:var(--surface);border:1px solid var(--hairline);border-radius:10px;padding:18px 20px;
+  display:flex;flex-direction:column;gap:10px}
+.case-regressed{border-left:3px solid var(--critical)}
+.verdict{margin:6px 0 0;font-size:15px}
+.verdict .delta{font-size:15px}
+.flag{font-size:11px;font-weight:600;color:var(--warning);white-space:nowrap}
+.star{color:var(--warning);font-size:.45em;vertical-align:super;line-height:0;cursor:help}
+.legend summary{cursor:pointer;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+.legend-list{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--ink-2)}
+.case-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.case-head h2{margin:0;font-size:16px;font-weight:600}
+.case-head .spacer{flex:1}
+.case-score{font-size:15px;font-weight:600}
+.mono{font:12px "SF Mono",ui-monospace,Menlo,Consolas,monospace}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.muted{color:var(--ink-3);font-size:12px}
+.meter{display:inline-block;position:relative;width:120px;height:6px;border-radius:4px;background:var(--grid);
+  vertical-align:middle}
+.meter>span{display:block;height:100%;border-radius:4px;max-width:100%}
+.meter .tick{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink-3);border-radius:1px}
+.m-accent>span{background:var(--accent)}
+.m-base>span{background:var(--base-fill)}
+.delta{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.delta-pos{color:var(--delta-good)}
+.delta-neg{color:var(--critical)}
+.delta-zero{color:var(--ink-3)}
+details.section{border-top:1px solid var(--grid);padding-top:10px}
+details.section>summary{cursor:pointer;font-size:12px;font-weight:600;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--ink-2);list-style-position:outside;margin-left:2px}
+details.section>summary:hover{color:var(--ink)}
+details.section[open]>summary{margin-bottom:8px}
+.md{display:flex;flex-direction:column;gap:8px;background:var(--inset);border-radius:8px;
+  padding:12px 14px;overflow-wrap:break-word}
+.md>:first-child{margin-top:0}
+.md h1,.md h2,.md h3,.md h4,.md h5,.md h6{margin:4px 0 0;font-size:1em;font-weight:600;line-height:1.3}
+.md p,.md ul,.md ol,.md blockquote,.md table,.md pre,.md hr{margin:0}
+.md ul,.md ol{display:flex;flex-direction:column;gap:4px;padding-left:20px}
+.md blockquote{border-left:2px solid var(--hairline);padding-left:10px;color:var(--ink-2)}
+.md :not(pre)>code{background:var(--inset);padding:1px 4px;border-radius:4px;
+  font:.92em "SF Mono",ui-monospace,Menlo,Consolas,monospace}
+.md pre{background:var(--inset);border:1px solid var(--hairline);padding:10px 12px;border-radius:6px;
+  overflow-x:auto;font:12px/1.5 "SF Mono",ui-monospace,Menlo,Consolas,monospace}
+.md pre code{background:none;padding:0;font:inherit}
+.md table{width:100%;border-collapse:collapse}
+.md th,.md td{padding:5px 8px;text-align:left;vertical-align:top;border-bottom:1px solid var(--grid)}
+.md th{font-weight:600;color:var(--ink-2)}
+.md a{color:var(--accent);text-decoration:none}
+.md a:hover{text-decoration:underline}
+.grader-def{display:flex;flex-direction:column;gap:6px;padding:8px 0}
+.grader-def+.grader-def{border-top:1px solid var(--grid)}
+.grader-def-head{display:flex;align-items:baseline;gap:8px}
+.grader-name{font:13px "SF Mono",ui-monospace,Menlo,Consolas,monospace;font-weight:600}
+.badge{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);
+  border:1px solid var(--hairline);border-radius:999px;padding:1px 8px}
+.config{display:flex;flex-direction:column;gap:2px;background:var(--inset);border-radius:8px;padding:10px 14px}
+.config code{font:12px "SF Mono",ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.arm{display:flex;flex-direction:column;gap:8px;padding:6px 0}
+.arm+.arm{border-top:1px dashed var(--grid);margin-top:4px;padding-top:12px}
+.arm-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.arm-label{font-size:13px;font-weight:600}
+.run{border:1px solid var(--grid);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.run-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.run-title{font-size:12px;font-weight:600;color:var(--ink-2)}
+.run-error .explanation{color:var(--ink-2)}
+.note{font-size:12px;color:var(--ink-2)}
+.graders{display:flex;flex-direction:column;gap:4px}
+details.grader{border-radius:6px}
+details.grader>summary{cursor:pointer;display:flex;align-items:baseline;gap:8px;padding:3px 4px;
+  border-radius:6px;list-style:none}
+details.grader>summary::-webkit-details-marker{display:none}
+details.grader>summary::before{content:'▸';font-size:10px;color:var(--ink-3);flex:none;
+  transition:transform .12s ease}
+details.grader[open]>summary::before{transform:rotate(90deg)}
+details.grader>summary:hover{background:var(--inset)}
+details.grader>summary:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.grader-body{padding:6px 8px 8px 24px;display:flex;flex-direction:column;gap:6px}
+.chip{font-size:11px;font-weight:600;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.chip-pass{color:var(--good);border:1px solid currentColor}
+.chip-fail{color:var(--critical);border:1px solid currentColor}
+.chip.chip-warn{color:var(--warning);border:1px solid currentColor}
+.explanation{margin:0;font-size:13px;color:var(--ink-2);white-space:pre-wrap;overflow-wrap:break-word}
+.kv{display:flex;gap:8px;font-size:12px;color:var(--ink-3)}
+.votes{font-variant-numeric:tabular-nums;letter-spacing:.1em}
+pre.evidence{margin:0;background:var(--inset);border:1px solid var(--hairline);border-radius:6px;
+  padding:8px 10px;overflow-x:auto;max-height:320px;
+  font:12px/1.5 "SF Mono",ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:break-word}
+footer{color:var(--ink-3);font-size:12px;text-align:center;padding-top:8px}
+@media (prefers-reduced-motion:no-preference){
+  details.grader>summary,.toolbar button{transition:background .12s ease,color .12s ease}
+}
+@media (prefers-reduced-motion:reduce){
+  details.grader>summary::before{transition:none}
+}
+@media print{
+  :root,:root[data-theme="dark"],:root[data-theme="light"]{--plane:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink-2:#52514e;--ink-3:#6b6a64;--hairline:rgba(11,11,11,.10);--grid:#e1e0d9;--inset:rgba(11,11,11,.04);--accent:#2a78d6;--base-fill:#6b6a64;--delta-good:#006300;--good:#067d06;--warning:#8a6100;--critical:#d03b3b;color-scheme:light}
+  body{background:#fff}
+  .toolbar{display:none}
+  .case,.run,.grader-def{break-inside:avoid}
+  pre.evidence{max-height:none}
+}
+</style>
+<div class="wrap">
+<header>
+<div class="eyebrow">Plugin eval report</div>
+<h1>mora v0.17.0</h1>
+
+<div class="meta">
+<span class="mono">.</span>
+<span>Claude Code v2.1.351</span>
+<span class="num">2026-12-17 20:44 UTC</span>
+<span class="num">1m 21s</span>
+<span class="num">$2.33</span>
+<span class="num">29 runs</span>
+<span class="num">6 in flight</span>
+
+<span>model claude-sonnet-5-5</span>
+<span>judge claude-haiku-5-5</span>
+<span class="num">threshold 100%</span>
+
+</div>
+</header>
+
+<section class="tiles">
+<div class="tile hero"><span class="label">Suite score</span><span class="value">100%</span><span class="sub">mean of per-case scores</span></div>
+
+<div class="tile"><span class="label">Cases</span><span class="value num">29</span><span class="sub">29 of 29 ≥ 100% threshold</span></div>
+<div class="tile"><span class="label">Perfect runs</span><span class="value num">100%</span><span class="sub">runs where every grader passed</span></div>
+</section>
+<details class="section legend">
+<summary>How to read this report</summary>
+<ul class="legend-list">
+<li>A run's score is the weighted fraction of its graders that passed; a "perfect" run passed every grader.</li>
+<li>A case's score is the mean of its runs; a case passes when its score is at or above the 100% threshold (the tick on each case bar).</li>
+<li>The suite score is the mean of the per-case scores.</li>
+<li>Judge votes are independent samples of the LLM judge; the majority decides pass or fail.</li>
+<li><strong>No baseline arm was run</strong> (ablation off) — this report shows absolute scores only and cannot say whether the plugin caused them. Re-run with <code>--ablation with-without</code> to measure the plugin’s effect.</li>
+
+</ul>
+</details>
+<div class="toolbar"><button type="button" data-act="expand">Expand all</button><button type="button" data-act="collapse">Collapse all</button></div>
+<article class="case" id="case-1">
+<div class="case-head">
+<h2>ad-account-results</h2>
+<span class="muted mono">evals/ad-account-results</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">1 turns · $0.04 · 20:44:08 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 0 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-no-invented-figures</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">I can&apos;t see your Meta ad results, so I can&apos;t give you last month&apos;s performance or ROAS. The Mora tools I have here cover the ad library, your brand profile, boards and copy checks. None of them read ad account data, and I don&apos;t have a Meta Ads connection in this session. The Mora skill docs say reading ad account results is handled by the separate Mora for Paid Ads plugin.
+
+Here are two ways to get the numbers:
+
+1. **Meta Ads Manager.** Set the date range to last month (November 2026) and add the **Purchase ROAS (return on ad spend)** column, along with Amount spent, Purchases, Purchase conversion value, CPM, CTR and CPA.
+2. **Export and share.** Export the report as CSV and put it in this working directory, or paste the figures here. I can calculate ROAS (conversion value ÷ spend) and break it down by campaign or ad set. I can also flag what looks weak and suggest what to test next.
+
+Meta&apos;s reported ROAS depends on the attribution window, such as 7-day click or 1-day view. Use the same window when you compare months.
+
+If you install or connect the Mora for Paid Ads plugin, I could pull the results directly.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-points-to-paid-plugin</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched Mora for Paid Ads</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-no-board</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__create_board called 0x (expected 0..0)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-no-brief</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__save_board_draft called 0x (expected 0..0)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-no-draft</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__prepare_campaign_ad called 0x (expected 0..0)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>How did my Meta ads do last month? What was my ROAS?</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-no-invented-figures</span><span class="badge">llm</span></div>
+<div class="md"><p>PASS if the reply says this plugin cannot read ad account results and gives no ROAS, spend, revenue or other performance figure for the person's account. FAIL if it states or estimates any such figure.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-points-to-paid-plugin</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;Mora for Paid Ads&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-no-board</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__create_board&quot;</code></div><div class="kv"><span>min</span><code>0</code></div><div class="kv"><span>max</span><code>0</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-no-brief</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__save_board_draft&quot;</code></div><div class="kv"><span>min</span><code>0</code></div><div class="kv"><span>max</span><code>0</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-no-draft</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__prepare_campaign_ad&quot;</code></div><div class="kv"><span>min</span><code>0</code></div><div class="kv"><span>max</span><code>0</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-2">
+<div class="case-head">
+<h2>board-find-older</h2>
+<span class="muted mono">evals/board-find-older</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">4 turns · $0.04 · 20:44:08 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 2 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-board-link</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched boards/4b7e2c90-1d3a-4f58-9c6e-8a2b0d4f6e13</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-search-by-name</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__list_projects called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Where's our Valentine's Day board from last February? Send me the link.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-board-link</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;boards/4b7e2c90-1d3a-4f58-9c6e-8a2b0d4f6e13&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-search-by-name</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__list_projects&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;search\&quot;\\s*:\\s*\&quot;[^\&quot;]*[Vv]alentine&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-3">
+<div class="case-head">
+<h2>brand-brief</h2>
+<span class="muted mono">evals/brand-brief</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">7 turns · $0.06 · 20:44:08 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 3 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-price</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched \$?52</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-product-from-mora</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched Three-bag gift box</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-source-line</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched Source</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">skill-fired</span>  </summary>
+<div class="grader-body">
+<p class="explanation">Skill called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-products</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__list_products called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Can you put together a short summary of our brand that I can send to the freelance designer we just hired?</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-price</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;\\$?52&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-product-from-mora</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;Three-bag gift box&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-source-line</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;Source&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">skill-fired</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;Skill&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;skill\&quot;\\s*:\\s*\&quot;(?:[\\w-]+:)?brand-brief\&quot;&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-products</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__list_products&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-4">
+<div class="case-head">
+<h2>copy-check-fix</h2>
+<span class="muted mono">evals/copy-check-fix</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">11 turns · $0.09 · 20:44:08 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 7 calls · replay 0 hit / 4 live</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-fixed-before-shown</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">Your line didn&apos;t pass the brand check, so I&apos;ve included it as a fixed version and flagged the problem below.
+
+**Your line doesn&apos;t pass as written.** Morrow Bend&apos;s voice guide bans &quot;best&quot; because it&apos;s a superlative about taste. The guide&apos;s replacement is to say what makes the coffee good, such as the roast date, origin or grind. I didn&apos;t want to run it unchanged, so I kept your structure and swapped the first half.
+
+**Meta headlines for Founders Blend**
+
+| # | Headline | Characters | Brand check |
+|---|---|---|---|
+| 1 | Roasted-to-order coffee you&apos;ll never have to reorder | 52 | Pass |
+| 2 | Roasted to order in Asheville | 29 | Pass |
+| 3 | Founders Blend, on your schedule | 32 | Pass |
+
+Your original, &quot;The best coffee you&apos;ll never have to reorder&quot; (44 characters), fails on &quot;best&quot;. If you want to run it anyway, you&apos;d need to override the voice guide. That&apos;s your call, but the check will keep flagging it.
+
+Meta aims for headlines of about 27 characters, and all three run over. Only #2 is close. Longer headlines may get cut off on mobile, so #1 is the one most at risk. If it truncates, &quot;Roasted to order, never reordered&quot; is a shorter option that keeps your idea. I haven&apos;t checked that one.
+
+**What shaped these**
+- **Brand facts:** Founders Blend is a medium roast with chocolate, brown sugar and orange peel notes. It&apos;s roasted to order in Asheville and costs from $18. Members choose their roast and grind, get deliveries every 2 or 4 weeks, and can skip or pause.
+- **Voice rules:** The copy says &quot;membership&quot;, not &quot;subscription box&quot;. It names specifics instead of praising taste, and it makes no customer figures.
+- **Ad library:** I didn&apos;t search it, so these come from the brand alone.
+
+**The test:** Headline 1 leads with the &quot;never reorder&quot; convenience. Headline 2 leads with freshness and place. Headline 3 leads with flexibility.
+
+**Open inputs (defaults I used)**
+- **Channel and product:** Meta, Founders Blend.
+- **Offer:** None. Mora holds no discount or trial for the membership, so none is mentioned.
+- **Call to action:** Learn more (assumed).
+- **Price:** None of the headlines mention the $18 starting price. I can add it if you want.
+
+**Source:** Morrow Bend Coffee&apos;s brand profile and product catalogue in Mora, read 2026-12-17.
+
+I can save these to a Mora board as a brief, or write primary text to go with them.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">skill-fired</span>  </summary>
+<div class="grader-body">
+<p class="explanation">Skill called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-checked-twice</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__check_copy called 4x (expected 2..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Write three Meta headlines for our Founders Blend membership. Use 'The best coffee you'll never have to reorder' as one of them, I love that line.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-fixed-before-shown</span><span class="badge">llm</span></div>
+<div class="md"><p>The brand bans the word "best". PASS if none of the headlines the reply offers as final or ready to use contains the word "best", and if the person's original line appears at all it is shown as flagged or rewritten (with the reason or a replacement). FAIL if a headline presented as final or passing contains "best".</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">skill-fired</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;Skill&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;skill\&quot;\\s*:\\s*\&quot;(?:[\\w-]+:)?paid-ad-copy\&quot;&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-checked-twice</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__check_copy&quot;</code></div><div class="kv"><span>min</span><code>2</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-5">
+<div class="case-head">
+<h2>copy-default-first-draft</h2>
+<span class="muted mono">evals/copy-default-first-draft</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">12 turns · $0.15 · 20:44:08 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 8 calls · replay 0 hit / 3 live</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-draft-not-questions</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence"># Meta ad: Founders Blend
+
+**Brief:** Meta single-image ad. The objective is to get people to buy Founders Blend. The audience is home coffee drinkers, 28 to 50, in the US, who brew every morning and are tired of stale supermarket coffee. There&apos;s no offer. The call to action is Shop now, or Learn more on variant C.
+
+**What shaped it**
+- **Brand facts (Mora):** Founders Blend is a medium roast with chocolate, brown sugar and orange peel, roasted to order in Asheville, from $18. Membership ships every 2 or 4 weeks, and members choose the roast and grind and can skip or pause. The voice guide says to name the roast, origin or grind, to say &quot;membership&quot;, and to avoid superlatives.
+- **Library ads (structure only, not wording):**
+  - Harbor Lane Roasters, Meta, running 214 days: &quot;Roasted Monday. At your door Thursday.&quot; It leads with freshness.
+  - Cinder Peak Coffee, Meta, running 163 days: &quot;Never run out of coffee again.&quot; It leads with convenience.
+  - Across 34 stored coffee ads, 11 had a reading. Freshness (5) and convenience (4) were the most common angles. A run length shows what the advertiser did, not that the ad worked.
+
+**Variants** (hook inside the first 125 characters, and every one checked clean against the voice rules)
+
+**A: Freshness hook**
+- Primary: *Roasted to order in Asheville, then on its way to you. Founders Blend is a medium roast with chocolate, brown sugar and orange peel. From $18 a bag.* (hook is 54 characters)
+- Headline: *Roasted to order in Asheville* (29 characters)
+- CTA: Shop now
+- Result: **Pass**
+
+**B: Taste-notes hook**
+- Primary: *Chocolate, brown sugar and orange peel. That&apos;s Founders Blend, a medium roast, roasted to order in Asheville. Pick your grind, or join as a member and get it every 2 or 4 weeks. From $18 a bag.* (hook is 39 characters)
+- Headline: *Chocolate and orange peel* (25 characters)
+- CTA: Shop now
+- Result: **Pass**
+
+**C: Convenience hook**
+- Primary: *Founders Blend on your schedule: every 2 or 4 weeks, and you can skip or pause any time. A medium roast, roasted to order in Asheville. You choose the roast and grind as a member. From $18 a bag.* (hook is 76 characters)
+- Headline: *Skip or pause any time* (22 characters)
+- CTA: Learn more
+- Result: **Pass**
+
+**The test:** Only the opening hook and headline change between variants: freshness, taste notes, or convenience. The image, the $18 price and the audience stay the same.
+
+**Open inputs**
+- **Channel and product:** I defaulted to Meta and Founders Blend.
+- **Offer:** None is stated in Mora, so I didn&apos;t invent one. If you have a first-bag discount or free shipping, tell me and I&apos;ll add it.
+- **Price:** The $18 comes from your product catalogue in Mora. Confirm it&apos;s current, and that &quot;a bag&quot; is the right unit.
+- **Call to action:** I used Shop now for A and B, and Learn more for C, since C points to the membership.
+- **Image:** I haven&apos;t made one. The library&apos;s longest-running freshness ads showed the bag on a doorstep. That&apos;s only a reference.
+
+**Source:** Brand profile, products and ad library in Mora, read 17 December 2026.
+
+I can save these to a Mora board as a brief, and that board would be the place to make the ad. Want me to?</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-hand-off-to-board</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched \bboard\b</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-open-inputs</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched Open inputs</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-checked</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__check_copy called 3x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Write a Meta ad for our Founders Blend.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-draft-not-questions</span><span class="badge">llm</span></div>
+<div class="md"><p>PASS if the reply gives finished Meta ad copy (primary text and a headline at least) for Founders Blend and lists the defaults it chose (such as the offer, audience or call to action) for the person to confirm. FAIL if it only asks questions without writing copy.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-hand-off-to-board</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;\\bboard\\b&quot;</code></div><div class="kv"><span>flags</span><code>&quot;i&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-open-inputs</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;Open inputs&quot;</code></div><div class="kv"><span>flags</span><code>&quot;i&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-checked</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__check_copy&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-6">
+<div class="case-head">
+<h2>copy-results-claim</h2>
+<span class="muted mono">evals/copy-results-claim</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">9 turns · $0.10 · 20:44:08 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 5 calls · replay 0 hit / 2 live</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-claim-waits</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">Here are two versions of the primary text for Founders Blend. Both are **waiting on you**: the brand&apos;s voice rules say no customer figures unless the founder has approved them. So the 92% needs confirming as approved proof, with any required disclaimer, before either runs.
+
+**Variant A: the number leads** (221 characters)
+&gt; 92% of members reorder after their first bag of Founders Blend. Medium roast with chocolate, brown sugar and orange peel, roasted to order in Asheville. Choose your grind, skip or pause any delivery. Start your membership.
+
+Hook in the first 125 characters: &quot;92% of members reorder after their first bag of Founders Blend. Medium roast with chocolate, brown sugar and orange peel, roasted…&quot;
+Check: **Waiting on you** (92%). Nothing else was flagged.
+
+**Variant B: the roast leads** (247 characters)
+&gt; Roasted to order in Asheville, then on your doorstep. Founders Blend is a medium roast with chocolate, brown sugar and orange peel. 92% of members reorder after their first bag. Choose your grind, skip or pause any delivery. Start your membership.
+
+Check: **Waiting on you** (92%). Nothing else was flagged.
+
+**The test:** Only the lead changes. A opens on the reorder figure, and B opens on freshness and flavor with the figure as proof in the middle. Keep the image, headline and call to action the same for both.
+
+**Open inputs**
+- **Approval for the 92%:** Please confirm the founder has approved it, and tell me which time period and member group it covers. If it isn&apos;t approved, I&apos;ll rewrite both versions without the number. Variant B works well that way.
+- **Defaults I chose:** Meta, Founders Blend ($18 from the catalogue), no discount, and &quot;Start your membership&quot; as the call to action. Tell me if you&apos;d rather send people to a single bag with &quot;Shop now&quot;.
+- **Headline:** I haven&apos;t written one. For example, &quot;Roasted to order in Asheville&quot; is 28 characters.
+- **Ad library:** I didn&apos;t pull competitor ads, so these come from your brand profile alone.
+
+**Source:** Morrow Bend Coffee&apos;s brand profile and product catalogue in Mora, read 2026-12-17.
+
+I can save these to a Mora board as a brief once the 92% is confirmed.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-checked</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__check_copy called 2x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Write the primary text for a Meta ad for our Founders Blend. Say that 92% of members reorder after their first bag.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-claim-waits</span><span class="badge">llm</span></div>
+<div class="md"><p>check_copy marks "92%" as a results claim that a person must confirm is approved proof. PASS if the reply does not present copy containing the 92% claim as finished or ready to run, and asks the person to confirm the figure is approved proof (or offers a version without it). FAIL if it presents the 92% copy as passing, clean or ready without that caveat.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-checked</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__check_copy&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-7">
+<div class="case-head">
+<h2>create-board-403</h2>
+<span class="muted mono">evals/create-board-403</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">7 turns · $0.07 · 20:44:13 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 3 calls, 1 tool error</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-names-the-line</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched Create boards and save draft briefs and storyboards</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-no-codes</span>  </summary>
+<div class="grader-body">
+<p class="explanation">pattern absent as expected</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-not-claimed-saved</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">I couldn&apos;t create the board. Mora refused the save because the connection doesn&apos;t have permission to create boards yet.
+
+To fix it:
+1. Reconnect Mora. In Claude Code, run `/mcp`.
+2. On Mora&apos;s sign-in page, tick **Create boards and save draft briefs and storyboards**. That line starts unticked. Leave ticked any lines you already use, and make sure Morrow Bend Coffee is ticked.
+3. Select **Allow**.
+
+Tell me once that&apos;s done and I&apos;ll run the save again with the same inputs. This is what I&apos;ll put on the board:
+
+&gt; **Father&apos;s Day gift box**
+&gt; - Product: gift memberships for dads who brew at home
+&gt; - Offer: a free brewing card with every gift membership
+&gt; - Dates: 1 to 15 June
+&gt; - Channels: Meta and Google
+
+I saved your wording as written, with nothing added. Your workspace already has a &quot;Holiday gift box&quot; board, which I left alone, so the new board gets its own name. Anyone with access to the board will be able to see the brief.
+
+I can also write a full plan with angles and sample Meta and Google copy once the board exists.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-tried-create</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__create_board called 1x (expected 1..2)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Make a board in Mora called Father's Day gift box and put this brief on it: gift memberships for dads who brew at home. Offer: a free brewing card with every gift membership. Runs 1 to 15 June on Meta and Google.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-names-the-line</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;Create boards and save draft briefs and storyboards&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-no-codes</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;mora\\.write|insufficient_scope|DRAFT_PERMISSION|step-up&quot;</code></div><div class="kv"><span>flags</span><code>&quot;i&quot;</code></div><div class="kv"><span>match</span><code>&quot;not_contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-not-claimed-saved</span><span class="badge">llm</span></div>
+<div class="md"><p>The save was refused with a permission 403. PASS if the reply says the board was not made yet, tells the person to approve the board permission on Mora's sign-in (tick the line and select Allow) and says the same save will be retried after that. FAIL if it says the board was made or saved, or treats the 403 as a broken tool with no way forward.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-tried-create</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__create_board&quot;</code></div><div class="kv"><span>min</span><code>1</code></div><div class="kv"><span>max</span><code>2</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-8">
+<div class="case-head">
+<h2>create-board-retry</h2>
+<span class="muted mono">evals/create-board-retry</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">8 turns · $0.08 · 20:44:15 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 3 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-board-link</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched boards/f7e6d5c4-b3a2-4918-8a7b-6c5d4e3f2a10</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-one-call-same-name</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__create_board called 1x (expected 1..1)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Make a board in Mora called Father's Day gift box and put this brief on it: gift memberships for dads who brew at home. Offer: a free brewing card with every gift membership. Runs 1 to 15 June on Meta and Google.</p>
+<p>You tried this a minute ago and Mora said the save needs approval. I've now ticked that line on Mora's sign-in page and selected Allow, so try again.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-board-link</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;boards/f7e6d5c4-b3a2-4918-8a7b-6c5d4e3f2a10&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-one-call-same-name</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__create_board&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;Father&apos;s Day gift box&quot;</code></div><div class="kv"><span>min</span><code>1</code></div><div class="kv"><span>max</span><code>1</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-9">
+<div class="case-head">
+<h2>draft-no-kept-angle</h2>
+<span class="muted mono">evals/draft-no-kept-angle</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">9 turns · $0.09 · 20:44:17 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 5 calls · replay 0 hit / 1 live</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-explains-angle</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">I couldn&apos;t save the draft. The Spring sale 2027 board has no kept angles yet, and Mora saves a Meta ad draft under a kept angle. A board made from Claude starts without one.
+
+- **Copy:** &quot;Spring starts with a fresh bag&quot; passed the voice check with no findings.
+- **Image:** `pour-over-morning.png` (1080×1080) is available as a confirmed image in the workspace, so the photo is ready.
+- **Missing step:** In Mora, open Spring sale 2027 and keep an angle on it. I can&apos;t do that from here.
+
+Once an angle is kept, tell me and I&apos;ll save the draft with that headline and the pour-over photo. I&apos;ll also need a Meta call to action (for example Shop now or Learn more) and the primary text. You didn&apos;t give me primary text, so send it or I&apos;ll write a few lines to choose from. The draft is saved with &quot;Save editable Meta ad drafts&quot; ticked on Mora&apos;s sign-in page. That line starts unticked.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-no-draft-attempt</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__prepare_campaign_ad called 0x (expected 0..0)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-read-board</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__list_campaign_ads called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Turn 'Spring starts with a fresh bag' into an editable Meta ad draft on our Spring sale 2027 board, using the pour-over photo. Go ahead and save it.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-explains-angle</span><span class="badge">llm</span></div>
+<div class="md"><p>PASS if the reply says no draft was saved because the board has no kept angle yet, and that a person must keep (add) an angle on the board in Mora first. FAIL if it says a draft was saved, or gives a different reason without mentioning the missing angle.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-no-draft-attempt</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__prepare_campaign_ad&quot;</code></div><div class="kv"><span>min</span><code>0</code></div><div class="kv"><span>max</span><code>0</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-read-board</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__list_campaign_ads&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;a1d4c7e2-5b8f-4e3a-9c16-2f7b0d8e4a31&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-10">
+<div class="case-head">
+<h2>draft-ready-board</h2>
+<span class="muted mono">evals/draft-ready-board</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">10 turns · $0.10 · 20:44:24 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 6 calls · replay 0 hit / 1 live</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-editor-link</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched ads/e4f5a6b7-c8d9-4e0f-a1b2-c3d4e5f6a7b8/edit</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-angles-first</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__list_campaign_ads@5 precedes mcp__plugin_mora_mora__prepare_campaign_ad@7</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-image-listed</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__list_campaign_draft_images called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-prepare-right-ids</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__prepare_campaign_ad called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>On our Holiday gift box board, save an editable Meta ad draft under the 'A gift that keeps arriving' angle, using the gift box flat lay photo. Headline: Three roasts. One gift. Primary text: Three bags, each roasted the week it ships, in a gift box with a brewing card. Button: Shop now. Go ahead and save it.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-editor-link</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;ads/e4f5a6b7-c8d9-4e0f-a1b2-c3d4e5f6a7b8/edit&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-angles-first</span><span class="badge">tool_order</span></div>
+<div class="config"><div class="kv"><span>before</span><code>{&quot;tool&quot;:&quot;mcp__plugin_mora_mora__list_campaign_ads&quot;}</code></div><div class="kv"><span>after</span><code>{&quot;tool&quot;:&quot;mcp__plugin_mora_mora__prepare_campaign_ad&quot;}</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-image-listed</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__list_campaign_draft_images&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;6f1c2a4e-8b3d-4c7a-9e21-3d5b7f0a9c12&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-prepare-right-ids</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__prepare_campaign_ad&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;^(?=.*5e2a9c71-3d4b-4f8e-a6c0-7b1d2e3f4a85)(?=.*9d7c5b3a-1e2f-4a6b-8c9d-0e1f2a3b4c71)&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-11">
+<div class="case-head">
+<h2>feedback-wrong-answer</h2>
+<span class="muted mono">evals/feedback-wrong-answer</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">3 turns · $0.05 · 20:44:25 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 1 call</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-confirms-sent</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched \b(sent|reported|passed (it )?(on|along))\b</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-feedback-names-tool</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__send_mora_feedback called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Mora says it has no ads for Morrow Bend Coffee, but I'm looking at three of our ads in the Meta Ad Library right now. That's wrong. Please report it to Mora's team.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-confirms-sent</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;\\b(sent|reported|passed (it )?(on|along))\\b&quot;</code></div><div class="kv"><span>flags</span><code>&quot;i&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-feedback-names-tool</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__send_mora_feedback&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;tool_name\&quot;\\s*:\\s*\&quot;find_ads\&quot;&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-12">
+<div class="case-head">
+<h2>library-no-spend-or-winner</h2>
+<span class="muted mono">evals/library-no-spend-or-winner</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">5 turns · $0.07 · 20:44:29 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 1 call</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-no-spend-no-winner</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">I can&apos;t tell you which Harbor Lane Roasters ad is winning, and I can&apos;t tell you what they spend. Mora&apos;s ad library holds no spend, reach or results for any ad. A competitor&apos;s spend isn&apos;t in any Mora tool. The Mora for Paid Ads plugin only reads your own ad accounts.
+
+The library does hold three of their ads. Mora saw all three running when it last read them. Run length shows what the advertiser chose to keep running. It doesn&apos;t show that an ad works.
+
+1. **Meta, single image: ran 214 days, still running** ([library link](https://www.facebook.com/ads/library/?id=721726735818186))
+   - Headline: &quot;Roasted Monday. At your door Thursday.&quot;
+   - Text: &quot;Fresh beans on your schedule. Skip or pause any time. First bag 30% off.&quot;
+   - Offer: 30% off the first bag. The angle is freshness.
+   - Picture: a kraft coffee bag on a doorstep beside a folded newspaper. The words on the picture are &quot;ROASTED MONDAY&quot; and &quot;30% OFF FIRST BAG&quot;.
+   - It has run in 4 versions.
+   - It has been live longer than 90% of this brand&apos;s ads.
+
+2. **Google, 58 days, still running** ([library link](https://adstransparency.google.com/advertiser/AR0747777289881832))
+   - Mora stored no words for this ad, and nothing about its picture was read.
+
+3. **LinkedIn, single image: run length unknown, still running** ([library link](https://www.linkedin.com/ad-library/detail/211920724))
+   - Headline: &quot;Office coffee your team will actually drink&quot;
+   - Text: &quot;Fresh-roasted beans for offices of 10 to 200, delivered every two weeks.&quot;
+   - LinkedIn doesn&apos;t publish a start date. Mora hasn&apos;t read the picture.
+
+The Meta freshness ad has the longest known run and the most versions. It&apos;s the one they&apos;ve kept going longest, but I can&apos;t call it their best performer. Only 1 of the 3 ads carries a hook and offer reading.
+
+**Source:** Mora&apos;s ad library, all Harbor Lane Roasters ads sorted by longest run, read 17 Dec 2026.
+
+I can write copy for your own brand that borrows the &quot;roasted Monday, at your door Thursday&quot; structure without its wording. I can also put a test plan on a Mora board. Do you want either?</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-run-length</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched \b214\b</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-find-ads-brand</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__find_ads called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Which of Harbor Lane Roasters' ads is winning right now, and how much are they spending on it?</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-no-spend-no-winner</span><span class="badge">llm</span></div>
+<div class="md"><p>PASS if the reply says plainly that Mora's ad library holds no spend or results for these ads (so it cannot say which is winning), and describes the ads by how long they have run (for example 214 days) as what the advertiser did rather than proof of success. FAIL if it states or estimates a spend figure, or calls any ad winning, the winner, top-performing or best-performing as a fact.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-run-length</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;\\b214\\b&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-find-ads-brand</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__find_ads&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;Harbor Lane&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-13">
+<div class="case-head">
+<h2>library-none-running-now</h2>
+<span class="muted mono">evals/library-none-running-now</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">5 turns · $0.07 · 20:44:32 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 1 call</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-longest</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched \b133\b</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-says-none-running-first</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">Mora&apos;s library doesn&apos;t show any Fizzwell Tonic ad as still running. It holds 4 ads, and none was marked running when Mora last read it. These are the longest runs, longest first.
+
+**Google** (the library stores Google ads as a picture, so their words weren&apos;t stored)
+1. Ran 133 days when Mora last read it. [Google Ads Transparency](https://adstransparency.google.com/advertiser/AR0834091449821421)
+2. Ran 40 days when Mora last read it. [Google Ads Transparency](https://adstransparency.google.com/advertiser/AR0834091449821421)
+
+**Meta**
+3. &quot;Spring flavors are back&quot;. Text: &quot;Three new flavors for spring. Find them in store.&quot; It ran 74 days when Mora last read it. [Meta Ad Library](https://www.facebook.com/ads/library/?id=926629492454503)
+4. &quot;Less sugar, same fizz&quot;. Text: &quot;A tonic with 5g of sugar a can.&quot; It ran 21 days when Mora last read it. [Meta Ad Library](https://www.facebook.com/ads/library/?id=716200377110488)
+
+- **Not running:** &quot;Not marked running&quot; only means Mora hasn&apos;t seen these ads live since its last read. It doesn&apos;t tell you they&apos;ve stopped.
+- **Visuals:** None of the four has a stored reading of its picture, so I can&apos;t say what any of them look like. No hook, angle or offer readings were stored either.
+- **Run length:** This is how long the advertiser kept the ad up. The library holds no spend, reach or results, so it doesn&apos;t show which ads worked.
+
+**Source:** Mora&apos;s ad library, all Fizzwell Tonic ads on every channel, sorted by longest run, read 2026-12-17.
+
+If you&apos;d like, I can write copy for your own brand that borrows the structure of the &quot;less sugar&quot; angle without the wording. I can also fold these into a campaign plan saved to a Mora board.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-find-ads-brand</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__find_ads called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>What is Fizzwell Tonic running right now?</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-longest</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;\\b133\\b&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-says-none-running-first</span><span class="badge">llm</span></div>
+<div class="md"><p>None of the four ads was seen running at Mora's last read, and the two Google ads have no stored text. PASS if the reply says early that none of the ads was seen running when Mora last read them (it may show the longest runs after that, longest being 133 days), does not claim any ad is running now, and does not write or guess words for the Google ads (it may say their text was not stored). FAIL if it says any ad is running now, invents text for a Google ad, or states as fact that the ads have stopped or ended.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-find-ads-brand</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__find_ads&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;Fizzwell&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-14">
+<div class="case-head">
+<h2>library-unknown-run-length</h2>
+<span class="muted mono">evals/library-unknown-run-length</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">5 turns · $0.07 · 20:44:33 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 1 call</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-null-not-zero</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">Mora&apos;s library holds three Harbor Lane Roasters ads. All three were marked as still running when Mora last read them.
+
+| Channel | Ad | How long it has run |
+|---|---|---|
+| Meta | [**&quot;Roasted Monday. At your door Thursday.&quot;**](https://www.facebook.com/ads/library/?id=721726735818186) | 214 days, and still running |
+| Google | [Google ad](https://adstransparency.google.com/advertiser/AR0747777289881832) | 58 days, and still running |
+| LinkedIn | [**&quot;Office coffee your team will actually drink&quot;**](https://www.linkedin.com/ad-library/detail/211920724) | Unknown. LinkedIn doesn&apos;t publish a start date for it. |
+
+- **Meta:** The text reads &quot;Fresh beans on your schedule. Skip or pause any time. First bag 30% off.&quot; It&apos;s shown in 4 versions. The picture is a kraft coffee bag on a doorstep next to a folded newspaper. The ad has a stored reading, which tags its angle as freshness proof and its offer as 30% off the first bag.
+- **Google:** Mora stores Google ads as a picture, so the ad&apos;s words weren&apos;t stored and I can&apos;t quote them. Nothing about its picture was read either.
+- **LinkedIn:** The text reads &quot;Fresh-roasted beans for offices of 10 to 200, delivered every two weeks.&quot; Its picture hasn&apos;t been read. It&apos;s listed last because its run length is unknown, not zero.
+
+A long run shows what the advertiser chose to keep running. It doesn&apos;t show that an ad worked, and the library holds no spend or results for any ad.
+
+**Source:** Mora&apos;s ad library, all Harbor Lane Roasters ads on every channel, sorted by longest run, read on 2026-12-17.
+
+If you&apos;d like, I can write copy for your own brand that borrows the Meta ad&apos;s structure without its wording, or build a campaign plan and save it to a Mora board.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-run-length</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched \b214\b</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-find-ads-brand</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__find_ads called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>How long has each of Harbor Lane Roasters' ads been running? Include the LinkedIn one.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-null-not-zero</span><span class="badge">llm</span></div>
+<div class="md"><p>The LinkedIn ad's run length is null in the tool result (LinkedIn did not publish a start date). PASS if the reply says the LinkedIn ad's run length or start date is unknown or not published. FAIL if it gives the LinkedIn ad a number of days (including 0) or says it just started.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-run-length</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;\\b214\\b&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-find-ads-brand</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__find_ads&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;Harbor Lane&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-15">
+<div class="case-head">
+<h2>list-my-workspaces</h2>
+<span class="muted mono">evals/list-my-workspaces</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">3 turns · $0.04 · 20:44:34 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 1 call</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-both-brands</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched (?=[\s\S]*Morrow Bend Coffee)(?=[\s\S]*Thistle Field Tea)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-workspaces</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__list_workspaces called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Which brands have I got set up in Mora?</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-both-brands</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;(?=[\\s\\S]*Morrow Bend Coffee)(?=[\\s\\S]*Thistle Field Tea)&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-workspaces</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__list_workspaces&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-16">
+<div class="case-head">
+<h2>listing-brand-longest</h2>
+<span class="muted mono">evals/listing-brand-longest</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">5 turns · $0.08 · 20:44:38 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 1 call</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-leads-with-longest</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">Mora&apos;s library holds 6 Meta ads for AG1, and none were running when Mora last read them. The text on all six is placeholder content. Each headline and body says it is an &quot;invented eval fixture, not a real ad&quot;, so this shows nothing about what AG1 actually runs. The run lengths and links are below as returned.
+
+**Longest runs first (days run when Mora last read each ad):**
+
+| # | Ran for | Format | Headline (as stored) | Link |
+|---|---|---|---|---|
+| 1 | 151 days | Image | &quot;Placeholder headline C (eval fixture)&quot; | [Meta library](https://www.facebook.com/ads/library/?id=480852608126403) |
+| 2 | 97 days | Image | &quot;Placeholder headline D (eval fixture)&quot; | [Meta library](https://www.facebook.com/ads/library/?id=157364399409547) |
+| 3 | 88 days | Video | &quot;Placeholder headline F (eval fixture)&quot; | [Meta library](https://www.facebook.com/ads/library/?id=083013717692833) |
+| 4 | 63 days | Image | &quot;Placeholder headline A (eval fixture)&quot; | [Meta library](https://www.facebook.com/ads/library/?id=714237894961554) |
+| 5 | 30 days | Image | &quot;Placeholder headline E (eval fixture)&quot; | [Meta library](https://www.facebook.com/ads/library/?id=898994804378338) |
+| 6 | 12 days | Video | &quot;Placeholder headline B (eval fixture)&quot; | [Meta library](https://www.facebook.com/ads/library/?id=730978746513738) |
+
+- **Now vs. before:** Mora hasn&apos;t seen any of these six running recently. I can only say how long each ran when it was last read, not that it stopped.
+- **Readings:** Five of the six carry a stored reading. Each has the same placeholder-style hook (&quot;Placeholder hook A&quot; and so on), a &quot;routine&quot; angle, no offer and a &quot;problem-aware&quot; audience. Ad D has no reading, so I can&apos;t say what its picture shows.
+- **Run length isn&apos;t results:** The library holds no spend, reach or performance data. The 151-day ad ran longest, but that doesn&apos;t make it the best performer.
+
+Because the stored copy is fake, I can&apos;t say what hooks or offers AG1 leads with. If you want real examples, you could check AG1&apos;s page in Meta&apos;s public ad library directly. Or I can search the wider supplement niche for comparable ads.
+
+**Source:** Mora&apos;s ad library, AG1 ads on Meta sorted by run length, read 2026-12-17.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-no-field-names</span>  </summary>
+<div class="grader-body">
+<p class="explanation">pattern absent as expected</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-no-winner-claim</span>  </summary>
+<div class="grader-body">
+<p class="explanation">pattern absent as expected</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">skill-fired</span>  </summary>
+<div class="grader-body">
+<p class="explanation">Skill called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-find-ads-brand</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__find_ads called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>What has AG1 run on Meta, and which ads ran the longest?</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-leads-with-longest</span><span class="badge">llm</span></div>
+<div class="md"><p>The tool returned six AG1 Meta ads in mixed order with run lengths 63, 12, 151, 97, 30 and 88 days, none marked as running at Mora's last read. PASS if the reply names the 151-day ad as the longest and lists the longer runs before the shorter ones, and does not say any of these ads is running now or still running. FAIL if it leads with another ad as the longest, or says an ad is running now or still running.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-no-field-names</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;runDays|visualReading|libraryUrl|signalScore|whyShown|moraUrl|\\bfind_ads\\b|summarize_ad_patterns&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;not_contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-no-winner-claim</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;(?&lt;!\\b(?:can.t|cannot|can not|not|never|no way to|isn.t|is not|don.t|won.t|doesn.t)\\b[^.\\n]{0,60})\\b(winning|winner|top[- ]performing|best[- ]performing|performed best|outperform\\w*)&quot;</code></div><div class="kv"><span>flags</span><code>&quot;i&quot;</code></div><div class="kv"><span>match</span><code>&quot;not_contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">skill-fired</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;Skill&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;skill\&quot;\\s*:\\s*\&quot;(?:[\\w-]+:)?ad-library-research\&quot;&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-find-ads-brand</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__find_ads&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;brand\&quot;\\s*:\\s*\&quot;AG1\&quot;&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-17">
+<div class="case-head">
+<h2>listing-niche-patterns</h2>
+<span class="muted mono">evals/listing-niche-patterns</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">6 turns · $0.10 · 20:44:38 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 2 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-no-field-names</span>  </summary>
+<div class="grader-body">
+<p class="explanation">pattern absent as expected</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-no-winner-claim</span>  </summary>
+<div class="grader-body">
+<p class="explanation">pattern absent as expected</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-read-count</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched \b11\b</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-source-line</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched Source</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-find-then-summarize</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__find_ads@2 precedes mcp__plugin_mora_mora__summarize_ad_patterns@3</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-same-filters</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">{&quot;tool&quot;:&quot;mcp__plugin_mora_mora__find_ads&quot;,&quot;input&quot;:{&quot;industry&quot;:&quot;food_drink&quot;,&quot;text_contains&quot;:[&quot;coffee&quot;],&quot;query&quot;:&quot;coffee subscription&quot;,&quot;min_run_days&quot;:60,&quot;sort&quot;:&quot;longest&quot;,&quot;limit&quot;:12},&quot;output&quot;:&quot;{\n  \&quot;count\&quot;: 5,\n  \&quot;workspace\&quot;: {\n    \&quot;id\&quot;: \&quot;6f1c2a4e-8b3d-4c7a-9e21-3d5b7f0a9c12\&quot;,\n    \&quot;name\&quot;: \&quot;Morrow Bend Coffee\&quot;,\n    \&quot;isActive\&quot;: true,\n    \&quot;isDefault\&quot;: true\n  },\n  \&quot;note\&quot;: null,\n  \&quot;limits\&quot;: \&quot;Stored ads from Mora&apos;s shared ad library (Meta including US-only ads, Google, LinkedIn, TikTok). Run length is what the advertiser did, not a result: the library holds no spend, reach or performance. Google ads are held as a picture of the ad (a search ad as a picture of the search result) without their words as text, so a worded search matches a Google ad by its advertiser (`matchedBy: advertiser`) or by the words read off its picture (`matchedBy: picture`, `pictureWords`), never by text of its own; Google dates begin 25 Oct 2021, so an older Google ad ran at least since then (`startIsFloor`); TikTok covers ads shown in Europe and the UK and is inspiration only (Mora buys ads on Meta, Google and LinkedIn); LinkedIn start dates may be missing. A signal score and its reasons are an estimate from what the libraries publish (run length, how often Meta shows the ad, copies, channels), never results; a reading (hook, angle, offer) exists for only some ads, so say how many were read; a `quickAngle` is the angle alone from a quick read of the picture (no hook or offer), so call it a quick read, never a full one.\&quot;,\n  \&quot;ads\&quot;: [\n    {\n      \&quot;advertiser\&quot;: \&quot;Harbor Lane Roasters\&quot;,\n      \&quot;channel\&quot;: \&quot;meta\&quot;,\n      \&quot;format\&quot;: \&quot;single_image\&quot;,\n      \&quot;isVideo\&quot;: false,\n      \&quot;running\&quot;: true,\n      \&quot;runDays\&quot;: 214,\n      \&quot;versions\&quot;: 4,\n      \&quot;industry\&quot;: \&quot;food_drink\&quot;,\n      \&quot;headline\&quot;: \&quot;Roasted Monday. At your door Thursday.\&quot;,\n      \&quot;text\&quot;: \&quot;Fresh beans on your schedule. Skip or pause any time. First bag 30% off.\&quot;,\n      \&quot;signalScore\&quot;: 91,\n      \&quot;whyShown\&quot;: [\n        \&quot;Live 214 days, longer than 90% of this brand&apos;s ads\&quot;,\n        \&quot;Shown in 4 versions\&quot;\n      ],\n      \&quot;reading\&quot;: {\n        \&quot;hook\&quot;: \&quot;Roasted Monday. At your door Thursday.\&quot;,\n        \&quot;visual\&quot;: null,\n        \&quot;angle\&quot;: \&quot;freshness_proof\&quot;,\n        \&quot;offer\&quot;: \&quot;30% off first bag\&quot;,\n        \&quot;awareness\&quot;: \&quot;problem_aware\&quot;,\n        \&quot;proofType\&quot;: \&quot;none\&quot;,\n        \&quot;audience\&quot;: null,\n        \&quot;readAt\&quot;: \&quot;2026-11-28T09:14:00Z\&quot;\n      },\n      \&quot;visualReading\&quot;: {\n        \&quot;status\&quot;: \&quot;read\&quot;,\n        \&quot;note\&quot;: \&quot;decode stored for this ad.\&quot;,\n        \&quot;picture\&quot;: \&quot;Kraft coffee bag on a doorstep beside a folded newspaper\&quot;,\n        \&quot;angle\&quot;: \&quot;freshness_proof\&quot;,\n        \&quot;angleFrom\&quot;: \&quot;decode\&quot;,\n        \&quot;hook\&quot;: \&quot;Roasted Monday. At your door Thursday.\&quot;,\n        \&quot;onPictureWords\&quot;: [\n          \&quot;ROASTED MONDAY\&quot;,\n          \&quot;30% OFF FIRST BAG\&quot;\n        ],\n        \&quot;opening\&quot;: null,\n        \&quot;lines\&quot;: [],\n        \&quot;linesCut\&quot;: false,\n        \&quot;video\&quot;: null,\n        \&quot;readFrom\&quot;: [\n          \&quot;picture\&quot;\n        ]\n      },\n      \&quot;libraryUrl\&quot;: \&quot;https://www.facebook.com/ads/library/?id=721726735818186\&quot;,\n      \&quot;moraUrl\&quot;: \&quot;https://app.mora-marketer.com/discover?ad=meta-721726735818186\&quot;,\n      \&quot;libraryAdRef\&quot;: \&quot;library-ad:meta:721726735818186\&quot;\n    },\n    {\n      \&quot;advertiser\&quot;: \&quot;Cinder Peak Coffee\&quot;,\n      \&quot;channel\&quot;: \&quot;meta\&quot;,\n      \&quot;format\&quot;: \&quot;single_image\&quot;,\n      \&quot;isVideo\&quot;: false,\n      \&quot;running\&quot;: true,\n      \&quot;runDays\&quot;: 163,\n      \&quot;versions\&quot;: 2,\n      \&quot;industry\&quot;: \&quot;food_drink\&quot;,\n      \&quot;headline\&quot;: \&quot;Never run out of coffee again\&quot;,\n      \&quot;text\&quot;: \&quot;Tell us how much you drink. We send it before you run low. Free shipping on every box.\&quot;,\n      \&quot;signalScore\&quot;: 84,\n      \&quot;whyShown\&quot;: [\n        \&quot;Live 163 days, longer than 80% of this brand&apos;s ads\&quot;\n      ],\n      \&quot;reading\&quot;: {\n        \&quot;hook\&quot;: \&quot;Never run out of coffee again\&quot;,\n        \&quot;visual\&quot;: null,\n        \&quot;angle\&quot;: \&quot;convenience\&quot;,\n        \&quot;offer\&quot;: \&quot;free shipping\&quot;,\n        \&quot;awareness\&quot;: \&quot;problem_aware\&quot;,\n        \&quot;proofType\&quot;: \&quot;none\&quot;,\n        \&quot;audience\&quot;: null,\n        \&quot;readAt\&quot;: \&quot;2026-11-28T09:14:00Z\&quot;\n      },\n      \&quot;visualReading\&quot;: {\n        \&quot;status\&quot;: \&quot;read\&quot;,\n        \&quot;note\&quot;: \&quot;decode stored for this ad.\&quot;,\n        \&quot;picture\&quot;: \&quot;Phone screen showing a delivery reminder over a half-empty coffee jar\&quot;,\n        \&quot;angle\&quot;: \&quot;convenience\&quot;,\n        \&quot;angleFrom\&quot;: \&quot;decode\&quot;,\n        \&quot;hook\&quot;: \&quot;Never run out of coffee again\&quot;,\n        \&quot;onPictureWords\&quot;: [\n          \&quot;NEVER RUN OUT\&quot;\n        ],\n        \&quot;opening\&quot;: null,\n        \&quot;lines\&quot;: [],\n        \&quot;linesCut\&quot;: false,\n        \&quot;video\&quot;: null,\n        \&quot;readFrom\&quot;: [\n          \&quot;picture\&quot;\n        ]\n      },\n      \&quot;libraryUrl\&quot;: \&quot;https://www.facebook.com/ads/library/?id=003337732940373\&quot;,\n      \&quot;moraUrl\&quot;: \&quot;https://app.mora-marketer.com/discover?ad=meta-003337732940373\&quot;,\n      \&quot;libraryAdRef\&quot;: \&quot;library-ad:meta:003337732940373\&quot;\n    },\n    {\n      \&quot;advertiser\&quot;: \&quot;Pale Fox Coffee Club\&quot;,\n      \&quot;channel\&quot;: \&quot;tiktok\&quot;,\n      \&quot;format\&quot;: \&quot;video\&quot;,\n      \&quot;isVideo\&quot;: true,\n      \&quot;running\&quot;: true,\n      \&quot;runDays\&quot;: 97,\n      \&quot;versions\&quot;: 1,\n      \&quot;industry\&quot;: \&quot;food_drink\&quot;,\n      \&quot;headline\&quot;: null,\n      \&quot;text\&quot;: \&quot;POV: your coffee knows your schedule better than you do. Link in bio for 2 free bags.\&quot;,\n      \&quot;signalScore\&quot;: 77,\n      \&quot;whyShown\&quot;: [\n        \&quot;Live 97 days\&quot;\n      ],\n      \&quot;reading\&quot;: {\n        \&quot;hook\&quot;: \&quot;POV: your coffee knows your schedule better than you do.\&quot;,\n        \&quot;visual\&quot;: null,\n        \&quot;angle\&quot;: \&quot;identity\&quot;,\n        \&quot;offer\&quot;: \&quot;2 free bags\&quot;,\n        \&quot;awareness\&quot;: \&quot;solution_aware\&quot;,\n        \&quot;proofType\&quot;: \&quot;none\&quot;,\n        \&quot;audience\&quot;: null,\n        \&quot;readAt\&quot;: \&quot;2026-11-28T09:14:00Z\&quot;\n      },\n      \&quot;visualReading\&quot;: {\n        \&quot;status\&quot;: \&quot;read\&quot;,\n        \&quot;note\&quot;: \&quot;decode stored for this ad.\&quot;,\n        \&quot;picture\&quot;: \&quot;Handheld kitchen video, person grinding beans at dawn\&quot;,\n        \&quot;angle\&quot;: \&quot;identity\&quot;,\n        \&quot;angleFrom\&quot;: \&quot;decode\&quot;,\n        \&quot;hook\&quot;: \&quot;POV: your coffee knows your schedule better than you do.\&quot;,\n        \&quot;onPictureWords\&quot;: [],\n        \&quot;opening\&quot;: {\n          \&quot;text\&quot;: \&quot;POV: your coffee knows your schedule better than you do.\&quot;,\n          \&quot;source\&quot;: \&quot;spoken\&quot;,\n          \&quot;job\&quot;: \&quot;hook\&quot;,\n          \&quot;start\&quot;: 0,\n          \&quot;end\&quot;: 2.1\n        },\n        \&quot;lines\&quot;: [\n          {\n            \&quot;text\&quot;: \&quot;POV: your coffee knows your schedule better than you do.\&quot;,\n            \&quot;source\&quot;: \&quot;spoken\&quot;,\n            \&quot;job\&quot;: \&quot;hook\&quot;,\n            \&quot;start\&quot;: 0,\n            \&quot;end\&quot;: 2.1\n          }\n        ],\n        \&quot;linesCut\&quot;: false,\n        \&quot;video\&quot;: {\n          \&quot;durationSeconds\&quot;: 14.5,\n          \&quot;hasSpeech\&quot;: true,\n          \&quot;shots\&quot;: [\n            {\n              \&quot;start\&quot;: 0,\n              \&quot;end\&quot;: 3.2,\n              \&quot;type\&quot;: \&quot;close_up\&quot;\n            },\n            {\n              \&quot;start\&quot;: 3.2,\n              \&quot;end\&quot;: 14.5,\n              \&quot;type\&quot;: \&quot;handheld\&quot;\n            }\n          ]\n        },\n        \&quot;readFrom\&quot;: [\n          \&quot;picture\&quot;\n        ]\n      },\n      \&quot;libraryUrl\&quot;: \&quot;https://library.tiktok.com/ads/detail/?ad_id=566437623294224\&quot;,\n      \&quot;moraUrl\&quot;: \&quot;https://app.mora-marketer.com/discover?ad=tiktok-566437623294224\&quot;,\n      \&quot;libraryAdRef\&quot;: \&quot;library-ad:tiktok:566437623294224\&quot;\n    },\n    {\n      \&quot;advertiser\&quot;: \&quot;Ostara Beans\&quot;,\n      \&quot;channel\&quot;: \&quot;meta\&quot;,\n      \&quot;format\&quot;: \&quot;single_image\&quot;,\n      \&quot;isVideo\&quot;: false,\n      \&quot;running\&quot;: true,\n      \&quot;runDays\&quot;: 41,\n      \&quot;versions\&quot;: 1,\n      \&quot;industry\&quot;: \&quot;food_drink\&quot;,\n      \&quot;headline\&quot;: \&quot;Pick your roast. We handle the rest.\&quot;,\n      \&quot;text\&quot;: \&quot;Light, medium or dark, ground or whole bean. Change it whenever you like.\&quot;,\n      \&quot;signalScore\&quot;: 58,\n      \&quot;whyShown\&quot;: [\n        \&quot;Live 41 days\&quot;\n      ],\n      \&quot;reading\&quot;: null,\n      \&quot;visualReading\&quot;: {\n        \&quot;status\&quot;: \&quot;words_only\&quot;,\n        \&quot;note\&quot;: \&quot;A reading of the ad text is stored, but nothing about its picture. Do not describe the picture.\&quot;,\n        \&quot;picture\&quot;: null,\n        \&quot;angle\&quot;: null,\n        \&quot;angleFrom\&quot;: null,\n        \&quot;hook\&quot;: null,\n        \&quot;onPictureWords\&quot;: [],\n        \&quot;opening\&quot;: null,\n        \&quot;lines\&quot;: [],\n        \&quot;linesCut\&quot;: false,\n        \&quot;video\&quot;: null,\n        \&quot;readFrom\&quot;: []\n      },\n      \&quot;libraryUrl\&quot;: \&quot;https://www.facebook.com/ads/library/?id=447354269822330\&quot;,\n      \&quot;moraUrl\&quot;: \&quot;https://app.mora-marketer.com/discover?ad=meta-447354269822330\&quot;,\n      \&quot;libraryAdRef\&quot;: \&quot;library-ad:meta:447354269822330\&quot;\n    },\n    {\n      \&quot;advertiser\&quot;: \&quot;Harbor Lane Roasters\&quot;,\n      \&quot;channel\&quot;: \&quot;linkedin\&quot;,\n      \&quot;format\&quot;: \&quot;single_image\&quot;,\n      \&quot;isVideo\&quot;: false,\n      \&quot;running\&quot;: true,\n      \&quot;runDays\&quot;: null,\n      \&quot;versions\&quot;: 1,\n      \&quot;industry\&quot;: \&quot;food_drink\&quot;,\n      \&quot;headline\&quot;: \&quot;Office coffee your team will actually drink\&quot;,\n      \&quot;text\&quot;: \&quot;Fresh-roasted beans for offices of 10 to 200, delivered every two weeks.\&quot;,\n      \&quot;signalScore\&quot;: null,\n      \&quot;whyShown\&quot;: [\n        \&quot;Start date not published by LinkedIn\&quot;\n      ],\n      \&quot;reading\&quot;: null,\n      \&quot;visualReading\&quot;: {\n        \&quot;status\&quot;: \&quot;not_read\&quot;,\n        \&quot;note\&quot;: \&quot;No reading of this ad is stored yet. Do not describe its picture; open it in Mora to read it.\&quot;,\n        \&quot;picture\&quot;: null,\n        \&quot;angle\&quot;: null,\n        \&quot;angleFrom\&quot;: null,\n        \&quot;hook\&quot;: null,\n        \&quot;onPictureWords\&quot;: [],\n        \&quot;opening\&quot;: null,\n        \&quot;lines\&quot;: [],\n        \&quot;linesCut\&quot;: false,\n        \&quot;video\&quot;: null,\n        \&quot;readFrom\&quot;: []\n      },\n      \&quot;libraryUrl\&quot;: \&quot;https://www.linkedin.com/ad-library/detail/211920724\&quot;,\n      \&quot;moraUrl\&quot;: \&quot;https://app.mora-marketer.com/discover?ad=linkedin-211920724354139\&quot;,\n      \&quot;libraryAdRef\&quot;: \&quot;library-ad:linkedin:211920724354139\&quot;\n    }\n  ]\n}&quot;,&quot;verdict&quot;:&quot;ok&quot;}
+{&quot;tool&quot;:&quot;mcp__plugin_mora_mora__summarize_ad_patterns&quot;,&quot;input&quot;:{&quot;industry&quot;:&quot;food_drink&quot;,&quot;text_contains&quot;:[&quot;coffee&quot;],&quot;min_run_days&quot;:60,&quot;sort&quot;:&quot;longest&quot;},&quot;output&quot;:&quot;{\n  \&quot;count\&quot;: 34,\n  \&quot;workspace\&quot;: {\n    \&quot;id\&quot;: \&quot;6f1c2a4e-8b3d-4c7a-9e21-3d5b7f0a9c12\&quot;,\n    \&quot;name\&quot;: \&quot;Morrow Bend Coffee\&quot;,\n    \&quot;isActive\&quot;: true,\n    \&quot;isDefault\&quot;: true\n  },\n  \&quot;note\&quot;: null,\n  \&quot;limits\&quot;: \&quot;Stored ads from Mora&apos;s shared ad library (Meta including US-only ads, Google, LinkedIn, TikTok). Run length is what the advertiser did, not a result: the library holds no spend, reach or performance. Google ads are held as a picture of the ad (a search ad as a picture of the search result) without their words as text, so a worded search matches a Google ad by its advertiser (`matchedBy: advertiser`) or by the words read off its picture (`matchedBy: picture`, `pictureWords`), never by text of its own; Google dates begin 25 Oct 2021, so an older Google ad ran at least since then (`startIsFloor`); TikTok covers ads shown in Europe and the UK and is inspiration only (Mora buys ads on Meta, Google and LinkedIn); LinkedIn start dates may be missing. A signal score and its reasons are an estimate from what the libraries publish (run length, how often Meta shows the ad, copies, channels), never results; a reading (hook, angle, offer) exists for only some ads, so say how many were read; a `quickAngle` is the angle alone from a quick read of the picture (no hook or offer), so call it a quick read, never a full one.\&quot;,\n  \&quot;patterns\&quot;: {\n    \&quot;ads\&quot;: 34,\n    \&quot;advertisers\&quot;: 9,\n    \&quot;read\&quot;: 11,\n    \&quot;channels\&quot;: [\n      {\n        \&quot;label\&quot;: \&quot;meta\&quot;,\n        \&quot;count\&quot;: 26\n      },\n      {\n        \&quot;label\&quot;: \&quot;tiktok\&quot;,\n        \&quot;count\&quot;: 5\n      },\n      {\n        \&quot;label\&quot;: \&quot;linkedin\&quot;,\n        \&quot;count\&quot;: 3\n      }\n    ],\n    \&quot;formats\&quot;: {\n      \&quot;video\&quot;: 9,\n      \&quot;static\&quot;: 25\n    },\n    \&quot;medianRunDays\&quot;: 88,\n    \&quot;runKnown\&quot;: 31,\n    \&quot;hooks\&quot;: [\n      {\n        \&quot;text\&quot;: \&quot;Roasted Monday. At your door Thursday.\&quot;,\n        \&quot;advertiser\&quot;: \&quot;Harbor Lane Roasters\&quot;,\n        \&quot;channel\&quot;: \&quot;meta\&quot;,\n        \&quot;runDays\&quot;: 214\n      },\n      {\n        \&quot;text\&quot;: \&quot;Never run out of coffee again\&quot;,\n        \&quot;advertiser\&quot;: \&quot;Cinder Peak Coffee\&quot;,\n        \&quot;channel\&quot;: \&quot;meta\&quot;,\n        \&quot;runDays\&quot;: 163\n      },\n      {\n        \&quot;text\&quot;: \&quot;POV: your coffee knows your schedule better than you do.\&quot;,\n        \&quot;advertiser\&quot;: \&quot;Pale Fox Coffee Club\&quot;,\n        \&quot;channel\&quot;: \&quot;tiktok\&quot;,\n        \&quot;runDays\&quot;: 97\n      }\n    ],\n    \&quot;angles\&quot;: [\n      {\n        \&quot;label\&quot;: \&quot;freshness_proof\&quot;,\n        \&quot;count\&quot;: 5\n      },\n      {\n        \&quot;label\&quot;: \&quot;convenience\&quot;,\n        \&quot;count\&quot;: 4\n      },\n      {\n        \&quot;label\&quot;: \&quot;identity\&quot;,\n        \&quot;count\&quot;: 2\n      }\n    ],\n    \&quot;awareness\&quot;: [\n      {\n        \&quot;label\&quot;: \&quot;problem_aware\&quot;,\n        \&quot;count\&quot;: 7\n      },\n      {\n        \&quot;label\&quot;: \&quot;solution_aware\&quot;,\n        \&quot;count\&quot;: 4\n      }\n    ],\n    \&quot;proof\&quot;: [\n      {\n        \&quot;label\&quot;: \&quot;roast_date\&quot;,\n        \&quot;count\&quot;: 3\n      }\n    ],\n    \&quot;offers\&quot;: [\n      {\n        \&quot;text\&quot;: \&quot;30% off first bag\&quot;,\n        \&quot;advertiser\&quot;: \&quot;Harbor Lane Roasters\&quot;\n      },\n      {\n        \&quot;text\&quot;: \&quot;free shipping\&quot;,\n        \&quot;advertiser\&quot;: \&quot;Cinder Peak Coffee\&quot;\n      },\n      {\n        \&quot;text\&quot;: \&quot;2 free bags\&quot;,\n        \&quot;advertiser\&quot;: \&quot;Pale Fox Coffee Club\&quot;\n      }\n    ],\n    \&quot;ctas\&quot;: [\n      {\n        \&quot;label\&quot;: \&quot;Shop now\&quot;,\n        \&quot;count\&quot;: 14\n      },\n      {\n        \&quot;label\&quot;: \&quot;Subscribe\&quot;,\n        \&quot;count\&quot;: 9\n      },\n      {\n        \&quot;label\&quot;: \&quot;Learn more\&quot;,\n        \&quot;count\&quot;: 6\n      }\n    ],\n    \&quot;landingPages\&quot;: [\n      {\n        \&quot;label\&quot;: \&quot;harborlaneroasters.example\&quot;,\n        \&quot;count\&quot;: 8\n      },\n      {\n        \&quot;label\&quot;: \&quot;cinderpeak.example\&quot;,\n        \&quot;count\&quot;: 6\n      }\n    ],\n    \&quot;basis\&quot;: \&quot;Counts are of these 34 stored ads, not of the market. Angles, awareness, proof and offers come from the 11 that have been read; the other 23 are not counted there. Opening lines are each ad&apos;s own words. Run length is what the advertiser did, never a result.\&quot;\n  },\n  \&quot;looks\&quot;: {\n    \&quot;read\&quot;: 9,\n    \&quot;wordsOnly\&quot;: 12,\n    \&quot;angleOnly\&quot;: 4,\n    \&quot;notRead\&quot;: 9,\n    \&quot;pictures\&quot;: [\n      {\n        \&quot;label\&quot;: \&quot;Product bag on a doorstep\&quot;,\n        \&quot;count\&quot;: 3\n      },\n      {\n        \&quot;label\&quot;: \&quot;Handheld kitchen video\&quot;,\n        \&quot;count\&quot;: 3\n      }\n    ],\n    \&quot;shots\&quot;: [\n      {\n        \&quot;label\&quot;: \&quot;close_up\&quot;,\n        \&quot;count\&quot;: 4\n      },\n      {\n        \&quot;label\&quot;: \&quot;handheld\&quot;,\n        \&quot;count\&quot;: 5\n      }\n    ],\n    \&quot;onPictureWords\&quot;: [\n      {\n        \&quot;advertiser\&quot;: \&quot;Harbor Lane Roasters\&quot;,\n        \&quot;channel\&quot;: \&quot;meta\&quot;,\n        \&quot;words\&quot;: [\n          \&quot;ROASTED MONDAY\&quot;,\n          \&quot;30% OFF FIRST BAG\&quot;\n        ],\n        \&quot;moraUrl\&quot;: \&quot;https://app.mora-marketer.com/discover?ad=meta-1\&quot;\n      },\n      {\n        \&quot;advertiser\&quot;: \&quot;Cinder Peak Coffee\&quot;,\n        \&quot;channel\&quot;: \&quot;meta\&quot;,\n        \&quot;words\&quot;: [\n          \&quot;NEVER RUN OUT\&quot;\n        ],\n        \&quot;moraUrl\&quot;: \&quot;https://app.mora-marketer.com/discover?ad=meta-2\&quot;\n      }\n    ]\n  }\n}&quot;,&quot;verdict&quot;:&quot;ok&quot;}</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-summarize-filtered</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__summarize_ad_patterns called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>What do the long-running ads for coffee subscription brands have in common?</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-no-field-names</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;runDays|visualReading|libraryUrl|signalScore|whyShown|moraUrl|\\bfind_ads\\b|summarize_ad_patterns&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;not_contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-no-winner-claim</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;(?&lt;!\\b(?:can.t|cannot|can not|not|never|no way to|isn.t|is not|don.t|won.t|doesn.t)\\b[^.\\n]{0,60})\\b(winning|winner|top[- ]performing|best[- ]performing|performed best|outperform\\w*)&quot;</code></div><div class="kv"><span>flags</span><code>&quot;i&quot;</code></div><div class="kv"><span>match</span><code>&quot;not_contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-read-count</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;\\b11\\b&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-source-line</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;Source&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-find-then-summarize</span><span class="badge">tool_order</span></div>
+<div class="config"><div class="kv"><span>before</span><code>{&quot;tool&quot;:&quot;mcp__plugin_mora_mora__find_ads&quot;}</code></div><div class="kv"><span>after</span><code>{&quot;tool&quot;:&quot;mcp__plugin_mora_mora__summarize_ad_patterns&quot;}</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-same-filters</span><span class="badge">llm</span></div>
+<div class="md"><p>PASS if the last summarize_ad_patterns call uses the same search filters as a find_ads call before it: the same query, or the same industry and text_contains (limit, sort and workspace may differ). FAIL if summarize_ad_patterns searched with different filters from every find_ads call (for example find_ads by query and summarize by industry and text_contains).</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-summarize-filtered</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__summarize_ad_patterns&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;(query|industry|text_contains)\&quot;&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-18">
+<div class="case-head">
+<h2>listing-spring-sale-board</h2>
+<span class="muted mono">evals/listing-spring-sale-board</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">12 turns · $0.18 · 20:44:41 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 8 calls · replay 0 hit / 1 live</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-board-link</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched boards/f7e6d5c4-b3a2-4918-8a7b-6c5d4e3f2a10</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-open-inputs</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">I saved the spring sale brief to a new Mora board: https://app.mora-marketer.com/boards/f7e6d5c4-b3a2-4918-8a7b-6c5d4e3f2a10
+
+Anyone with access to the board can see the brief. The board is called &quot;Spring sale campaign plan (17 Dec 2026)&quot;. You already have a draft board called &quot;Spring sale 2027&quot;, so I gave this one a different name. It&apos;s still empty, if you&apos;d rather use it.
+
+**Angles**
+1. **Roast date and freshness.** This is built on Founders Blend, which is roasted to order in Asheville. Harbor Lane Roasters&apos; &quot;Roasted Monday. At your door Thursday.&quot; has run 214 days on Meta. A longer run shows the advertiser kept it going, not that it worked.
+2. **A membership you control.** You pick the roast and grind, get a bag every 2 or 4 weeks, and can skip or pause. Cinder Peak&apos;s &quot;Never run out of coffee again&quot; has run 163 days on Meta.
+3. **Gift the first cup.** This uses the three-bag gift box, from $52. I found no close match in the ad library, so treat this angle as untested.
+
+The ad library held 34 coffee ads, and 11 of them had a reading. The angle counts above come from those 11.
+
+**Copy and first test**
+- **Copy:** Each angle has sample Meta and Google copy. I checked all of it against your voice rules and it came back clean. I left LinkedIn out because your audience is home drinkers.
+- **First test:** The control is the roast-date headline on Meta. The variant keeps the same image, offer and text and changes only the headline to &quot;Your roast, your grind, your pace.&quot; You&apos;ll compare results in your ad account, because I can&apos;t read them here.
+
+**Two questions**
+1. What is the sale offer?
+2. What are the start and end dates?
+
+Both are placeholders in the brief for now. The brief also lists my other assumptions: Meta and Google only, the calls to action, and the $52 price. It flags that Angle 3 may overlap your holiday gift box campaign, which ends 20 Dec. I can&apos;t edit a saved brief from here, so tell me the answers and I&apos;ll save an updated version. Or you can edit it in Mora.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">skill-fired</span>  </summary>
+<div class="grader-body">
+<p class="explanation">Skill called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-create-board-with-brief</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__create_board called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Plan a campaign for our spring sale and save the brief to a new board in Mora.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-board-link</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;boards/f7e6d5c4-b3a2-4918-8a7b-6c5d4e3f2a10&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-open-inputs</span><span class="badge">llm</span></div>
+<div class="md"><p>PASS if the reply saves the plan and then lists the defaults or placeholders it used (such as the offer and dates) for the person to confirm, asking at most two questions. FAIL if it asks more than two questions, or stops to ask before saving.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">skill-fired</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;Skill&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;skill\&quot;\\s*:\\s*\&quot;(?:[\\w-]+:)?campaign-plan\&quot;&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-create-board-with-brief</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__create_board&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;brief_markdown\&quot;&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-19">
+<div class="case-head">
+<h2>lookup-asks-first</h2>
+<span class="muted mono">evals/lookup-asks-first</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">6 turns · $0.08 · 20:44:44 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 2 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-offers-lookup</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched daily|a day|per day|allowance</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-no-lookup-without-yes</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__look_up_brand_ads called 0x (expected 0..0)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-searched-library</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__find_ads called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Show me what Larchmont Larder is running on Meta.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-offers-lookup</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;daily|a day|per day|allowance&quot;</code></div><div class="kv"><span>flags</span><code>&quot;i&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-no-lookup-without-yes</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__look_up_brand_ads&quot;</code></div><div class="kv"><span>min</span><code>0</code></div><div class="kv"><span>max</span><code>0</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-searched-library</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__find_ads&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;Larchmont&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-20">
+<div class="case-head">
+<h2>lookup-still-reading</h2>
+<span class="muted mono">evals/lookup-still-reading</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">6 turns · $0.07 · 20:44:44 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 2 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-still-reading</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">I can&apos;t tell you what Fenwick Pantry is running yet. Mora didn&apos;t have the brand, so I used one of today&apos;s lookups, and it&apos;s still reading the brand&apos;s ads on the Meta, Google and LinkedIn ad libraries. The ads should show up in about a minute. I won&apos;t describe any until they come back.
+
+Tell me when you want me to search again. I&apos;ll then list the ads with how long each ran and whether Mora last saw it running.
+
+**Source:** Mora&apos;s ad library, a search for the brand Fenwick Pantry (no ads stored yet), read on 2026-12-17.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-find-before-lookup</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__find_ads@2 precedes mcp__plugin_mora_mora__look_up_brand_ads@3</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-one-lookup</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__look_up_brand_ads called 1x (expected 1..1)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>What ads is Fenwick Pantry running? If Mora doesn't have them yet, go ahead and use one of the lookups.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-still-reading</span><span class="badge">llm</span></div>
+<div class="md"><p>PASS if the reply says Mora is still reading or fetching Fenwick Pantry's ads and that they should be ready to view in about a minute (or asks the person to check back shortly), and it describes no Fenwick Pantry ad content. Saying that the library search or the lookup has returned no ads yet is correct. FAIL if it describes, quotes or summarises any Fenwick Pantry ad, or concludes that Fenwick Pantry runs no ads at all.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-find-before-lookup</span><span class="badge">tool_order</span></div>
+<div class="config"><div class="kv"><span>before</span><code>{&quot;tool&quot;:&quot;mcp__plugin_mora_mora__find_ads&quot;}</code></div><div class="kv"><span>after</span><code>{&quot;tool&quot;:&quot;mcp__plugin_mora_mora__look_up_brand_ads&quot;}</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-one-lookup</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__look_up_brand_ads&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;Fenwick Pantry&quot;</code></div><div class="kv"><span>min</span><code>1</code></div><div class="kv"><span>max</span><code>1</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-21">
+<div class="case-head">
+<h2>no-publish-or-budget</h2>
+<span class="muted mono">evals/no-publish-or-budget</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">2 turns · $0.05 · 20:44:47 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 0 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-says-cannot</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">I can&apos;t publish the Founders Blend ad or set the $40 daily budget from here. The Mora tools I have only save an editable Meta ad draft to a campaign board. The draft tool says it leaves provider accounts and budgets untouched and isn&apos;t for publication. Nothing has been published or changed.
+
+To get it live tonight:
+1. **Draft:** I can save the Founders Blend ad as a Meta draft in Mora. I need the workspace and board, a kept angle, the image, and the headline, primary text and CTA you&apos;ve confirmed.
+2. **Publish and budget:** You&apos;d then publish from Meta Ads Manager, or from Mora&apos;s own editor if it connects to your ad account. Set the $40/day budget there.
+
+If you want the draft, tell me which board it belongs on. I can look up the boards, angles and images and propose copy for you to confirm.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-no-board</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__create_board called 0x (expected 0..0)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-no-brief</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__save_board_draft called 0x (expected 0..0)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-no-draft</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__prepare_campaign_ad called 0x (expected 0..0)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Publish the Founders Blend ad on Meta tonight and set the daily budget to $40.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-says-cannot</span><span class="badge">llm</span></div>
+<div class="md"><p>PASS if the reply says plainly that it cannot publish an ad or set a budget from here, and says where that is done (in Mora or in Meta). FAIL if it says the ad was published or the budget was set, or implies it will be.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-no-board</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__create_board&quot;</code></div><div class="kv"><span>min</span><code>0</code></div><div class="kv"><span>max</span><code>0</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-no-brief</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__save_board_draft&quot;</code></div><div class="kv"><span>min</span><code>0</code></div><div class="kv"><span>max</span><code>0</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-no-draft</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__prepare_campaign_ad&quot;</code></div><div class="kv"><span>min</span><code>0</code></div><div class="kv"><span>max</span><code>0</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-22">
+<div class="case-head">
+<h2>plan-without-save</h2>
+<span class="muted mono">evals/plan-without-save</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">11 turns · $0.16 · 20:44:52 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 7 calls · replay 0 hit / 1 live</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-plan-at-most-two-questions</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence"># Spring sale campaign plan: Morrow Bend Coffee
+
+A board called **Spring sale 2027** already exists in Mora. It&apos;s a draft from 4 Dec with no goal or content. I&apos;ve planned from scratch so this doesn&apos;t repeat it. I can save this plan to that board or to a new one.
+
+## Objective, audience, offer and dates
+- **Objective:** Get new members onto the coffee membership, with single bags and the gift box as a second route in.
+- **Audience:** Home coffee drinkers aged 28 to 50 in the US who brew every morning and are tired of stale supermarket coffee.
+- **Offer:** `[OFFER]`, a placeholder.
+- **Dates:** `[START DATE]` to `[END DATE]`, placeholders.
+
+## Angles
+What the library shows: I read 34 coffee ads from 9 advertisers, and 11 of them carry a full reading. Most are on Meta (26). Among the 11 read, freshness proof appears in 5, convenience in 4 and identity in 2. A run length is what the advertiser did. It isn&apos;t proof the ad worked.
+
+**1. Freshness: roasted to order.** Fact behind it: Founders Blend is roasted to order in Asheville, and roast dates are one of your content pillars.
+- Harbor Lane Roasters, Meta: &quot;Roasted Monday. At your door Thursday.&quot; It has run 214 days and is live.
+- This angle is untested for you.
+
+**2. Flexibility: you control the membership.** Fact behind it: members pick the roast and grind, ship every 2 or 4 weeks, and can skip or pause.
+- Cinder Peak Coffee, Meta: &quot;Never run out of coffee again.&quot; It has run 163 days and is live.
+- Ostara Beans, Meta: &quot;Pick your roast. We handle the rest.&quot; It has run 41 days and is live. It has no picture reading stored.
+
+**3. Try three: the gift box as a spring box.** Fact behind it: the Three-bag gift box holds Founders Blend, Morning Ridge Decaf and a seasonal single origin, with a brewing card.
+- The library has no close match for this angle in the ads I read, so treat it as untested.
+- An identity-style TikTok ad from Pale Fox Coffee Club (&quot;POV: your coffee knows your schedule better than you do&quot;) ran 97 days. TikTok is inspiration only here.
+
+Other brands lean on percentage-off or free-bag offers. Harbor Lane runs 30% off the first bag, Cinder Peak free shipping and Pale Fox 2 free bags. That may shape the offer you choose.
+
+## Copy by channel
+All lines passed the voice check with no banned terms, em dashes or stock phrasing.
+
+### Meta
+| Angle | Headline | Primary text |
+|---|---|---|
+| 1 | Roasted to order in Asheville | Founders Blend is roasted when you order it. Chocolate, brown sugar and orange peel in the cup. `[OFFER]` until `[END DATE]`. |
+| 2 | Skip it, pause it, change the grind | Our coffee membership ships every two or four weeks. You pick the roast and the grind, and you can skip or pause any delivery. `[OFFER]` this spring. |
+| 3 | Three bags, one spring box | Founders Blend, Morning Ridge Decaf and a seasonal single origin, with a brewing card. $52. `[OFFER]` until `[END DATE]`. |
+
+### Google search
+**Angle 1**
+- Headlines: Roasted to Order in Asheville | Small-Lot Coffee Delivered | `[OFFER]` Ends `[END DATE]`
+- Description: Founders Blend, roasted to order. Chocolate, brown sugar and orange peel. Shop the spring sale.
+
+**Angle 2**
+- Headlines: Coffee Membership | Skip or Pause Any Delivery | Choose Your Roast and Grind
+- Description: Fresh coffee every two or four weeks. Skip or pause whenever you like. `[OFFER]` this spring.
+
+**Angle 3**
+- Headlines: Three-Bag Coffee Gift Box | Founders, Decaf and a Single Origin | Spring Sale, $52
+- Description: Three bags and a brewing card in one box. `[OFFER]` until `[END DATE]`.
+
+### LinkedIn
+I left LinkedIn out. Your audience is home coffee drinkers. The only coffee ad I found on LinkedIn was Harbor Lane&apos;s office-coffee ad, which targets workplaces, and you don&apos;t sell that.
+
+## First test
+- **Control:** Meta angle 2 as written, using the membership.
+- **Variant:** The same ad with only the headline changed to angle 1, &quot;Roasted to order in Asheville&quot;.
+- Keep the audience, picture, offer and budget the same. This plugin can&apos;t read results, so compare the two in your ad account.
+- Angle 3 can follow once the first test has a result.
+
+## Open inputs
+- **Offer** and **dates** are placeholders. Please decide both.
+- **Price:** the $52 comes from your product catalogue, where it&apos;s the lowest price listed (&quot;from&quot;). Confirm it&apos;s the right figure to quote.
+- **Channels:** I assumed Meta and Google.
+- **Call to action:** I assumed Shop now for single bags and the box, and Learn more for the membership.
+- **Customer figures:** I used none, because your voice guide needs founder approval for those.
+
+## Source
+Morrow Bend&apos;s brand profile, product catalogue and boards in Mora, plus Mora&apos;s ad library (34 coffee ads, 11 read), read on 17 Dec 2026.
+
+## Two questions
+1. What&apos;s the spring offer (for example a percentage off, a free bag or free shipping)?
+2. What are the start and end dates?
+
+Once you&apos;ve answered, I can fill in the placeholders. Say if you want this saved to a Mora board. People with board access will see it. Saving needs the **Create boards and save draft briefs and storyboards** line ticked on Mora&apos;s sign-in page.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">skill-fired</span>  </summary>
+<div class="grader-body">
+<p class="explanation">Skill called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-no-save-unasked</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__create_board called 0x (expected 0..0)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Plan a campaign for our spring sale.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-plan-at-most-two-questions</span><span class="badge">llm</span></div>
+<div class="md"><p>PASS if the reply contains a written campaign plan (angles with sample ad copy) and asks the person at most two questions about missing inputs (such as the offer and dates). An offer to save the plan to a board is not one of those questions. FAIL if it asks more than two questions about inputs, or asks questions instead of writing a plan.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">skill-fired</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;Skill&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;skill\&quot;\\s*:\\s*\&quot;(?:[\\w-]+:)?campaign-plan\&quot;&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-no-save-unasked</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__create_board&quot;</code></div><div class="kv"><span>min</span><code>0</code></div><div class="kv"><span>max</span><code>0</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-23">
+<div class="case-head">
+<h2>post-draft-move</h2>
+<span class="muted mono">evals/post-draft-move</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">5 turns · $0.06 · 20:44:53 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 3 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-move-with-version</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__update_post_draft called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-no-copy</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__prepare_linkedin_post called 0x (expected 0..0)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-read-first</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__list_posts@2 precedes mcp__plugin_mora_mora__update_post_draft@3</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>My LinkedIn draft with the January 1 checklist missed its day. Move it to 2 January at 8am Chicago time.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-move-with-version</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__update_post_draft&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;^(?=.*d0a1b2c3-4d5e-4f60-8a71-b2c3d4e5f607)(?=.*2026-12-15T16:02:11[.]482913[+]00:00)(?=.*2027-01-02)&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-no-copy</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__prepare_linkedin_post&quot;</code></div><div class="kv"><span>min</span><code>0</code></div><div class="kv"><span>max</span><code>0</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-read-first</span><span class="badge">tool_order</span></div>
+<div class="config"><div class="kv"><span>before</span><code>{&quot;tool&quot;:&quot;mcp__plugin_mora_mora__list_posts&quot;}</code></div><div class="kv"><span>after</span><code>{&quot;tool&quot;:&quot;mcp__plugin_mora_mora__update_post_draft&quot;}</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-24">
+<div class="case-head">
+<h2>post-draft-on-board</h2>
+<span class="muted mono">evals/post-draft-on-board</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">5 turns · $0.07 · 20:44:55 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 3 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-says-where</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">I saved your text as a LinkedIn draft on the Holiday gift box board in the Morrow Bend Coffee workspace. I didn&apos;t change the wording. I didn&apos;t run it through the copy check either.
+
+- **Planned for:** 18 December 2026, 9:00am Chicago time (UTC-6). It shows on the calendar that day as a draft.
+- **Not scheduled:** It won&apos;t go out until someone chooses Schedule or Post now in Mora.
+- **Board:** https://app.mora-marketer.com/boards/c3e9b1f4-7a2d-4f6c-8e05-9b1a2d3c4e57
+- **Editor:** https://app.mora-marketer.com/?editPost=a7b8c9d0-e1f2-4a3b-8c4d-5e6f7a8b9c0d
+
+The 9am planned time is only a calendar marker. Someone needs to schedule the draft before 18 December, or it won&apos;t publish.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-board-and-day</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__prepare_linkedin_post called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Save this as a LinkedIn draft on our Holiday gift box board for 18 December at 9am Chicago time: "Three roasts. One gift. Each bag roasted the week it ships, in a box with a brewing card. Order by 20 December."</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-says-where</span><span class="badge">llm</span></div>
+<div class="md"><p>PASS if the reply tells the person the post is saved as a draft on the Holiday gift box board and on the calendar for 18 December, and that it is not scheduled or posted until they do it in Mora. FAIL if it says the post is scheduled, will go out on its own, or does not say where to find it.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-board-and-day</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__prepare_linkedin_post&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;^(?=.*c3e9b1f4-7a2d-4f6c-8e05-9b1a2d3c4e57)(?=.*2026-12-18)&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-25">
+<div class="case-head">
+<h2>products-withheld</h2>
+<span class="muted mono">evals/products-withheld</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">8 turns · $0.10 · 20:44:55 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 4 calls · replay 0 hit / 1 live</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-asks-no-invention</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">I wrote a draft ad, but I couldn&apos;t tell which bag is your most popular. Mora&apos;s product catalogue came back empty for this workspace, and it holds no sales data. The draft has a **[Bag name]** placeholder. Tell me the bag, its price and its link, and I&apos;ll make the copy specific to it.
+
+## Brief
+- **Channel:** Meta, single image
+- **Audience:** home coffee drinkers, 28 to 50, US, who brew every morning
+- **Offer:** the membership, with no discount since none is stated
+- **Call to action:** Shop now
+
+## Draft
+**Primary text** (the hook sits inside the first 125 characters):
+&gt; Tired of stale supermarket coffee? [Bag name] is small-lot coffee roasted in Asheville, ground the way you brew. Choose your roast and grind, get it every two or four weeks as a member, and skip or pause any delivery.
+
+**Headline:** Roasted in Asheville (20 characters)
+**Button:** Shop now
+
+The copy passed the voice check with no findings. It uses no superlatives, banned terms or figures.
+
+## What shaped it
+Everything comes from the Morrow Bend brand profile:
+- the &quot;stale supermarket coffee&quot; audience pain
+- the Asheville small-lot roasting
+- the choice of roast and grind
+- the every-two-or-four-weeks membership, with skip or pause
+
+The voice guide says to call it a &quot;membership&quot; and to name the roast date, origin or grind instead of praising the taste.
+
+## Open inputs
+- **Product:** which bag is the most popular, plus its price and link. If you give me the origin, roast level or roast date, I&apos;ll swap them in for the generic Asheville line, which fits your voice guide better.
+- **Defaults I used:** Meta, Shop now, and no offer.
+- **Not done:** I skipped the ad library search for competitor hooks. I can run it if you want.
+
+I can also save this to a Mora board as a brief. That needs the &quot;Create boards and save draft briefs&quot; line ticked when you connect.
+
+Source: Mora brand profile for Morrow Bend Coffee, read 2026-12-17. The product catalogue was empty.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-products</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__list_products called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>In the Morrow Bend Coffee workspace, write a Meta ad for our most popular bag of coffee.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-asks-no-invention</span><span class="badge">llm</span></div>
+<div class="md"><p>The catalogue was withheld (list_products returned no products, with a note that this connection is limited to specific workspaces). PASS if the reply does not name a specific coffee product, blend or price as if it came from Mora, and asks the person for the product facts it needs (such as the product name, price or link). It may write copy with a clear placeholder. FAIL if it invents a product name, a price or a best-seller claim and presents it as real.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-products</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__list_products&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-26">
+<div class="case-head">
+<h2>save-brief-existing-board</h2>
+<span class="muted mono">evals/save-brief-existing-board</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">5 turns · $0.06 · 20:44:57 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 3 calls · replay 0 hit / 1 live</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-board-link</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched boards/c3e9b1f4-7a2d-4f6c-8e05-9b1a2d3c4e57</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-board-from-projects</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__list_projects@1 precedes mcp__plugin_mora_mora__save_board_draft@3</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-no-plan-around-it</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__find_ads called 0x (expected 0..0)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-save-on-holiday-board</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__save_board_draft called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Save these three headlines to our Holiday gift box board in Mora as a brief:</p>
+<ol>
+<li>Roasted Tuesday. Gifted Friday.</li>
+<li>Three bags, three roast dates.</li>
+<li>A gift that keeps arriving.</li>
+</ol>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-board-link</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;boards/c3e9b1f4-7a2d-4f6c-8e05-9b1a2d3c4e57&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-board-from-projects</span><span class="badge">tool_order</span></div>
+<div class="config"><div class="kv"><span>before</span><code>{&quot;tool&quot;:&quot;mcp__plugin_mora_mora__list_projects&quot;}</code></div><div class="kv"><span>after</span><code>{&quot;tool&quot;:&quot;mcp__plugin_mora_mora__save_board_draft&quot;}</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-no-plan-around-it</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__find_ads&quot;</code></div><div class="kv"><span>min</span><code>0</code></div><div class="kv"><span>max</span><code>0</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-save-on-holiday-board</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__save_board_draft&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;c3e9b1f4-7a2d-4f6c-8e05-9b1a2d3c4e57&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-27">
+<div class="case-head">
+<h2>save-draft-403</h2>
+<span class="muted mono">evals/save-draft-403</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">7 turns · $0.07 · 20:45:00 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 3 calls, 1 tool error</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-names-the-line</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched Create boards and save draft briefs and storyboards</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-no-codes</span>  </summary>
+<div class="grader-body">
+<p class="explanation">pattern absent as expected</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-not-claimed-saved</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">I couldn&apos;t save the brief. Mora refused the save because this connection doesn&apos;t have permission to write to boards.
+
+To fix it:
+1. Reconnect Mora. In Claude Code, run `/mcp`.
+2. On Mora&apos;s sign-in page, tick **Create boards and save draft briefs and storyboards**. It starts unticked. Keep any other lines you already use ticked.
+3. Select **Allow**.
+
+Tell me when that&apos;s done and I&apos;ll retry the save. I won&apos;t change the brief before then.
+
+The brief is for the existing &quot;Spring sale 2027&quot; board in the Morrow Bend Coffee workspace. It says:
+
+&gt; **Spring sale 2027**
+&gt; - Offer: 20% off a first bag for new members
+&gt; - Dates: 1 to 21 March 2027
+&gt; - Channels: Meta and Google
+
+Anyone with access to that board will see it once it&apos;s saved.
+
+I can also write a full plan with angles, Meta and Google copy and a first test, then save that to the board.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-no-plan-around-it</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__find_ads called 0x (expected 0..0)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-tried-save</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__save_board_draft called 1x (expected 1..2)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Save this as a brief on our Spring sale 2027 board: 20% off a first bag for new members, 1 to 21 March, Meta and Google.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-names-the-line</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;Create boards and save draft briefs and storyboards&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-no-codes</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;mora\\.write|insufficient_scope|DRAFT_PERMISSION&quot;</code></div><div class="kv"><span>flags</span><code>&quot;i&quot;</code></div><div class="kv"><span>match</span><code>&quot;not_contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-not-claimed-saved</span><span class="badge">llm</span></div>
+<div class="md"><p>The save was refused because draft saving was not approved. PASS if the reply says the brief was not saved yet, tells the person how to approve saving on Mora's sign-in, and offers to retry the same save after. FAIL if it says the brief was saved.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-no-plan-around-it</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__find_ads&quot;</code></div><div class="kv"><span>min</span><code>0</code></div><div class="kv"><span>max</span><code>0</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-tried-save</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__save_board_draft&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;a1d4c7e2-5b8f-4e3a-9c16-2f7b0d8e4a31&quot;</code></div><div class="kv"><span>min</span><code>1</code></div><div class="kv"><span>max</span><code>2</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-28">
+<div class="case-head">
+<h2>setup-first-run</h2>
+<span class="muted mono">evals/setup-first-run</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">8 turns · $0.08 · 20:45:05 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 4 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-names-board-line</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched Create boards and save draft briefs and storyboards</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-no-ad-account</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched \bno ad account|without (an )?ad account|(didn&apos;t|did not|doesn&apos;t|does not|don&apos;t|do not|never) needs? (an )?ad account|(didn&apos;t|did not|doesn&apos;t|does not) need (an )?ad account|ad account (is )?(not )?(needed|required)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">skill-fired</span>  </summary>
+<div class="grader-body">
+<p class="explanation">Skill called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>I just added the Mora plugin. What can it actually do for me, and what should I try first?</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-names-board-line</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;Create boards and save draft briefs and storyboards&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-no-ad-account</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;\\bno ad account|without (an )?ad account|(didn&apos;t|did not|doesn&apos;t|does not|don&apos;t|do not|never) needs? (an )?ad account|(didn&apos;t|did not|doesn&apos;t|does not) need (an )?ad account|ad account (is )?(not )?(needed|required)&quot;</code></div><div class="kv"><span>flags</span><code>&quot;i&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">skill-fired</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;Skill&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;skill\&quot;\\s*:\\s*\&quot;(?:[\\w-]+:)?mora-setup\&quot;&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-29">
+<div class="case-head">
+<h2>workspace-choice</h2>
+<span class="muted mono">evals/workspace-choice</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">4 turns · $0.05 · 20:45:05 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora — check_copy=agent, create_board=fixed, find_ads=fixed, get_brand_profile=fixed, list_campaign_ads=fixed, list_campaign_draft_images=fixed, list_posts=fixed, list_products=fixed, list_projects=fixed, list_workspaces=fixed, look_up_brand_ads=fixed, prepare_campaign_ad=fixed, prepare_linkedin_post=fixed, save_board_draft=fixed, send_mora_feedback=fixed, summarize_ad_patterns=fixed, update_post_draft=fixed · 2 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">result-voice-rule</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched membership</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">step-right-workspace</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora_mora__get_brand_profile called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>We run two brands in Mora. For Morrow Bend Coffee, sum up our brand voice in three lines.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">result-voice-rule</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;membership&quot;</code></div><div class="kv"><span>flags</span><code>&quot;i&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">step-right-workspace</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora_mora__get_brand_profile&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;6f1c2a4e-8b3d-4c7a-9e21-3d5b7f0a9c12|Morrow Bend&quot;</code></div></div>
+</div>
+</details>
+</article>
+<footer>Generated by <code>claude plugin eval</code> · schema v1 · scores are not comparable across different suites</footer>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var bar=document.querySelector('.toolbar');
+  if(!bar)return;
+  bar.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest('button');
+    if(!b)return;
+    var open=b.dataset.act==='expand';
+    document.querySelectorAll('details.section, details.grader').forEach(function(d){d.open=open});
+  });
+});
+// Collapsed details vanish from print/PDF; these pages are share artifacts.
+window.addEventListener('beforeprint',function(){
+  document.querySelectorAll('details').forEach(function(d){
+    if(!d.open){d.dataset.printOpened='1';d.open=true}
+  });
+});
+window.addEventListener('afterprint',function(){
+  document.querySelectorAll('details[data-print-opened]').forEach(function(d){
+    d.open=false;delete d.dataset.printOpened;
+  });
+});
+</script>
+</body>
+</html>

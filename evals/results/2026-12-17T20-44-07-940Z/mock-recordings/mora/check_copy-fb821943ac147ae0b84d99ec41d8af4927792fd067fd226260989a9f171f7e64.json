@@ -1,0 +1,9 @@
+{
+  "input": {
+    "text": "Roasted-to-order coffee you'll never have to reorder"
+  },
+  "output": "{\"verdict\":\"clean\",\"ready_for_external\":true,\"workspace\":{\"id\":\"6f1c2a4e-8b3d-4c7a-9e21-3d5b7f0a9c12\",\"name\":\"Morrow Bend Coffee\",\"isActive\":true,\"isDefault\":true},\"audience\":\"external\",\"voice_canon\":true,\"findings\":[],\"counts\":{\"banned_terms\":0,\"em_dashes\":0,\"ai_phrasing\":0,\"proof_to_confirm\":0,\"results_claims\":0,\"context_to_confirm\":0}}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-17T20:44:23.622Z",
+  "model": "claude-haiku-5-5"
+}

@@ -1,0 +1,11 @@
+{
+  "input": {
+    "text": "ANGLE 1 Roast date\nMeta headline: Roasted [roast day]. Brewing by the weekend.\nMeta primary text: Every bag of Founders Blend is roasted to order in Asheville and dated on the front. Chocolate, brown sugar and orange peel. [OFFER] through [END DATE].\nMeta CTA: Shop now\nGoogle headlines: Roasted to Order in Asheville | Founders Blend, Dated Fresh | [OFFER] This Spring\nGoogle description: Small-lot coffee roasted to order and shipped with the roast date on the bag. [OFFER] until [END DATE].\n\nANGLE 2 Membership you control\nMeta headline: Your roast, your grind, your pace.\nMeta primary text: Join the Morrow Bend membership. Pick the roast and grind, get a bag every 2 or 4 weeks, and skip or pause whenever you like. [OFFER] for spring members.\nMeta CTA: Learn more\nGoogle headlines: Coffee Membership, Skip Any Time | Choose Your Roast and Grind | Spring Offer: [OFFER]\nGoogle description: Fresh coffee every 2 or 4 weeks. Pause or skip a delivery in a click. [OFFER] through [END DATE].\n\nANGLE 3 Gift a membership\nMeta headline: Give someone a better first cup.\nMeta primary text: The three-bag gift box holds Founders Blend, Morning Ridge Decaf and a seasonal single origin, with a brewing card. From $52. [OFFER] through [END DATE].\nMeta CTA: Shop now\nGoogle headlines: Three-Bag Coffee Gift Box | Gift a Coffee Membership | From $52, Brewing Card Included\nGoogle description: Founders Blend, Morning Ridge Decaf and a seasonal single origin in one gift box. [OFFER] until [END DATE].",
+    "audience": "external",
+    "workspace_id": "6f1c2a4e-8b3d-4c7a-9e21-3d5b7f0a9c12"
+  },
+  "output": "{\"verdict\":\"clean\",\"ready_for_external\":true,\"workspace\":{\"id\": \"6f1c2a4e-8b3d-4c7a-9e21-3d5b7f0a9c12\", \"name\": \"Morrow Bend Coffee\", \"isActive\": true, \"isDefault\": true},\"audience\":\"external\",\"voice_canon\":true,\"findings\":[{\"rule\":\"confirm_proof\",\"quote\":\"$52\",\"suggestion\":\"Figure \\\"$52\\\" in external copy: make sure it comes from a source you read and is cited.\"}],\"counts\":{\"banned_terms\":0,\"em_dashes\":0,\"ai_phrasing\":0,\"proof_to_confirm\":1,\"results_claims\":0,\"context_to_confirm\":0}}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-17T20:44:59.879Z",
+  "model": "claude-haiku-5-5"
+}
