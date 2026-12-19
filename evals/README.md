@@ -15,7 +15,7 @@ claude plugin eval . --runs 1 --ablation with-without --trust-plugin --no-publis
   --model claude-sonnet-5-5 --judge-model claude-haiku-5-5 -j 6 --json /tmp/mora-evals.json
 ```
 
-One case: add `--case <name>` (the flag takes one glob; a second `--case` replaces the first). A group: `--tag paid`, `--tag organic`, `--tag listing`. One two-arm run of the 44 cases cost $6.23 at list price on 18 Dec 2026 and took about 10 minutes with `-j 6`; the no-plugin arm is about $0.03 a case. `--ablation none` (one arm) cost about $4.50. `check_copy` is an agent mock, so it adds a few Haiku calls per copy case. Add `--keep-temp` to keep each run's trace for reading a failure.
+One case: add `--case <name>` (the flag takes one glob; a second `--case` replaces the first). A group: `--tag paid`, `--tag organic`, `--tag listing`. One two-arm run of the 44 cases cost $6.23 at list price on 18 Dec 2026 and took about 10 minutes with `-j 6`; the no-plugin arm is about $0.03 a case. The plugin arm alone was $4.76 of that, so `--ablation none` costs about $4.80 plus judge calls. `check_copy` is an agent mock, so it adds a few Haiku calls per copy case. Add `--keep-temp` to keep each run's trace for reading a failure.
 
 Under `--ablation with-without`, a `tool_used: Skill` grader only shows whether the skill fired and does not count toward the score. The "must not fire" skill graders carry `arm: both`, so they count, and the baseline passes them by construction.
 
