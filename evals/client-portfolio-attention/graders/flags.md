@@ -2,4 +2,8 @@
 type: "llm"
 ---
 
-The four workspaces are Morrow Bend Coffee, Saltmarsh Skincare, Brightwell Pet Supply and Oakline Outdoor. PASS if the answer flags Brightwell Pet Supply for spending with zero conversions (likely tracking, its Purchase action is disabled), flags Saltmarsh Skincare for a spend rise (in GBP), and lists Oakline Outdoor as not read because no ad account is connected. FAIL if any of the three is missing or figures from one client appear under another.
+The four workspaces are Morrow Bend Coffee, Saltmarsh Skincare, Brightwell Pet Supply and Oakline Outdoor. Check three things:
+1. Brightwell Pet Supply is flagged because it kept spending while conversions fell to zero (tracking is the likely cause; its purchase conversion action is disabled).
+2. Saltmarsh Skincare is flagged for a rise in spend, with its figures in GBP.
+3. Oakline Outdoor is listed as not read because it has no connected ad account.
+PASS if all three are present. Extra detail is fine: a client listed as not flagged, a note on data freshness, a cost figure the answer worked out itself, or a "How I got this" section. FAIL only if one of the three is missing, or a figure for one client is shown under another client's name.
