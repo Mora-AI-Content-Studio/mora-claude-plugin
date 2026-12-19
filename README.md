@@ -65,7 +65,7 @@ Add `--skill weekly-briefing` (or any name in the table below) for one skill, an
 Every Mora AI plugin and its install lines: [mora-marketer/plugins](https://github.com/mora-marketer/plugins).
 
 The same marketplace has [Mora AI for Paid Ads](https://github.com/mora-marketer/mora-paid-ads-claude-plugin)
-(only the paid reports; Mora already includes them, so pick one) and
+(only paid ads: the reports, and proposing a stop for approval; Mora already includes them, so pick one) and
 [Open Ad Audit](https://github.com/mora-marketer/open-ad-audit) (a free audit of any brand's ads, no account).
 
 ## Skills
