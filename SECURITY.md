@@ -23,7 +23,7 @@ Repository: https://github.com/mora-marketer/mora-claude-plugin
   - `mora.write.post_drafts`: unscheduled LinkedIn text drafts
   - `mora.write.ad_drafts`: editable Meta single-image ad drafts
   - `mora.publish.linkedin`: publishing one personal LinkedIn text post the person approved in Mora
-  - `mora.publish.social`: scheduling one Instagram or LinkedIn picture post the person approved in Mora
+  - `mora.publish.social`: scheduling one Instagram, Facebook Page or LinkedIn picture post the person approved in Mora
   - `mora.propose.ad_changes`: proposing a campaign change that an owner approves in Mora
   - `mora.write.feedback`: telling Mora's team an answer looked wrong
 - Mora's server also supports `mora.write.knowledge` and `mora.write.reach` for other Mora connections; no tool in

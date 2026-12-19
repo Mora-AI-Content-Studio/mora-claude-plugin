@@ -4,7 +4,7 @@ The reference behind the [README](../README.md): every tool the plugin's connect
 
 ## What Claude can do
 
-The plugin's connection (`/api/mcp/directory`, the same address as the Mora AI - Ads and Posts connector in Claude's directory) lists 62 tools: Mora's full server except the tools that plan pictures and video. Most read; one ad-library lookup spends a daily allowance (`look_up_brand_ads`), and 12 need their own approval. Seven save or edit drafts or boards, two publish a LinkedIn post you approved in Mora, one schedules an Instagram or LinkedIn picture post you approve in Mora, one proposes a campaign change that waits for an owner's approval in Mora, and one sends feedback to Mora's team.
+The plugin's connection (`/api/mcp/directory`, the same address as the Mora AI - Ads and Posts connector in Claude's directory) lists 62 tools: Mora's full server except the tools that plan pictures and video. Most read; one ad-library lookup spends a daily allowance (`look_up_brand_ads`), and 12 need their own approval. Seven save or edit drafts or boards, two publish a LinkedIn post you approved in Mora, one schedules an Instagram, Facebook Page or LinkedIn picture post you approve in Mora, one proposes a campaign change that waits for an owner's approval in Mora, and one sends feedback to Mora's team.
 
 | Area | Tools |
 | --- | --- |
@@ -39,7 +39,7 @@ Try asking: “Use my board brief and linked campaign results to suggest three a
 - `add_library_ads_to_board` puts ads you picked from `find_ads` on a board as inspiration, as **Add to board** on Discover does: each is saved to the workspace's Saved, then added to the board you named, or to a new board. It answers each ad as added, already on the board or not found, with the board link. A board holds up to 20 things it is made from. It uses `mora.write.drafts`.
 - `propose_campaign_change` proposes stopping a campaign Mora made, or switching one of its ads off, with the evidence. Nothing changes in the ad account until the owner or an admin approves it in Mora. It uses `mora.propose.ad_changes`.
 - `send_mora_feedback` tells Mora's team that an answer looked wrong. Emails and phone numbers are removed first. It uses `mora.write.feedback`.
-- `prepare_social_post` prepares one Instagram or LinkedIn picture post or carousel, from public picture links you give, for a set time. It is scheduled only when the person approves it in Mora. Asking again for the same post returns the open approval instead of a second one. It uses `mora.publish.social`. `check_social_post` checks a Facebook, Instagram or LinkedIn post, text or pictures, by the rules Mora uses when it sends, and changes nothing.
+- `prepare_social_post` prepares one Instagram, Facebook Page or LinkedIn picture post or carousel, from public picture links you give, for a set time. It is scheduled only when the person approves it in Mora. Asking again for the same post returns the open approval instead of a second one. It uses `mora.publish.social`. `check_social_post` checks a Facebook, Instagram or LinkedIn post, text or pictures, by the rules Mora uses when it sends, and changes nothing.
 - `look_up_brand_ads` fetches a named brand's current ads into Mora's shared library when it holds none, at most three a day.
 
 This plugin does not make pictures or video. New ads are made in Mora's app. No tool spends money in an ad account.
@@ -54,7 +54,7 @@ The plugin itself is Markdown and JSON. It runs no code on your computer. Everyt
 | Draft copy you ask Claude to check | Mora's server (`check_copy`) | When Claude checks a draft against your brand |
 | Text you ask Claude to save: briefs, board drafts, LinkedIn drafts, Meta ad drafts | Your Mora workspace | Only after you grant that kind of saving |
 | A LinkedIn text post you approved in Mora | LinkedIn, through Mora | Only after you approve the exact post in Mora |
-| An Instagram or LinkedIn picture post you approved in Mora | Instagram or LinkedIn, through Mora | Only after you approve it in Mora |
+| An Instagram, Facebook Page or LinkedIn picture post you approved in Mora | Instagram, a Facebook Page or LinkedIn, through Mora | Only after you approve it in Mora |
 | A proposed campaign change | Mora, for the account owner to approve | Nothing changes in the ad account until they approve it |
 | A web address you or your ad points to | Mora fetches that one public page (`check_site_tracking`, `check_landing_page`) | When Claude checks tracking or a landing page |
 | Targeting terms (locations, job titles, employers) | LinkedIn, through Mora (`estimate_linkedin_audience`) | When Claude sizes a LinkedIn audience |
