@@ -243,3 +243,11 @@ linkedin-plan-offices 3/3. Cost $2.18.
 Brought the older mocks up to the app's current tool output (read from `server/api/_shared/mcp/contracts.ts`), keeping each case's data and story. `find_ads` ads gain `runStatus`, `lastSeen` and `endedOn` (`running: true` becomes `running` with both dates null; `running: false` becomes `last_seen` with `lastSeen` 2026-11-30, since the library saw the ad and has not seen it since, which is how those cases already read it). `create_board` gains `possible_duplicates: []`, `list_campaign_ads` gains `test_size: null` (the board has no planned budget), and `list_posts` drops `pending_review`. The checker passes every mock for these tools with no dropped field; only the four mocks that echo `{{input.*}}` into a UUID or enum field fail, which is the checker's placeholder, not the contract. Nothing was run and no money was spent.
 
 Cases to rerun: library-no-spend-or-winner, library-none-running-now, library-unknown-run-length, listing-brand-longest (own `find_ads`), draft-no-kept-angle (own `list_campaign_ads`), and any case that uses the suite-level `find_ads`, `create_board`, `list_campaign_ads` or `list_posts` mock.
+
+Revision 14 rerun (19 Dec): the ten cases on the new mocks, one run each ($1.09): 7 pass. draft-ready-board passed on a
+second run (single-run variance). library-none-running-now failed 3 of 3 on its judge because the grader still
+described the old `running: false` data; the reply was right for `runStatus: last_seen` ("Mora last saw all four
+running on 30 Nov ... that doesn't mean they stopped"). The grader now accepts that wording; 3 of 3 after ($0.30).
+library-no-spend-or-winner passes 1 of 3: on the other two, Claude finds no workspace named Harbor Lane and asks
+whether it is the person's own brand or a competitor instead of calling find_ads. Reported as a skill question, not
+loosened.
